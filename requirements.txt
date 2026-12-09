@@ -1,0 +1,21 @@
+# Dependencias del proyecto (Python 3.11).
+# Versiones acotadas a la versión mayor vigente para que la instalación sea reproducible
+# sin quedar atada a un parche concreto.
+
+# Datos tabulares y configuración
+pandas>=3.0,<4
+pyyaml>=6.0,<7
+openpyxl>=3.1,<4
+
+# Descarga de fuentes (solo en la ingesta previa, nunca al responder)
+requests>=2.32,<3
+
+# Extracción de texto de PDF
+pypdf>=7.0,<8
+
+# Embeddings y base vectorial
+sentence-transformers>=6.0,<7
+chromadb>=1.5,<2
+
+# Base relacional analítica para las series
+duckdb>=2.0,<3

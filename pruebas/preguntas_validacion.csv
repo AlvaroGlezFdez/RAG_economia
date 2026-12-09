@@ -1,0 +1,18 @@
+id,pregunta,tipo,respuesta_esperada,fuente_esperada,notas
+V01,¿Qué factores contribuyeron a la Gran Depresión y qué políticas se adoptaron para combatirla?,cualitativa,,,Pregunta 1 del anexo 2 del enunciado
+V02,¿Cómo cambió el sistema monetario internacional tras Bretton Woods?,cualitativa,,,Pregunta 2 del anexo 2 del enunciado
+V03,¿Qué diferencias existen entre las crisis de 1929 y 2008?,mixta,,,Pregunta 3 del anexo 2 del enunciado
+V04,¿Cómo evolucionó el desempleo en España entre 2008 y 2015?,cuantitativa,,,Pregunta 4 del anexo 2 del enunciado
+V05,¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?,cualitativa,,,Pregunta 5 del anexo 2 del enunciado
+V06,¿Cómo evolucionó el PIB real de España durante la pandemia y la recuperación posterior?,cuantitativa,,,Pregunta 6 del anexo 2 del enunciado
+V07,¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?,cuantitativa,,,Pregunta 7 del anexo 2 del enunciado
+V08,¿Cómo evolucionó el PIB real por habitante de España frente al de la zona euro entre 2000 y 2023?,cuantitativa,,,Pregunta 8 del anexo 2 del enunciado
+V09,¿Por qué se abandonó el patrón oro en el periodo de entreguerras?,cualitativa,,,
+V10,¿Qué causó la crisis de la deuda latinoamericana de los años ochenta?,cualitativa,,,
+V11,¿Qué motivos llevaron a la creación del euro?,cualitativa,,,
+V12,¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?,mixta,,,
+V13,¿Cuál fue la inflación de España en 2022?,cuantitativa,,,Distinguir media anual de variación interanual de diciembre
+V14,¿Cuál fue el PIB de Andorra en 1925?,abstencion,,,
+V15,¿Quién ganó el mundial de fútbol de 2010?,abstencion,,,
+V16,¿Cuál será el PIB de España en 2030?,abstencion,,,Es una predicción y no hay evidencia
+V17,Compara el desempleo de España en 1933 y en 2013,parcial,,,Responder lo que haya y declarar lo que falte

@@ -1,2 +1,19 @@
-# datos del enunciado 
+# datos del enunciado
 enunciado/
+
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Base DuckDB (se regenera con los scripts de ingesta)
+db/*.duckdb
+db/*.duckdb.wal
+
+# Índice de ChromaDB (se regenera con la indexación); se conserva la carpeta
+indice/*
+!indice/.gitkeep
+
+# Caché de modelos de Hugging Face (rutas.cache_modelos en config.yaml)
+modelos/
+.cache/

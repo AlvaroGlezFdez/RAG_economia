@@ -1,0 +1,160 @@
+# Configuración del RAG híbrido «La memoria económica».
+# Todo parámetro ajustable vive aquí; el código lo lee y nunca lo fija.
+# Los valores marcados como PROVISIONAL se revisarán y justificarán en docs/memoria.md.
+# Rutas relativas a la raíz del proyecto.
+
+rutas:
+  documentos_pdf: datos/documentos/pdf
+  documentos_txt: datos/documentos/txt
+  series: datos/series
+  inventario_fuentes: datos/fuentes.csv
+  base_duckdb: db/economica.duckdb        # la app la abre siempre con read_only=True
+  indice_chroma: indice                   # persistencia de ChromaDB
+  cache_modelos: modelos                  # caché local de Hugging Face (ignorada por git)
+  preguntas_validacion: pruebas/preguntas_validacion.csv
+  series_brutos: datos/series/brutos      # archivos descargados tal cual, sin tocar
+  documentos_brutos: datos/documentos/brutos   # respuestas de las APIs de texto, sin tocar
+  wikipedia_txt: datos/documentos/txt/wikipedia
+
+ingesta:
+  # Solo se usa en la ingesta previa; la app nunca descarga nada al responder.
+  # null = User-Agent por defecto de requests ("python-requests/x.y"). FRED corta las
+  # conexiones con User-Agent desconocidos (comprobado el 2026-12-09). Wikipedia usa el
+  # suyo (documentos.wikipedia.user_agent) porque exige uno descriptivo.
+  user_agent: null
+  timeout_segundos: 60
+  reintentos: 5
+  espera_reintento_segundos: 5
+
+series:
+  banco_mundial:
+    url_api: https://api.worldbank.org/v2
+    anio_inicio: 1960
+    anio_fin: null                        # null = hasta el año actual (último disponible)
+    licencia_por_defecto: CC BY-4.0       # se sobrescribe con License_Type de los metadatos
+    # tipo_medida y precios son una clasificación nuestra (no la da la API) y obligatoria:
+    #   tipo_medida: nivel (magnitud) | tasa (porcentaje: variación, tasa o ratio sobre el PIB)
+    #   precios: real | nominal | no_aplica (tasas de precios, desempleo, ratios)
+    indicadores:
+      NY.GDP.MKTP.KD.ZG: {tipo_medida: tasa, precios: real}       # crecimiento del PIB real
+      NY.GDP.PCAP.KD: {tipo_medida: nivel, precios: real}         # PIB por habitante, precios constantes
+      NY.GDP.MKTP.CD: {tipo_medida: nivel, precios: nominal}      # PIB, USD corrientes
+      FP.CPI.TOTL.ZG: {tipo_medida: tasa, precios: no_aplica}     # inflación (IPC, media anual)
+      SL.UEM.TOTL.ZS: {tipo_medida: tasa, precios: no_aplica}     # desempleo
+      GC.DOD.TOTL.GD.ZS: {tipo_medida: tasa, precios: no_aplica}  # deuda del gobierno central, % PIB
+    paises: [ESP, GRC, PRT, ITA, DEU, FRA, USA, GBR, JPN, CHN, ARG, MEX, BRA]
+    agregados: [EMU, EUU, ECS, EAS, SAS, WLD]
+
+  maddison:
+    version: "2023"                       # última versión publicada (comprobado en rug.nl)
+    url: https://dataverse.nl/api/access/datafile/421302
+    url_pagina: https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023
+    archivo: mpd2023_web.xlsx
+    anio_inicio: 1900
+    # Mismos países que el Banco Mundial; el mundo de Maddison es un ámbito propio
+    # porque su composición y método no son los del agregado WLD del Banco Mundial.
+    ambito_mundo: MPD_WLD
+
+  fred:
+    url_csv: https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}
+    # El XLSX trae en su hoja README título, unidad, frecuencia, ajuste y condiciones de uso.
+    url_metadatos: https://fred.stlouisfed.org/graph/fredgraph.xlsx?id={serie}
+    url_serie: https://fred.stlouisfed.org/series/{serie}
+    # En observaciones se carga la media anual; solo años completos.
+    observaciones_por_anio: {Monthly: 12, Quarterly: 4}
+    series:
+      UNRATE: {ambito: USA, tipo_medida: tasa, precios: no_aplica}      # desempleo
+      CPIAUCNS: {ambito: USA, tipo_medida: nivel, precios: no_aplica}   # índice de precios (IPC)
+      GDPC1: {ambito: USA, tipo_medida: nivel, precios: real}           # PIB real
+
+# Hitos del anexo 2 del enunciado; sirven para etiquetar documentos y medir cobertura.
+hitos:
+  H1: Patrón oro, Primera Guerra Mundial y entreguerras
+  H2: Gran Depresión
+  H3: Bretton Woods y reconstrucción de posguerra
+  H4: Crisis del petróleo y estanflación
+  H5: Crisis de la deuda latinoamericana
+  H6: Globalización, integración europea y creación del euro
+  H7: Crisis financiera de 2008
+  H8: Crisis de deuda europea
+  H9: Consecuencias económicas de la pandemia de COVID-19
+
+documentos:
+  wikipedia:
+    url_api: https://es.wikipedia.org/w/api.php
+    url_articulo: https://es.wikipedia.org/w/index.php?title={titulo}&oldid={revision}
+    # Wikimedia rechaza peticiones sin un User-Agent descriptivo (error 403).
+    user_agent: "RAG-economia-UAX/1.0 (proyecto academico)"
+    licencia: CC BY-SA 4.0
+    pausa_segundos: 3                     # entre artículos, para no superar el límite de la API (429)
+    # Secciones sin contenido útil que se eliminan (comparación sin mayúsculas).
+    secciones_excluidas:
+      - Referencias
+      - Notas
+      - Notas y referencias
+      - Bibliografía
+      - Enlaces externos
+      - Véase también
+      - Fuentes
+      - Lecturas adicionales
+      - Otras lecturas
+      - Para leer más
+      - Bibliografía recomendada
+      - Bibliografía utilizada
+      - Fuentes útiles
+      - Enlaces relacionados
+    # Títulos exactos comprobados con la API el 2026-12-09 (ya resueltas las redirecciones).
+    # Cada artículo se etiqueta con el hito para el que se eligió (máximo 3 por hito).
+    articulos:
+      - {titulo: Patrón oro, hitos: [H1]}
+      - {titulo: Consecuencias económicas de la Primera Guerra Mundial, hitos: [H1]}
+      - {titulo: Hiperinflación en la República de Weimar, hitos: [H1]}
+      - {titulo: Gran Depresión, hitos: [H2]}
+      - {titulo: Crac del 29, hitos: [H2]}
+      - {titulo: New Deal, hitos: [H2]}
+      - {titulo: Acuerdos de Bretton Woods, hitos: [H3]}
+      - {titulo: Conferencia de Bretton Woods, hitos: [H3]}
+      - {titulo: Plan Marshall, hitos: [H3]}
+      - {titulo: Crisis del petróleo de 1973, hitos: [H4]}
+      - {titulo: Crisis del petróleo de 1979, hitos: [H4]}
+      - {titulo: Estanflación, hitos: [H4]}
+      - {titulo: Crisis de la deuda latinoamericana, hitos: [H5]}
+      - {titulo: Década perdida de América Latina, hitos: [H5]}
+      - {titulo: Globalización, hitos: [H6]}
+      - {titulo: Unión Económica y Monetaria de la Unión Europea, hitos: [H6]}
+      - {titulo: Euro, hitos: [H6]}
+      - {titulo: Crisis financiera de 2007-2008, hitos: [H7]}
+      - {titulo: Crisis de las hipotecas subprime, hitos: [H7]}
+      - {titulo: Gran Recesión, hitos: [H7]}
+      - {titulo: Crisis del euro, hitos: [H8]}
+      - {titulo: Crisis de la deuda soberana en Grecia, hitos: [H8]}
+      - {titulo: Crisis económica española (2008-2014), hitos: [H8]}
+      - {titulo: Recesión por la pandemia de COVID-19, hitos: [H9]}
+      - {titulo: Impacto socioeconómico de la pandemia de COVID-19, hitos: [H9]}
+
+embeddings:
+  # PROVISIONAL: modelo multilingüe del ejemplo docente (rag.py). Pendiente de comparar.
+  modelo: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  normalizar: true                        # vectores unitarios -> similitud coseno
+
+troceado:
+  # PROVISIONAL: valores de referencia del ejemplo (ventanas de 75 palabras, paso de 60).
+  tamano_palabras: 75
+  solapamiento_palabras: 15
+
+recuperacion:
+  # PROVISIONAL: top_k del ejemplo docente.
+  top_k: 4
+  # Sin definir: se calibrará con pruebas/preguntas_validacion.csv.
+  umbral_abstencion: null
+
+llm:
+  # Sin definir. Un único LLM en todo el flujo (requisito del enunciado).
+  proveedor: null        # p. ej. local (Ollama) o API
+  modelo: null
+  temperatura: null
+  max_tokens: null
+
+mensajes:
+  # Frase exacta exigida por el enunciado (requisito prioritario).
+  abstencion: "No dispongo de evidencia suficiente para responder"
