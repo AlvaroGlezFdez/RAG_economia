@@ -1,0 +1,329 @@
+"""Generación de la respuesta con citas (segunda llamada al LLM por pregunta, más un
+posible reintento).
+
+Las evidencias se pasan a la API como bloques search_result con las citas activadas:
+- cada fragmento de texto es un bloque (source = fragmento_id, title = cita legible);
+- cada resultado numérico es un bloque (source = indicador·ámbitos·fuente, title legible),
+  con una línea por unidad citable: metadatos, cada valor, cada cálculo y cada aviso. Las
+  cifras van ya redondeadas por el código y con la unidad en español.
+Así la API devuelve, en cada trozo de la respuesta, qué bloque lo respalda y el texto
+literal citado (cited_text), y el código puede comprobar que las citas existen.
+
+Las citas nativas tienden a ser literales: el modelo parafrasea un dato y a continuación
+reproduce, dentro del trozo citado, la frase o la línea de datos de la fuente («creció un
+2,7 % en 2019 Mundo, 2019: 2,7 % de variación anual [1]»). El prompt no lo evita, así que
+con_marcas() quita del texto mostrado esas copias cuando repiten lo que se acaba de decir y
+deja solo la marca [n]; el texto literal sigue en la lista de fuentes citadas (cited_text).
+Si la copia de una línea de datos sí aporta la cifra, se reformula con una plantilla
+(«España, 2009: 17,9 % de la población activa» -> «17,9 % de la población activa en 2009»);
+las cifras no cambian.
+
+Después, el verificador (verificar.py) comprueba los números y que haya citas. Si hay
+números sin respaldo (o, con verificador.reintentar_si_cifras_sin_cita, cifras sin cita),
+se regenera UNA vez, añadiendo al mensaje qué cifras fallan. Si siguen apareciendo números
+sin respaldo, la respuesta se muestra con un aviso visible.
+"""
+
+import re
+import time
+from dataclasses import dataclass, field
+
+from src.config import cargar_config
+from src.generacion.llm import ErrorLLM, llamar
+from src.generacion.verificar import cifras_sin_cita, numeros, numeros_sin_respaldo
+from src.recuperacion.consulta_numerica import catalogo
+
+AVISO_SIN_VERIFICAR = "Atención: las siguientes cifras no se han podido verificar en las fuentes: {}."
+APARTADO_NO_RESPONDIDO = "Lo que no se puede responder con las fuentes disponibles"
+
+
+def abstencion():
+    return cargar_config()["mensajes"]["abstencion"]
+
+
+def prompt_sistema():
+    return f"""Eres el asistente de «La memoria económica», un sistema de consulta sobre historia económica desde 1900. Escribes para un investigador, en un español natural y preciso, como en un buen informe de historia económica. Respondes usando SOLO la información de los resultados de búsqueda que recibes en el mensaje: fragmentos de documentos y resultados numéricos obtenidos de una base de datos.
+
+Reglas:
+1. Responde siempre en español, aunque las fuentes estén en inglés.
+2. Usa solo la información de los resultados de búsqueda. No añadas conocimiento propio: ni fechas, ni cifras, ni nombres, ni explicaciones que no estén en ellos.
+3. Cita siempre: cada afirmación y cada cifra debe ir en una frase con su cita; parafrasear no impide citar. No escribas referencias a mano («[1]», «(2-1)», nombres de documentos): el sistema añade las citas.
+4. Redacta con tus palabras: la frase que lleva la cita es tuya, y la cita ya enlaza el texto exacto de la fuente. No copies frases de las fuentes ni reproduzcas las líneas de datos: en lugar de «España, 2009: 17,9 % de la población activa», escribe «en 2009 el paro alcanzó el 17,9 % de la población activa». No repitas una idea ya escrita.
+5. Cifras: escríbelas tal como vienen (ya están redondeadas), con su unidad, su periodo, su ámbito y, si lo tiene, su año base. Si son reales o nominales, indícalo; si los precios «no aplican», no menciones ni los precios ni el año base.
+6. No hagas cálculos propios (restas, porcentajes, medias, comparaciones numéricas). Usa solo los cálculos que vienen hechos, en las líneas que empiezan por «Cálculo:», expresados como vienen y en positivo («2,7 puntos porcentuales menos que…»), sin dobles negaciones ni diferencias negativas. Una tasa negativa se expresa con el verbo: «se contrajo un 2,9 %», no «cayó a un -2,9 %».
+7. Si una misma magnitud aparece de varias fuentes o con varias definiciones, preséntalas por separado, cada una con su fuente y su definición, sin elegir una en silencio.
+8. Si el mensaje indica suposiciones (qué agregado se usa para «Europa», qué indicador, qué periodo), recoge las que afectan a la respuesta en una sola frase impersonal al principio («Se toma…», «Europa corresponde a…»).
+9. Si solo puedes responder una parte, termina con un apartado breve titulado «{APARTADO_NO_RESPONDIDO}» con los datos que faltan. Omítelo si se ha respondido todo.
+10. Solo si no puedes responder a ninguna parte de la pregunta, responde exactamente «{abstencion()}», sin añadir nada más.
+11. Habla de la economía, no del sistema ni de tu proceso: no menciones las evidencias, los resultados de búsqueda, «las fuentes», las suposiciones o hipótesis «indicadas» o «de partida», los títulos o identificadores de los documentos, ni lo que has calculado o dejado de calcular.
+12. Extensión: entre 150 y 250 palabras como máximo. Si la pregunta compara varios elementos (crisis, países, periodos), hasta 350 como máximo, con un apartado breve por elemento que recoja lo que los resultados dicen de sus causas, de la política económica aplicada y de sus consecuencias, y una síntesis final de las diferencias. Es un límite estricto: selecciona lo más relevante en lugar de enumerarlo todo. Sin introducción ni despedida. Puedes usar viñetas."""
+
+
+@dataclass
+class Fuente:
+    numero: int
+    cita: str
+    url: str
+    citado: list = field(default_factory=list)   # cited_text literal devuelto por la API
+
+
+@dataclass
+class RespuestaGenerada:
+    texto: str                  # con marcas [1], [2]… (y el aviso de cifras sin verificar, si lo hay)
+    fuentes: list               # Fuente, en el orden de las marcas
+    abstencion: bool
+    alertas: list
+    latencia_s: float = 0.0
+    coste_usd: float = 0.0
+    tokens: dict = field(default_factory=dict)
+    reintentos: int = 0         # regeneraciones pedidas por el verificador (0 o 1)
+
+
+@dataclass
+class Borrador:
+    """Una respuesta del LLM ya revisada por el verificador."""
+    texto: str
+    fuentes: list
+    abstencion: bool
+    sin_respaldo: list          # números que no aparecen en las evidencias ni en los cálculos
+    sin_cita: list              # cifras escritas fuera de cualquier trozo citado
+    sin_citas: bool = False     # la respuesta no tenía ninguna cita (se trata como abstención)
+
+
+def bloques_evidencia(evidencias, resultados):
+    """Bloques search_result y, en el mismo orden, sus datos (cita legible, URL)."""
+    bloques, datos = [], []
+    for e in evidencias:
+        bloques.append({"type": "search_result", "source": e.id, "title": e.cita,
+                        "content": [{"type": "text", "text": e.texto}], "citations": {"enabled": True}})
+        datos.append({"cita": e.cita, "url": e.metadatos.get("url", ""), "numerico": False})
+    for r in resultados:
+        bloques.append({"type": "search_result", "source": r.source, "title": r.titulo,
+                        "content": [{"type": "text", "text": linea} for linea in r.lineas()],
+                        "citations": {"enabled": True}})
+        datos.append({"cita": r.titulo, "url": r.fuente["url"], "numerico": True})
+    return bloques, datos
+
+
+def mensaje_usuario(pregunta, suposiciones, no_disponible, elementos):
+    partes = [f"Pregunta: {pregunta}"]
+    if elementos:
+        partes.append("La pregunta compara estos elementos; trata cada uno: " + "; ".join(elementos) + ".")
+    if suposiciones:
+        partes.append("Suposiciones (recógelas en una sola frase al principio):\n"
+                      + "\n".join(f"- {s}" for s in suposiciones))
+    if no_disponible:
+        partes.append("Datos no disponibles (inclúyelos en el apartado final):\n"
+                      + "\n".join(f"- {s}" for s in no_disponible))
+    return "\n\n".join(partes)
+
+
+def mensaje_revision(sin_respaldo, sin_cita):
+    partes = ["Revisión de una versión anterior de esta respuesta."]
+    if sin_respaldo:
+        partes.append(f"Contenía estas cifras, que no aparecen en los resultados de búsqueda ni en sus cálculos: "
+                      f"{', '.join(sin_respaldo)}. Quítalas o, si de verdad están en un resultado, cítalo.")
+    if sin_cita:
+        partes.append(f"Estas cifras aparecían sin cita: {', '.join(sin_cita)}. Cada cifra debe ir en una frase "
+                      "con la cita del resultado que la contiene.")
+    partes.append("Escribe de nuevo la respuesta completa siguiendo todas las reglas.")
+    return " ".join(partes)
+
+
+def palabras(texto):
+    return re.findall(r"\w+", texto.lower())
+
+
+def es_copia_literal(texto, citados):
+    """El trozo reproduce el texto citado: al menos el 90 % de sus palabras están en él."""
+    propias, fuente = palabras(texto), set(palabras(" ".join(citados)))
+    return len(propias) >= 4 and sum(p in fuente for p in propias) >= 0.9 * len(propias)
+
+
+def sobra(texto, citados, anterior, numerico):
+    """¿Se puede quitar este trozo citado del texto mostrado? Solo si es una copia literal del
+    texto citado que repite lo que la frase anterior ya dice:
+    - va entre paréntesis justo después de la paráfrasis;
+    - tiene cifras (líneas de datos) y todas ya están escritas en lo que va desde la penúltima
+      marca [n] (la frase anterior, aunque ya lleve la marca de otra fuente);
+    - no tiene cifras (texto, o la definición de un indicador) y al menos la mitad de sus
+      palabras con contenido ya están en la frase anterior.
+    Si el trozo aporta algo que no se ha escrito (p. ej., continúa la frase con la cifra), se
+    mantiene: quitarlo dejaría la frase incompleta."""
+    if not es_copia_literal(texto, citados):
+        return False
+    linea = anterior.rsplit("\n", 1)[-1]
+    if linea.rstrip().endswith("("):
+        return True
+    # De una línea de datos cuentan el año y el valor (no el año base de la unidad: «… de 2015»).
+    datos = patron_linea_datos().findall(texto)
+    cifras = [n for _, anio, valor in datos for n in numeros(f"{anio} {valor.split()[0]}")] or numeros(texto)
+    if numerico and cifras:
+        return all(c in numeros("]".join(linea.rsplit("]", 2)[-2:])) for c in cifras)
+    frase = re.split(r"[.!?]\s", linea.rstrip())[-1]
+    contenido = [p for p in palabras(texto) if len(p) >= 4]
+    ya_dicho = set(palabras(frase))
+    return len(contenido) >= 3 and sum(p in ya_dicho for p in contenido) >= 0.5 * len(contenido)
+
+
+def patron_linea_datos():
+    """Expresión de las líneas de valores de consulta_numerica.lineas(): «Ámbito, año: valor
+    unidad». Se construye con los nombres reales de los ámbitos (alguno lleva comas)."""
+    nombres = sorted((a["nombre"] for a in catalogo()["ambitos"].values()), key=len, reverse=True)
+    return re.compile(rf"({'|'.join(map(re.escape, nombres))}), (\d{{4}}): ([^;\n]+?)(?=\.\s|\.?\s*(?:;|\n|$))")
+
+
+def separar_lineas(citado):
+    """Cuando una cita abarca varias líneas de un resultado numérico, la API devuelve su texto
+    pegado («… anualEstados Unidos, 2009: …»): se separan con «; » para mostrarlo."""
+    nombres = sorted((a["nombre"] for a in catalogo()["ambitos"].values()), key=len, reverse=True)
+    citado = re.sub(rf"(?<=\w)(?=(?:{'|'.join(map(re.escape, nombres))}), \d{{4}}: )", "; ", citado)
+    return re.sub(r"(?<=\w)(?=Cálculo: )", "; ", citado)
+
+
+def reformular(texto, anterior):
+    """Reescribe las líneas de datos copiadas en un trozo citado de un resultado numérico:
+    «España, 2009: 17,9 % …» -> «17,9 % … en 2009» (o «En 2009, 17,9 % …» a principio de
+    frase; sin el año si la frase ya lo dice), con el ámbito entre paréntesis una sola vez si
+    no aparece en los dos últimos párrafos; y quita el prefijo «Cálculo:». Las cifras no se tocan."""
+    contexto = "\n\n".join(anterior.split("\n\n")[-2:])
+    frase = re.split(r"[.:;!?]\s|\n", anterior)[-1]
+    inicio_frase = anterior.rstrip(" ")[-1:] in ("", ".", "\n")
+
+    def plantilla(m):
+        nonlocal contexto
+        ambito, anio, valor = m.groups()
+        sufijo = "" if ambito in contexto else f" ({ambito})"
+        contexto += ambito
+        if anio in frase:
+            return f"{valor}{sufijo}"
+        if inicio_frase and m.start() == 0:
+            return f"En {anio}, {valor}{sufijo}"
+        return f"{valor} en {anio}{sufijo}"
+
+    return re.sub(r"Cálculo:\s*", "", patron_linea_datos().sub(plantilla, texto))
+
+
+def con_marcas(bloques_respuesta, datos):
+    """Texto con marcas [n] tras cada trozo citado y la lista de fuentes citadas. Las copias
+    literales que repiten la frase anterior se sustituyen por su marca (ver sobra())."""
+    indices, fuentes, partes = {}, [], []
+    for bloque in bloques_respuesta:
+        if bloque.type != "text":
+            continue
+        marcas = []
+        for c in bloque.citations or []:
+            if c.type != "search_result_location":
+                continue
+            i = c.search_result_index
+            if i not in indices:
+                indices[i] = len(indices) + 1
+                fuentes.append(Fuente(indices[i], datos[i]["cita"], datos[i]["url"]))
+            fuente = fuentes[indices[i] - 1]
+            citado = separar_lineas(c.cited_text)
+            if citado not in fuente.citado:
+                fuente.citado.append(citado)
+            if f"[{indices[i]}]" not in marcas:
+                marcas.append(f"[{indices[i]}]")
+        texto = bloque.text
+        citas = [c for c in bloque.citations or [] if c.type == "search_result_location"]
+        punto = ""
+        if citas and sobra(texto, [separar_lineas(c.cited_text) for c in citas], "".join(partes),
+                           all(datos[c.search_result_index]["numerico"] for c in citas)):
+            # Si la copia cerraba la frase, se conserva el punto: «… promedio [1].»
+            if texto.rstrip().endswith(".") and "".join(partes).rstrip()[-1:] not in ".:;!?":
+                punto = "."
+            texto = ""
+        elif citas and all(datos[c.search_result_index]["numerico"] for c in citas):
+            texto = reformular(texto, "".join(partes))
+        if marcas:
+            sin_espacio = texto.rstrip()
+            texto = sin_espacio + " " + "".join(marcas) + punto + texto[len(sin_espacio):]
+        if partes and partes[-1][-1:] in ".:;!?" and texto[:1].isalnum():
+            texto = " " + texto
+        partes.append(texto)
+    texto = "".join(partes)
+    texto = re.sub(r"(\[\d+\])(?:\s*(?:y|,|;)?\s*\1)+", r"\1", texto)   # «[4] y [4]» -> «[4]»
+    texto = re.sub(r"\(\s*((?:\[\d+\])+)\s*\)", r"\1", texto)    # «( [3])» -> «[3]»
+    texto = re.sub(r"[ \t]+(\[\d+\])", r" \1", texto)               # un solo espacio antes de la marca
+    texto = re.sub(r"(\[\d+\])\s*[;,]\s*(?=\[\d+\])", r"\1", texto)      # «[8]; [9]» -> «[8][9]»
+    return texto, fuentes
+
+
+def revisar(r, datos, textos_evidencia):
+    """Pasa el verificador a una respuesta del LLM."""
+    texto, fuentes = con_marcas(r.bloques, datos)
+    texto_sin_marcas = r.texto.strip()
+    if texto_sin_marcas.rstrip(".") == abstencion():
+        return Borrador(abstencion(), [], True, [], [])
+    if not fuentes:
+        return Borrador(abstencion(), [], True, [], [], sin_citas=True)
+    return Borrador(texto.strip(), fuentes, False, numeros_sin_respaldo(texto_sin_marcas, textos_evidencia),
+                    cifras_sin_cita(r.bloques))
+
+
+def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, elementos=()):
+    """Llama al LLM con las evidencias, verifica la respuesta y, si tiene números sin
+    respaldo, la regenera una vez. Si el LLM falla, devuelve la frase de abstención con una
+    alerta (la aplicación muestra entonces las evidencias)."""
+    inicio = time.perf_counter()
+    bloques, datos = bloques_evidencia(evidencias, resultados)
+    pregunta_texto = {"type": "text", "text": mensaje_usuario(pregunta, suposiciones, no_disponible, elementos)}
+    # Lo que el verificador acepta como respaldo: el texto y el título de cada bloque, las
+    # líneas numéricas (redondeadas, como las recibe el LLM) y lo que dice el propio mensaje.
+    textos = ([e.texto for e in evidencias] + [d["cita"] for d in datos]
+              + [l for res in resultados for l in res.lineas()]
+              + [pregunta] + list(suposiciones) + list(no_disponible) + list(elementos))
+    # Las comparaciones tienen su propia configuración de effort y razonamiento (config.yaml).
+    proposito = "comparar" if elementos else "generar"
+    try:
+        r = llamar(proposito, prompt_sistema(), [{"role": "user", "content": bloques + [pregunta_texto]}])
+    except ErrorLLM as error:
+        return RespuestaGenerada(abstencion(), [], True, [f"LLM no disponible: {error}. Se muestran las "
+                                                          "evidencias recuperadas sin redactar."],
+                                 time.perf_counter() - inicio)
+    coste, tokens = r.coste_usd, {"entrada": r.tokens_entrada, "salida": r.tokens_salida}
+    borrador, alertas, reintentos = revisar(r, datos, textos), [], 0
+
+    reintentar_sin_cita = cargar_config()["verificador"]["reintentar_si_cifras_sin_cita"]
+    if borrador.sin_respaldo or (reintentar_sin_cita and borrador.sin_cita):
+        reintentos = 1
+        motivo = (f"números sin respaldo {borrador.sin_respaldo}; " if borrador.sin_respaldo else "") + \
+                 (f"cifras sin cita {borrador.sin_cita}" if borrador.sin_cita else "")
+        revision = {"type": "text", "text": mensaje_revision(borrador.sin_respaldo,
+                                                             borrador.sin_cita if reintentar_sin_cita else [])}
+        try:
+            r2 = llamar(proposito, prompt_sistema(), [{"role": "user", "content": bloques + [pregunta_texto, revision]}],
+                        nota=f"reintento del verificador: {motivo}")
+            coste += r2.coste_usd
+            tokens = {"entrada": tokens["entrada"] + r2.tokens_entrada, "salida": tokens["salida"] + r2.tokens_salida}
+            segundo = revisar(r2, datos, textos)
+            # Se queda la nueva versión salvo que haya empeorado: abstención, sin citas, más
+            # números sin respaldo o, con los mismos, más cifras sin cita.
+            mejor = (len(segundo.sin_respaldo), len(segundo.sin_cita)) <= (len(borrador.sin_respaldo),
+                                                                          len(borrador.sin_cita))
+            if not segundo.abstencion and mejor:
+                if segundo.sin_respaldo:
+                    resultado = "persisten números sin respaldo (se muestra el aviso)."
+                elif reintentar_sin_cita and segundo.sin_cita:
+                    resultado = "ya no hay números sin respaldo, pero quedan cifras sin cita."
+                else:
+                    resultado = "corregido."
+                alertas.append(f"Verificador: reintento ({motivo.rstrip('; ')}); {resultado}")
+                borrador = segundo
+            else:
+                alertas.append("Verificador: el reintento no mejoró la respuesta; se mantiene la primera versión.")
+        except ErrorLLM as error:
+            alertas.append(f"Verificador: el reintento falló ({error}); se mantiene la primera versión.")
+
+    texto = borrador.texto
+    if borrador.sin_citas:
+        alertas.append("La respuesta no tenía ninguna cita: se trata como abstención.")
+    for numero in borrador.sin_respaldo:
+        alertas.append(f"Número sin respaldo en las evidencias ni en los cálculos: {numero}")
+    if borrador.sin_respaldo:
+        texto += "\n\n" + AVISO_SIN_VERIFICAR.format(", ".join(borrador.sin_respaldo))
+    for numero in borrador.sin_cita:
+        alertas.append(f"Cifra sin cita en la respuesta: {numero}")
+    return RespuestaGenerada(texto, borrador.fuentes, borrador.abstencion, alertas, time.perf_counter() - inicio,
+                             coste, tokens, reintentos)

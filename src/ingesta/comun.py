@@ -17,8 +17,20 @@ from src.config import cargar_config, ruta
 
 COLUMNAS_FUENTES = [
     "fuente_id", "archivo", "titulo", "autor_institucion", "tipo", "formato", "url",
-    "fecha_descarga", "periodo_cubierto", "licencia", "notas",
+    "fecha_descarga", "periodo_cubierto", "licencia", "en_repo", "idioma", "notas",
 ]
+
+
+def si_no(valor):
+    """True/False -> 'si'/'no' (columna en_repo: si el archivo se sube a git)."""
+    return "si" if valor else "no"
+
+
+def periodo_de_hitos(hitos):
+    """Periodo orientativo que cubren unos hitos, p. ej. [H7, H8] -> '2007-2015'."""
+    definiciones = cargar_config()["hitos"]
+    anios = [int(a) for h in hitos for a in definiciones[h]["periodo"].split("-")]
+    return f"{min(anios)}-{max(anios)}"
 
 
 def descargar(url, destino, user_agent=None):

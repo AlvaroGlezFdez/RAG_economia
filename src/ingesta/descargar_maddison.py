@@ -41,6 +41,8 @@ def main():
         "fecha_descarga": hoy(),
         "periodo_cubierto": f"{int(anios.min())}-{int(anios.max())}",
         "licencia": "CC BY 4.0",
+        "en_repo": "si",
+        "idioma": "en",
         "notas": (f"Página de la versión: {cfg['url_pagina']}. Se usan las hojas "
                   "'Full data' (países) y 'Regional data' (mundo)."),
     })

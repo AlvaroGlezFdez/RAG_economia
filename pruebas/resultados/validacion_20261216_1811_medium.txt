@@ -1,0 +1,526 @@
+V03
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+
+── Evidencias recuperadas (sin redactar) ───────────────────────────────────────────────────────────
+ · [WIKI_GRAN_DEPRESION] Gran Depresión (similitud 0.838)
+     La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales …
+ · [WIKI_GRAN_DEPRESION] Gran Depresión › La difusión de la crisis (similitud 0.799)
+     El siguiente cuadro muestra la caída de la renta y la producción industrial entre el comienzo
+     de la crisis en 1929 y 1932, año que marcó el momento de mayor profundidad en el descenso de
+     los indicadores económicos. A principios de 1931, si bien persistía la deflación y la
+     desocupación era alta, los países más afectados eran los exportadores de …
+ · [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Visión general (similitud 0.792)
+     La crisis desencadenó la Gran Recesión, que, en ese momento, fue la recesión mundial más grave
+     desde la Gran Depresión (1929). …
+ · [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Los inicios (similitud 0.834)
+     El Banco Mundial, en su reporte Regulación Bancaria y Supervisión una Década Después de la
+     Crisis Financiera Global (2019|2020) dice tras el análisis de diez años de información «Hoy,
+     hay un extendido acuerdo de que la crisis fue causada por una toma excesiva de riesgo por parte
+     de las instituciones financieras. Los intermediarios financieros aumentaron su apalancamiento,
+     apoyándose fuertemente en …
+ · [WIKI_CRISIS_DEL_EURO] Crisis del euro › Causas (similitud 0.820)
+     Entre ellos están la globalización de las finanzas, las fáciles condiciones para acceder al
+     crédito entre 2002 y 2008 que incentivaron prácticas de préstamo de alto riesgo, la Gran
+     Recesión, los desequilibrios en el comercio internacional, la existencia de diferentes burbujas
+     en el sector inmobiliario que durante la crisis fueron pinchadas, la recesión global de
+     2008–2012, la política fiscal elegida …
+ · [WIKI_CRISIS_DE_LAS_HIPOTECAS_SUBPRIME] Crisis de las hipotecas subprime › La extensión del problema: agosto de 2007 › 2008 y el plan de rescate (similitud 0.803)
+     Lejos de amainar, los efectos de la crisis financiera se contagian a la economía real, entrando
+     Estados Unidos en una posible recesión económica, lo que obliga a tomar medidas que no logran
+     evitar la caída de la bolsa. a lo que se une la pérdida de beneficios de los principales bancos
+     del mundo. …
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 3 evidencias (mejor similitud 0.838) · Causas, política económica aplicada y
+ consecuencias de la crisis de 1929 (Gran Depresión). | Causes, economic policy applied and
+ consequences of the 1929 crisis (Great Depression).
+ - crisis de 2008: 3 evidencias (mejor similitud 0.834) · Causas, política económica aplicada y
+ consecuencias de la crisis financiera global de 2008. | Causes, economic policy applied and
+ consequences of the 2008 global financial crisis.
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La crisis de 1929 se interpreta como la Gran Depresión, con periodo 1929-1933, y la de 2008 como
+ la crisis financiera global, con periodo 2007-2010.
+ - Se usa el crecimiento del PIB real de Estados Unidos como indicador principal, por ser el país de
+ origen de ambas crisis; el catálogo no tiene datos de crecimiento del PIB de 1929-1933 para otros
+ países.
+ - Los datos anuales de crecimiento de 1929-1933 podrían no estar disponibles en el catálogo; la
+ explicación se basará en los textos.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - El catálogo de crecimiento del PIB para Estados Unidos anterior a 1961 podría no cubrir
+ completamente 1929-1933; por ello las cifras de esos años dependen de la disponibilidad de datos.
+ - Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 1929–1933 (Banco Mundial
+ (World Development Indicators)): Sin datos para Estados Unidos antes de 1961 (la serie empieza en
+ 1961).
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - LLM no disponible: Respuesta cortada al llegar a max_tokens (4000).. Se muestran las evidencias
+ recuperadas sin redactar.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.67 s | buscar 0.81 s | sql 0.04 s | generar 17.55 s | total 23.06 s | coste 0.00045 $
+
+V04
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma como referencia la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial,
+   que cubre España desde 1991, y la evolución se describe como la serie anual de 2008 a 2015, con
+   el contexto y las causas de la crisis.
+
+   - **Serie anual del Banco Mundial:** La unidad es el porcentaje de la población activa y se trata
+   de una tasa, no de un importe. [1] Partiendo de un 11,3 % en 2008, el paro subió hasta un 26,1 %
+   en 2013  [1]. Después retrocedió: 24,4 % en 2014 y 22,1 % en 2015  [1].
+
+   - **Otra fuente con cifras distintas:** Un artículo sobre la crisis española sitúa el máximo en
+   2013 en un 26,94 % de la población activa, sin precisar la definición empleada En 2013 el
+   desempleo alcanzó su máximo, con un 26,94 % de la población activa, a partir de entonces el
+   empleo comenzó su recuperación. [2] Esta cifra no coincide con la del Banco Mundial y debe leerse
+   por separado.
+
+   - **Causas del salto inicial:** Una de las principales consecuencias durante el año 2008 sobre la
+   economía española fue el fuerte crecimiento del desempleo. [3] Las empresas recurrieron a
+   expedientes de regulación de empleo. Sobre el porqué de un aumento tan intenso, hay una discusión
+   latente entre el incremento de la población activa y la excesiva rigidez laboral. [4]
+
+   - **Ajuste público:** El gobierno aprobó recortes que reducían en promedio un 5 % el salario de
+   los funcionarios y congelaban las pensiones. [5]
+
+   - **Recuperación:** España salió de la recesión en 2014, con un crecimiento del 1,4 % del PIB, y
+   en ese año se crearon 433 000 puestos de trabajo. [2] La misma fuente recoge un 23,78 % de
+   desempleo en 2015, cifra que no coincide con la de la serie del Banco Mundial.
+
+   - **Contexto de renta:** El PIB per cápita pasó del 105 % de la media de la Unión Europea en 2006
+   a representar el 95 % en 2013. [6]
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «Indicador: Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT)
+     (SL.UEM.TOTL.ZS). Unidad: % de la población activa. Año base: no aplica. Precios: no aplica (es
+     una tasa o una proporción, no un importe). Tipo de medida: tasa (porcentaje).»
+     «España, 2008: 11,3 % de la población activaEspaña, 2009: 17,9 % de la población activaEspaña,
+     2010: 19,9 % de la población activaEspaña, 2011: 21,4 % de la población activaEspaña, 2012:
+     24,8 % de la población activaEspaña, 2013: 26,1 % de la población activa»
+     «España, 2014: 24,4 % de la población activaEspaña, 2015: 22,1 % de la población activa»
+ [2] [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › El inicio de la recuperaciónː 2014
+     https://es.wikipedia.org/w/index.php?title=Crisis_econ%C3%B3mica_espa%C3%B1ola_%282008-2014%29&oldid=176428618
+     «En 2013 el desempleo alcanzó su máximo, con un 26,94 % de la población activa, a partir de
+     entonces el empleo comenzó su recuperación. España dejó atrás la recesión en 2014 con un
+     crecimiento del 1,4 % del PIB, que continuaría con una cifra del 3,2 % en 2015. En 2014 se
+     crearon 433 000 puestos de trabajo y el desempleo bajó hasta el 23,78 % en 2015.»
+ [3] [WIKI_GRAN_RECESION] Gran Recesión › Crisis en la Unión Europea › Crisis económica en España
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Una de las principales consecuencias durante el año 2008 sobre la economía española fue el
+     fuerte crecimiento del desempleo. En 2008, un gran número de empresas presentaron expedientes
+     de regulación de empleo (EREs), entre otras, Bridgestone (2.463 empleos),»
+ [4] [WIKI_GRAN_RECESION] Gran Recesión › Crisis en la Unión Europea › Crisis económica en España
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Hay una discusión latente sobre las razones por las que el paro aumentó mucho más en España:
+     incremento de la población activa o excesiva rigidez laboral. Otros buscan las causas del crash
+     financiero en los salarios de los altos ejecutivos, en la dependencia del sector de la
+     construcción, o la ausencia de eficacia de los organismos reguladores. Los efectos de la crisis
+     económica también han tuvieron un fuerte impacto en el sistema financiero español.»
+ [5] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Respuesta › Medidas de ajuste nacionales
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «España: ante la situación de déficit, el gobierno español empezó a tomar medidas de recorte en
+     el gasto público. El 27 de mayo el gobierno de José Luis Rodríguez Zapatero consiguió aprobar
+     los recortes, que llevarían a una disminución del salario de los funcionarios en 5% de media, y
+     una reducción de algunas medidas sociales, como la congelación de las pensiones. A principios
+     de junio se reunieron sindicatos y patronal para cerrar la reforma laboral.»
+ [6] [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Indicadores de la crisis › Producto interior bruto
+     https://es.wikipedia.org/w/index.php?title=Crisis_econ%C3%B3mica_espa%C3%B1ola_%282008-2014%29&oldid=176428618
+     «Esta serie de recesiones provocaron que el PIB per cápita de España pasase de ser el 105 % de
+     la media de la Unión Europea en 2006 a representar un 95 % de la misma en 2013. Crecimiento
+     interanual del PIB en España (base 2010)»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·ESP·BM_SL.UEM.TOTL.ZS] (valores; router)
+   ámbito  año  valor
+   España 2008 11,254
+   España 2009 17,857
+   España 2010  19,86
+   España 2011  21,39
+   España 2012 24,789
+   España 2013 26,094
+   España 2014 24,441
+   España 2015 22,057
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial, que cubre España
+ desde 1991.
+ - Se interpreta la pregunta como la evolución de las cifras anuales de 2008 a 2015, por lo que se
+ incluyen también las causas y el contexto de la crisis.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Cifra sin cita en la respuesta: 11,3
+ - Cifra sin cita en la respuesta: 26,1
+ - Cifra sin cita en la respuesta: 24,4
+ - Cifra sin cita en la respuesta: 22,1
+ - Cifra sin cita en la respuesta: 23,78
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.56 s | buscar 0.09 s | sql 0.01 s | generar 11.75 s | total 14.41 s | coste 0.00189 $
+
+V05
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?
+Tipo detectado: mixta   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+
+── Evidencias recuperadas (sin redactar) ───────────────────────────────────────────────────────────
+ · [WIKI_CRISIS_DEL_PETROLEO_DE_1973] Crisis del petróleo de 1973 › Control de precios y racionamiento (similitud 0.834)
+     La crisis se agravó aún más a causa del control de los precios en Estados Unidos, que limitó el
+     precio del «petróleo antiguo» (ya descubierto), mientras permitía que el petróleo recién
+     descubierto pudiera ser vendido a un precio más elevado, lo que supuso una retirada del
+     petróleo antiguo del mercado y una escasez artificial. El objetivo era promover las
+     prospecciones …
+ · [WIKI_ESTANFLACION] Estanflación › Historia › Crisis del petróleo (similitud 0.833)
+     La crisis del petróleo de 1973 consolidó la creación de un nuevo fenómeno hasta entonces poco
+     conocido: la «estanflación». El extraordinario aumento del precio de este recurso produjo entre
+     otros efectos un enorme aumento en los costos de producción, lo que obligó a las empresas a
+     elevar los precios de los bienes en esa misma proporción. …
+ · [WIKI_CRISIS_DEL_PETROLEO_DE_1973] Crisis del petróleo de 1973 › Causas de la crisis (similitud 0.821)
+     El petróleo, sobre todo el procedente de Oriente Medio, se pagaba en dólares estadounidenses,
+     con los precios también fijados en dólares. Durante el mandato del presidente Richard Nixon, el
+     modelo económico estadounidense estaba ya agotado, el crecimiento era nulo, y sin embargo la
+     inflación ya empezaba a ser preocupante. Durante el verano de 1971, Nixon estaba bajo una
+     fuerte presión …
+ · [WIKI_CRISIS_DEL_PETROLEO_DE_1979] Crisis del petróleo de 1979 (similitud 0.780)
+     La crisis del petróleo de 1979, también conocida como segunda crisis del petróleo, tras la
+     habida en 1973, se produjo bajo los efectos conjugados de la revolución iraní y de la guerra
+     Irán-Irak. El precio del petróleo se multiplicó por 2,7 desde mediados de 1978 hasta 1981. …
+ · [WIKI_CRISIS_DEL_PETROLEO_DE_1979] Crisis del petróleo de 1979 › Cronología (similitud 0.776)
+     Tanto la OPEP como otros países productores aprovechan la situación: Los precios se disparan.
+     Finalmente, a finales de 1981 la situación se empieza a normalizar con la bajada generalizada
+     de precios por parte de los países productores. …
+ · [WIKI_GRAN_RECESION] Gran Recesión › Crisis en el mundo › Antecedentes: Elevados precios de las materias primas (similitud 0.766)
+     Así se consideraba años después. En enero de 2008, el precio del petróleo superó los 100
+     dólares el barril por primera vez en su historia, y alcanzó los 147 dólares por barril en julio
+     debido a fenómenos especulativos de alta volatilidad que condujeron a un fuerte descenso
+     durante el mes de agosto. …
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Inflación, precios al consumidor (% anual) — Zona del Euro, Estados Unidos, periodo consultado 1972–1976 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·EMU+USA·BM_FP.CPI.TOTL.ZG] (valores; router)
+           ámbito  año     valor
+    Zona del Euro 1972  5,906251
+    Zona del Euro 1973  7,915543
+    Zona del Euro 1974  14,66485
+    Zona del Euro 1975 12,227066
+    Zona del Euro 1976   9,71142
+   Estados Unidos 1972  3,272278
+   Estados Unidos 1973   6,17776
+   Estados Unidos 1974 11,054805
+   Estados Unidos 1975  9,143147
+   Estados Unidos 1976  5,744813
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (EMU). Composición según la API del Banco Mundial
+   (/region/EMU/country), vigente en la fecha de descarga: 21 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'EMU', 1972, 1976]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'EMU']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'USA', 1972, 1976]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'USA']
+
+ Inflación, precios al consumidor (% anual) — Zona del Euro, Estados Unidos, periodo consultado 1978–1982 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·EMU+USA·BM_FP.CPI.TOTL.ZG] (valores; router)
+           ámbito  año     valor
+    Zona del Euro 1978  7,573706
+    Zona del Euro 1979  8,465332
+    Zona del Euro 1980  13,54007
+    Zona del Euro 1981 11,509756
+    Zona del Euro 1982  9,584937
+   Estados Unidos 1978  7,630964
+   Estados Unidos 1979 11,254471
+   Estados Unidos 1980 13,549202
+   Estados Unidos 1981 10,334715
+   Estados Unidos 1982  6,131427
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (EMU). Composición según la API del Banco Mundial
+   (/region/EMU/country), vigente en la fecha de descarga: 21 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'EMU', 1978, 1982]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'EMU']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'USA', 1978, 1982]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis del petróleo de 1973: 3 evidencias (mejor similitud 0.834) · Crisis del petróleo de 1973:
+ causas, política económica aplicada y efectos sobre la inflación y los precios | 1973 oil crisis:
+ causes, economic policy applied and effects on inflation and prices
+ - crisis del petróleo de 1979: 3 evidencias (mejor similitud 0.832) · Crisis del petróleo de 1979:
+ causas, política económica aplicada y efectos sobre la inflación y los precios | 1979 oil crisis:
+ causes, economic policy applied and effects on inflation and prices
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La pregunta no indica un país, así que se usan la Zona del Euro (EMU) y Estados Unidos como
+ referencias, porque el indicador mundial (WLD) no tiene datos en los años setenta.
+ - Los periodos de las crisis se toman como 1972-1976 para la crisis de 1973 y 1978-1982 para la
+ crisis de 1979, para recoger el año previo y los posteriores.
+ - Se usa la inflación de precios al consumidor (% anual) del Banco Mundial como medida principal de
+ inflación.
+ - Para EUROSTAT.IPCA_MEDIA_ANUAL se usa el ámbito ESTAT_EA (Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)) en lugar
+ de EMU: es la misma región en otra fuente, con composición o método distintos.
+ - Para EUROSTAT.IPCA_DICIEMBRE se usa el ámbito ESTAT_EA (Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026)) en lugar
+ de EMU: es la misma región en otra fuente, con composición o método distintos.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - El indicador mundial de inflación (WLD) no tiene datos en los años setenta, por lo que no se
+ incluye una serie global para esa década.
+ - Total, Annual average rate of change (Eurostat) — Euro area (EA11-1999, EA12-2001, EA13-2007,
+ EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026), periodo consultado
+ 1972–1976 (Eurostat (Comisión Europea)): Sin datos para Euro area (EA11-1999, EA12-2001, EA13-2007,
+ EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) antes de 1997 (la
+ serie empieza en 1997).
+ - Total, Annual rate of change, dato del mes 12 (Eurostat) — Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026), periodo
+ consultado 1972–1976 (Eurostat (Comisión Europea)): Sin datos para Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) antes de
+ 1997 (la serie empieza en 1997).
+ - Total, Annual average rate of change (Eurostat) — Euro area (EA11-1999, EA12-2001, EA13-2007,
+ EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026), periodo consultado
+ 1978–1982 (Eurostat (Comisión Europea)): Sin datos para Euro area (EA11-1999, EA12-2001, EA13-2007,
+ EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) antes de 1997 (la
+ serie empieza en 1997).
+ - Total, Annual rate of change, dato del mes 12 (Eurostat) — Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026), periodo
+ consultado 1978–1982 (Eurostat (Comisión Europea)): Sin datos para Euro area (EA11-1999, EA12-2001,
+ EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) antes de
+ 1997 (la serie empieza en 1997).
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - LLM no disponible: Respuesta cortada al llegar a max_tokens (4000).. Se muestran las evidencias
+ recuperadas sin redactar.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 7.06 s | buscar 0.16 s | sql 0.04 s | generar 16.82 s | total 24.08 s | coste 0.00081 $
+
+V07
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Para esta respuesta, «Mundo» equivale al agregado WLD, «Europa» al agregado ECS (Europa y Asia
+   central), «Asia» se desglosa en Asia oriental y el Pacífico (EAS) y Asia meridional (SAS), el
+   indicador es el crecimiento del PIB real y el periodo es 2019–2023.
+
+   Todas las cifras están medidas a precios constantes, es decir, descontada la inflación Indicador:
+   Crecimiento del PIB (% anual) (NY.GDP.MKTP.KD.ZG). Unidad: % de variación anual. Año base: no
+   aplica. Precios: real (a precios constantes, descontada la inflación). Tipo de medida: tasa
+   (porcentaje). [1].
+
+   **Mundo.** La economía mundial creció 2,7 % en 2019, se contrajo 2,9 % en 2020 y se recuperó
+   hasta 6,5 % en 2021. Después se moderó: 3,4 % en 2022 y 2,9 % en 2023  [1].
+
+   **Europa y Asia central.** La región avanzó 1,8 % en 2019 y retrocedió 5,4 % en 2020. Luego subió
+   6,8 % en 2021 y 3,4 % en 2022, para cerrar 2023 con 1,0 %  [1].
+
+   **Asia oriental y el Pacífico.** Esta agrupación registró 4,0 % en 2019, apenas −0,1 % en 2020 y
+   6,5 % en 2021. Tras 3,1 % en 2022, alcanzó 4,1 % en 2023  [1].
+
+   **Asia meridional.** Partió de 4,1 % en 2019, sufrió una caída de 5,0 % en 2020 y experimentó el
+   mayor rebote del periodo con 9,2 % en 2021. Sus tasas siguieron siendo altas: 7,1 % en 2022 y 6,8
+   % en 2023  [1].
+
+   **Comparación.** En 2019, el crecimiento mundial superó en 0,8 puntos porcentuales al de Europa y
+   Asia central, pero quedó 1,4 puntos porcentuales por debajo tanto de Asia oriental y el Pacífico
+   como de Asia meridional  [1]. En 2023, la ventaja frente a Europa y Asia central se amplió a 1,8
+   puntos porcentuales, mientras que el mundo quedó 1,2 puntos porcentuales por debajo de Asia
+   oriental y el Pacífico y 3,9 puntos porcentuales por debajo de Asia meridional  [1].
+
+   En síntesis, el mundo creció más que Europa y Asia central al inicio y al final del periodo, pero
+   por debajo de ambas agrupaciones asiáticas en esos mismos años.
+
+   **Lo que no se puede responder con las fuentes disponibles:** las diferencias entre el mundo y
+   las demás regiones en 2020, 2021 y 2022 no figuran en los datos disponibles, ni tampoco las
+   causas de estas trayectorias.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Indicador: Crecimiento del PIB (% anual) (NY.GDP.MKTP.KD.ZG). Unidad: % de variación anual.
+     Año base: no aplica. Precios: real (a precios constantes, descontada la inflación). Tipo de
+     medida: tasa (porcentaje).»
+     «Mundo, 2019: 2,7 % de variación anualMundo, 2020: -2,9 % de variación anualMundo, 2021: 6,5 %
+     de variación anualMundo, 2022: 3,4 % de variación anualMundo, 2023: 2,9 % de variación anual»
+     «Europa y Asia central, 2019: 1,8 % de variación anualEuropa y Asia central, 2020: -5,4 % de
+     variación anualEuropa y Asia central, 2021: 6,8 % de variación anualEuropa y Asia central,
+     2022: 3,4 % de variación anualEuropa y Asia central, 2023: 1,0 % de variación anual»
+     «Asia oriental y el Pacífico, 2019: 4,0 % de variación anualAsia oriental y el Pacífico, 2020:
+     -0,1 % de variación anualAsia oriental y el Pacífico, 2021: 6,5 % de variación anualAsia
+     oriental y el Pacífico, 2022: 3,1 % de variación anualAsia oriental y el Pacífico, 2023: 4,1 %
+     de variación anual»
+     «Asia meridional, 2019: 4,1 % de variación anualAsia meridional, 2020: -5,0 % de variación
+     anualAsia meridional, 2021: 9,2 % de variación anualAsia meridional, 2022: 7,1 % de variación
+     anualAsia meridional, 2023: 6,8 % de variación anual»
+     «Cálculo: 2019: Mundo, 0,8 puntos porcentuales más que Europa y Asia centralCálculo: 2019:
+     Mundo, 1,4 puntos porcentuales menos que Asia oriental y el PacíficoCálculo: 2019: Mundo, 1,4
+     puntos porcentuales menos que Asia meridional»
+     «Cálculo: 2023: Mundo, 1,8 puntos porcentuales más que Europa y Asia centralCálculo: 2023:
+     Mundo, 1,2 puntos porcentuales menos que Asia oriental y el PacíficoCálculo: 2023: Mundo, 3,9
+     puntos porcentuales menos que Asia meridional»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·WLD+ECS+EAS+SAS·BM_NY.GDP.MKTP.KD.ZG] (comparar_ambitos; router)
+                        ámbito  año     valor
+                         Mundo 2019  2,680309
+                         Mundo 2020 -2,886212
+                         Mundo 2021  6,485089
+                         Mundo 2022  3,440011
+                         Mundo 2023  2,859385
+         Europa y Asia central 2019  1,831498
+         Europa y Asia central 2020 -5,375849
+         Europa y Asia central 2021  6,824607
+         Europa y Asia central 2022  3,428102
+         Europa y Asia central 2023  1,046954
+   Asia oriental y el Pacífico 2019  4,040906
+   Asia oriental y el Pacífico 2020 -0,090665
+   Asia oriental y el Pacífico 2021  6,480376
+   Asia oriental y el Pacífico 2022  3,051559
+   Asia oriental y el Pacífico 2023  4,071195
+               Asia meridional 2019  4,094543
+               Asia meridional 2020 -4,987502
+               Asia meridional 2021    9,2466
+               Asia meridional 2022  7,101154
+               Asia meridional 2023  6,784864
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (WLD). Composición según la API del Banco Mundial
+   (/region/WLD/country), vigente en la fecha de descarga: 217 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (ECS). Composición según la API del Banco Mundial
+   (/region/ECS/country), vigente en la fecha de descarga: 58 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (EAS). Composición según la API del Banco Mundial
+   (/region/EAS/country), vigente en la fecha de descarga: 37 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (SAS). Composición según la API del Banco Mundial
+   (/region/SAS/country), vigente en la fecha de descarga: 6 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 2019: Mundo, 0,848811 puntos porcentuales más que Europa y Asia central (2,680309 −
+   1,831498)
+   Cálculo: 2019: Mundo, 1,360597 puntos porcentuales menos que Asia oriental y el Pacífico
+   (2,680309 − 4,040906)
+   Cálculo: 2019: Mundo, 1,414234 puntos porcentuales menos que Asia meridional (2,680309 −
+   4,094543)
+   Cálculo: 2023: Mundo, 1,812431 puntos porcentuales más que Europa y Asia central (2,859385 −
+   1,046954)
+   Cálculo: 2023: Mundo, 1,211811 puntos porcentuales menos que Asia oriental y el Pacífico
+   (2,859385 − 4,071195)
+   Cálculo: 2023: Mundo, 3,925479 puntos porcentuales menos que Asia meridional (2,859385 −
+   6,784864)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «Mundo» se interpreta como el agregado WLD (Mundo, Banco Mundial).
+ - «Europa» se interpreta como el agregado ECS (Europa y Asia central, Banco Mundial), que es el
+ agregado europeo disponible en el catálogo para este indicador.
+ - «Asia» se interpreta como dos agregados: Asia oriental y el Pacífico (EAS) y Asia meridional
+ (SAS), porque el catálogo no tiene un agregado único de Asia.
+ - Se usa el crecimiento del PIB real (% anual) como indicador de la evolución del crecimiento
+ económico.
+ - El periodo es el pedido: de 2019 a 2023.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Cifra sin cita en la respuesta: 2,7
+ - Cifra sin cita en la respuesta: 2,9
+ - Cifra sin cita en la respuesta: 6,5
+ - Cifra sin cita en la respuesta: 3,4
+ - Cifra sin cita en la respuesta: 1,8
+ - Cifra sin cita en la respuesta: 5,4
+ - Cifra sin cita en la respuesta: 6,8
+ - Cifra sin cita en la respuesta: 1,0
+ - Cifra sin cita en la respuesta: 4,0
+ - Cifra sin cita en la respuesta: 0,1
+ - Cifra sin cita en la respuesta: 3,1
+ - Cifra sin cita en la respuesta: 4,1
+ - Cifra sin cita en la respuesta: 5,0
+ - Cifra sin cita en la respuesta: 9,2
+ - Cifra sin cita en la respuesta: 7,1
+ - Cifra sin cita en la respuesta: 0,8
+ - Cifra sin cita en la respuesta: 1,4
+ - Cifra sin cita en la respuesta: 1,2
+ - Cifra sin cita en la respuesta: 3,9
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 5.58 s | buscar 0.00 s | sql 0.02 s | generar 14.35 s | total 19.95 s | coste 0.00274 $

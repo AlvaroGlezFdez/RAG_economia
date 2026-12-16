@@ -22,7 +22,7 @@ import unicodedata
 from urllib.parse import quote, urlencode
 
 from src.config import cargar_config, ruta
-from src.ingesta.comun import descargar, hoy, registrar_fuente, relativa
+from src.ingesta.comun import descargar, hoy, periodo_de_hitos, registrar_fuente, relativa
 
 # Encabezado de sección en el texto plano de TextExtracts: "== Título ==", "=== Subtítulo ===".
 ENCABEZADO = re.compile(r"^(={2,6})\s*(.+?)\s*\1\s*$")
@@ -131,8 +131,10 @@ def main():
             "url": cfg["url_articulo"].format(titulo=quote(titulo.replace(" ", "_")),
                                               revision=revision["revid"]),
             "fecha_descarga": fecha,
-            "periodo_cubierto": "",
+            "periodo_cubierto": periodo_de_hitos(hitos),
             "licencia": cfg["licencia"],
+            "en_repo": "si",
+            "idioma": "es",
             "notas": (f"Hitos: {', '.join(hitos)}. Revisión {revision['revid']} del "
                       f"{revision['timestamp']}. Respuesta de la API en "
                       f"{relativa(carpeta_brutos / f'{nombre}.json')}"),

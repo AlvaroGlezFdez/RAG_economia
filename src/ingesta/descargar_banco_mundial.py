@@ -39,11 +39,12 @@ def metatipos(contenido):
     return {m["id"]: m["value"] for m in variable["metatype"]}
 
 
-def registrar_metadatos(fuente_id, destino, titulo, url, fecha, notas=""):
+def registrar_metadatos(fuente_id, destino, titulo, url, fecha, notas="", idioma="es"):
     registrar_fuente({
         "fuente_id": fuente_id, "archivo": relativa(destino), "titulo": titulo,
         "autor_institucion": INSTITUCION, "tipo": "metadatos", "formato": "JSON", "url": url,
-        "fecha_descarga": fecha, "periodo_cubierto": "", "licencia": "", "notas": notas,
+        "fecha_descarga": fecha, "periodo_cubierto": "", "licencia": "", "en_repo": "si",
+        "idioma": idioma, "notas": notas,
     })
 
 
@@ -81,7 +82,8 @@ def main():
         url = f"{base}/sources/2/series/{codigo}/metadata?format=json"
         destino = carpeta / f"serie_{codigo}.json"
         meta = metatipos(descargar(url, destino))
-        registrar_metadatos(f"BM_META_WDI_{codigo}", destino, f"Metadatos WDI: {nombre}", url, fecha)
+        registrar_metadatos(f"BM_META_WDI_{codigo}", destino, f"Metadatos WDI: {nombre}", url, fecha,
+                            idioma="en")
 
         url = (f"{base}/country/{';'.join(ambitos)}/indicator/{codigo}"
                f"?format=json&per_page=20000&date={cfg['anio_inicio']}:{anio_fin}")
@@ -95,7 +97,8 @@ def main():
             "autor_institucion": INSTITUCION, "tipo": "serie", "formato": "JSON", "url": url,
             "fecha_descarga": fecha,
             "periodo_cubierto": f"{min(anios)}-{max(anios)}" if anios else "",
-            "licencia": meta.get("License_Type", cfg["licencia_por_defecto"]),
+            "licencia": meta.get("License_Type", cfg["licencia_por_defecto"]), "en_repo": "si",
+            "idioma": "es",
             "notas": (f"Última actualización de la API: {ultima_actualizacion}. "
                       f"Metadatos en indicador_{codigo}.json y serie_{codigo}.json"),
         })

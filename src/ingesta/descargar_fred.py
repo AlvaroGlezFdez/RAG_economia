@@ -45,7 +45,8 @@ def main():
         datos = pd.read_csv(BytesIO(descargar(url_csv, destino_csv)))
         anios = pd.to_datetime(datos["observation_date"]).dt.year
 
-        comun = {"autor_institucion": INSTITUCION, "fecha_descarga": fecha, "licencia": condiciones}
+        comun = {"autor_institucion": INSTITUCION, "fecha_descarga": fecha, "licencia": condiciones,
+                 "en_repo": "si", "idioma": "en"}
         registrar_fuente({
             **comun, "fuente_id": f"FRED_{serie}", "archivo": relativa(destino_csv),
             "titulo": titulo, "tipo": "serie", "formato": "CSV", "url": url_csv,

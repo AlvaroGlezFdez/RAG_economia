@@ -10,8 +10,9 @@ openpyxl>=3.1,<4
 # Descarga de fuentes (solo en la ingesta previa, nunca al responder)
 requests>=2.32,<3
 
-# Extracción de texto de PDF
+# Extracción de texto de PDF y división en frases
 pypdf>=7.0,<8
+pysbd>=0.3.4,<0.4
 
 # Embeddings y base vectorial
 sentence-transformers>=6.0,<7
@@ -19,3 +20,6 @@ chromadb>=1.5,<2
 
 # Base relacional analítica para las series
 duckdb>=2.0,<3
+
+# LLM (solo para interpretar la pregunta y redactar la respuesta; ver src/generacion/llm.py)
+anthropic>=2.21,<3

@@ -1,0 +1,392 @@
+V03
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuestos:** «la crisis de 1929» se entiende como la Gran Depresión y «la crisis de 2008» como
+   la crisis financiera de 2007-2008, ambas centradas en Estados Unidos. Las cifras son el PIB real
+   por habitante de Estados Unidos.
+
+   **Diferencias señaladas por las evidencias**
+
+   - **Duración e intensidad:** la Gran Depresión se considera la más larga, la más profunda y la
+   que afectó a más países del siglo XX. Su duración depende de los países que se analicen, pero en
+   la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. [1]
+   - **Origen:** la crisis de 2007-2008 se atribuye sobre todo a la asunción de riesgos excesivos
+   por parte de las instituciones financieras estadounidenses relacionados con los préstamos
+   abusivos dirigidos a compradores de viviendas de bajos ingresos [2].
+   - **Causas:** la Gran Recesión asociada a 2008 se vincula también con fallos en la regulación
+   económica, la sobrevaloración de productos financieros, una crisis alimentaria mundial y la
+   subida del precio del petróleo [3].
+   - **Desarrollo:** en Estados Unidos, el colapso de 2007-2008 provocó la quiebra de medio centenar
+   de bancos y entidades financieras [4].
+   - **Alcance global:** una fuente sobre la crisis de 1931 indica que, como la de 2008-09, fue
+   verdaderamente global en su alcance [5], y que llevó a la intensificación de la Gran Depresión.
+
+   **Cifras del PIB real por habitante de Estados Unidos**
+
+   - 1929: 11.954,235 (dólares internacionales de 2011 (2011$)) [6].
+   - 2008: 50.275,746 (dólares internacionales de 2011 (2011$)) [6].
+
+   Ambas proceden de la Maddison Project Database, con precios reales y año base 2011, y los datos
+   históricos son estimaciones de distintos autores [6].
+
+   **Lo que no se puede responder con las evidencias**
+
+   - No hay una comparación numérica fiable de la caída económica entre ambas crisis, porque la
+   serie del Banco Mundial no tiene datos para Estados Unidos antes de 1960 [7].
+   - La evidencia sobre 1931 no coincide exactamente con 1929, por lo que no sirve para describir
+   directamente la crisis de 1929.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [2] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «La crisis financiera de 2007-2008 fue la crisis financiera más grave desde la Gran Depresión
+     (1929). La opinión predominante es que fue causada por la asunción de riesgos excesivos por
+     parte de las instituciones financieras estadounidenses relacionados con los préstamos abusivos
+     dirigidos a compradores de viviendas de bajos ingresos, que provocó el estallido de la burbuja
+     inmobiliaria de los Estados Unidos.»
+ [3] [WIKI_GRAN_RECESION] Gran Recesión
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Entre los principales factores que se atribuyen como causas de la crisis se encuentran los
+     fallos en la regulación económica, la sobrevaloración de productos financieros, la crisis
+     financiera de 2007-2008, una crisis alimentaria mundial, la subida del precio del petróleo por
+     la invasión de Irak por parte de Estados Unidos y la amenaza de una recesión en todo el mundo,
+     así como una crisis crediticia-hipotecaria y de confianza en los mercados.»
+ [4] [WIKI_GRAN_RECESION] Gran Recesión › Crisis en los Estados Unidos
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Tras varios meses de debilidad y pérdida de empleos, el fenómeno colapsó entre 2007 y 2008,
+     causando la quiebra de medio centenar de bancos y entidades financieras. Este colapso arrastró
+     a los valores bursátiles y a la capacidad de consumo y ahorro de la población.»
+ [5] [P01] Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333), p. 4
+     https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+     «The crisis of 1931, like that of 2008-09, was truly global in scope. The 1931 crisis led to
+     disaster, in that it led to the intensification and globalisation of the Great Depression, and
+     to all its many associated evils.»
+ [6] Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1929–2009 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+     https://dataverse.nl/api/access/datafile/421302
+     «Estados Unidos, 1929: 11.954,235 (dólares internacionales de 2011 (2011$))»
+     «Estados Unidos, 2008: 50.275,746 (dólares internacionales de 2011 (2011$))»
+     «Definición: Real GDP per capita in 2011$, según la hoja Notes del Excel. Las fuentes de cada
+     país y periodo se listan en la hoja Sources; los datos históricos son estimaciones de distintos
+     autores.»
+ [7] PIB per cápita (US$ a precios constantes de 2015) — Estados Unidos, periodo consultado 1929–2009 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026
+     «Aviso: Sin datos para Estados Unidos antes de 1960 (la serie empieza en 1960).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1929–2009 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+   [MPD_GDPPC·USA·MPD2023] (valores; router)
+           ámbito  año      valor
+   Estados Unidos 1929 11.954,235
+   Estados Unidos 1930 10.694,982
+   Estados Unidos 1931  9.930,963
+   Estados Unidos 1932  8.380,504
+   Estados Unidos 1933  8.048,225
+   Estados Unidos 1934  8.667,092
+   Estados Unidos 1935  9.680,839
+   Estados Unidos 1936 10.568,012
+   Estados Unidos 1937 11.295,099
+   Estados Unidos 1938 10.526,134
+   Estados Unidos 1939 11.171,448
+   Estados Unidos 1940 12.005,095
+   Estados Unidos 1941 13.553,402
+   Estados Unidos 1942 14.869,861
+   Estados Unidos 1943 16.050,217
+   Estados Unidos 1944 16.999,327
+   Estados Unidos 1945 16.477,552
+   Estados Unidos 1946 14.822,466
+   Estados Unidos 1947 14.311,547
+   Estados Unidos 1948 14.734,232
+   Estados Unidos 1949 14.196,672
+   Estados Unidos 1950     15.240
+   Estados Unidos 1951     16.125
+   Estados Unidos 1952     16.444
+   Estados Unidos 1953     16.917
+   Estados Unidos 1954     16.512
+   Estados Unidos 1955     17.370
+   Estados Unidos 1956     17.397
+   Estados Unidos 1957     17.406
+   Estados Unidos 1958     16.946
+   Estados Unidos 1959     17.900
+   Estados Unidos 1960     18.057
+   Estados Unidos 1961     18.175
+   Estados Unidos 1962     18.976
+   Estados Unidos 1963     19.514
+   Estados Unidos 1964     20.360
+   Estados Unidos 1965     21.390
+   Estados Unidos 1966     22.529
+   Estados Unidos 1967     22.842
+   Estados Unidos 1968     23.691
+   Estados Unidos 1969     24.195
+   Estados Unidos 1970     23.958
+   Estados Unidos 1971     24.394
+   Estados Unidos 1972     25.414
+   Estados Unidos 1973     26.602
+   Estados Unidos 1974     26.286
+   Estados Unidos 1975     25.956
+   Estados Unidos 1976     27.058
+   Estados Unidos 1977     28.001
+   Estados Unidos 1978     29.286
+   Estados Unidos 1979     29.949
+   Estados Unidos 1980     29.611
+   Estados Unidos 1981     30.056
+   Estados Unidos 1982     29.210
+   Estados Unidos 1983     30.158
+   Estados Unidos 1984     32.076
+   Estados Unidos 1985     33.023
+   Estados Unidos 1986     33.850
+   Estados Unidos 1987     34.730
+   Estados Unidos 1988     35.863
+   Estados Unidos 1989     36.756
+   Estados Unidos 1990     36.982
+   Estados Unidos 1991 36.463,958
+   Estados Unidos 1992 37.240,299
+   Estados Unidos 1993 37.761,535
+   Estados Unidos 1994  38.807,28
+   Estados Unidos 1995 39.390,625
+   Estados Unidos 1996 40.412,751
+   Estados Unidos 1997  41.722,67
+   Estados Unidos 1998 43.072,758
+   Estados Unidos 1999 44.575,849
+   Estados Unidos 2000  45.886,47
+   Estados Unidos 2001 45.878,009
+   Estados Unidos 2002 46.266,296
+   Estados Unidos 2003 47.157,995
+   Estados Unidos 2004 48.492,717
+   Estados Unidos 2005 49.654,761
+   Estados Unidos 2006  50.489,86
+   Estados Unidos 2007 50.901,745
+   Estados Unidos 2008 50.275,746
+   Estados Unidos 2009 48.452,934
+   Unidad: dólares internacionales de 2011 (2011$) | Año base: 2011 | Precios: real
+   Fuente: Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen) | Descarga: 2026-12-09
+   URL: https://dataverse.nl/api/access/datafile/421302
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['MPD_GDPPC', 'USA', 1929, 2009]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['MPD_GDPPC', 'USA']
+
+ PIB per cápita (US$ a precios constantes de 2015) — Estados Unidos, periodo consultado 1929–2009 (Banco Mundial (World Development Indicators))
+   [NY.GDP.PCAP.KD·USA·BM_NY.GDP.PCAP.KD] (valores; misma magnitud, otra fuente)
+           ámbito  año      valor
+   Estados Unidos 1960 18.991,545
+   Estados Unidos 1961 19.108,935
+   Estados Unidos 1962 19.965,144
+   Estados Unidos 1963 20.545,784
+   Estados Unidos 1964 21.437,584
+   Estados Unidos 1965 22.526,206
+   Estados Unidos 1966 23.714,939
+   Estados Unidos 1967 24.044,565
+   Estados Unidos 1968 24.948,357
+   Estados Unidos 1969 25.471,616
+   Estados Unidos 1970 25.231,127
+   Estados Unidos 1971 25.734,483
+   Estados Unidos 1972 26.798,534
+   Estados Unidos 1973 28.042,552
+   Estados Unidos 1974   27.637,3
+   Estados Unidos 1975 27.309,869
+   Estados Unidos 1976 28.509,143
+   Estados Unidos 1977 29.528,966
+   Estados Unidos 1978 30.834,999
+   Estados Unidos 1979   31.462,1
+   Estados Unidos 1980 31.081,622
+   Estados Unidos 1981 31.559,129
+   Estados Unidos 1982 30.696,083
+   Estados Unidos 1983 31.810,922
+   Estados Unidos 1984 33.818,824
+   Estados Unidos 1985  34.918,13
+   Estados Unidos 1986 35.794,888
+   Estados Unidos 1987 36.701,945
+   Estados Unidos 1988 37.889,377
+   Estados Unidos 1989 38.911,542
+   Estados Unidos 1990 39.200,066
+   Estados Unidos 1991  38.637,84
+   Estados Unidos 1992 39.447,947
+   Estados Unidos 1993 40.002,476
+   Estados Unidos 1994 41.106,988
+   Estados Unidos 1995 41.710,821
+   Estados Unidos 1996 42.783,817
+   Estados Unidos 1997 44.151,686
+   Estados Unidos 1998 45.596,431
+   Estados Unidos 1999 47.234,246
+   Estados Unidos 2000 48.616,255
+   Estados Unidos 2001 48.597,425
+   Estados Unidos 2002 48.967,366
+   Estados Unidos 2003 49.905,523
+   Estados Unidos 2004 51.348,347
+   Estados Unidos 2005 52.649,571
+   Estados Unidos 2006 53.596,315
+   Estados Unidos 2007 54.152,829
+   Estados Unidos 2008 53.703,963
+   Estados Unidos 2009 51.863,618
+   Unidad: constant 2015 US$ | Año base: 2015 | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026
+   Aviso: Sin datos para Estados Unidos antes de 1960 (la serie empieza en 1960).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.PCAP.KD', 'USA', 1929, 2009]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.PCAP.KD', 'USA']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se interpreta que «la crisis de 1929» es la Gran Depresión y «la crisis de 2008» es la crisis
+ financiera global, ambas centradas en Estados Unidos, que es donde se originaron.
+ - Para las cifras se usa el PIB real por habitante de Estados Unidos (Maddison Project Database),
+ que cubre los años 1929 y 2008 y el periodo entre ambos.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.93 s | buscar 0.31 s | sql 0.02 s | generar 13.80 s | total 19.07 s | coste 0.00329 $
+
+V07
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuestos**
+   - «Mundo» es el agregado WLD del Banco Mundial. «Europa» es el agregado ECS, que abarca Europa y
+   Asia central, no solo la Unión Europea. «Asia» se divide en Asia oriental y el Pacífico (EAS) y
+   Asia meridional (SAS).
+   - Se usa el crecimiento anual del PIB en términos reales, con unidad en %, precios reales (a
+   precios constantes, descontada la inflación) y tipo de medida tasa (porcentaje) [1].
+
+   **Evolución del crecimiento mundial**
+   - Según la serie, el crecimiento mundial fue de 2,68 % en 2019, -2,886 % en 2020, 6,485 % en
+   2021, 3,44 % en 2022 y 2,859 % en 2023 (Mundo, 2019: 2,68 (%); Mundo, 2020: -2,886 (%); Mundo,
+   2021: 6,485 (%); Mundo, 2022: 3,44 (%); Mundo, 2023: 2,859 (%) [1]).
+
+   **Comparación con Europa y Asia**
+   - Europa y Asia central (ECS) registró 1,831 % en 2019, -5,376 % en 2020, 6,825 % en 2021, 3,428
+   % en 2022 y 1,047 % en 2023 (Europa y Asia central, 2019: 1,831 (%); Europa y Asia central, 2020:
+   -5,376 (%); Europa y Asia central, 2021: 6,825 (%); Europa y Asia central, 2022: 3,428 (%);
+   Europa y Asia central, 2023: 1,047 (%) [1]).
+   - Restando los agregados, la diferencia mundo menos Europa y Asia central fue de 0,849 puntos
+   porcentuales en 2019 (Cálculo: 2019: Mundo − Europa y Asia central = 0,849 puntos porcentuales
+   (2,68 − 1,831). [1]) y de 1,812 puntos porcentuales en 2023 (Cálculo: 2023: Mundo − Europa y Asia
+   central = 1,812 puntos porcentuales (2,859 − 1,047). [1]).
+   - Asia oriental y el Pacífico creció 4,041 % en 2019 y 4,071 % en 2023. La diferencia mundo menos
+   EAS fue de -1,361 puntos porcentuales en 2019 (Cálculo: 2019: Mundo − Asia oriental y el Pacífico
+   = -1,361 puntos porcentuales (2,68 − 4,041). [1]) y de -1,212 puntos porcentuales en 2023
+   (Cálculo: 2023: Mundo − Asia oriental y el Pacífico = -1,212 puntos porcentuales (2,859 − 4,071).
+   [1]).
+   - Asia meridional (SAS) pasó de 4,095 % en 2019 a 6,785 % en 2023. La diferencia mundo menos SAS
+   fue de -1,414 puntos porcentuales en 2019 (Cálculo: 2019: Mundo − Asia meridional = -1,414 puntos
+   porcentuales (2,68 − 4,095). [1]) y de -3,925 puntos porcentuales en 2023 (Cálculo: 2023: Mundo −
+   Asia meridional = -3,925 puntos porcentuales (2,859 − 6,785). [1]).
+
+   **Lo que no se puede responder con las evidencias**
+   - Las evidencias no explican las causas de estas variaciones.
+   - No cubren toda Asia, sino solo los dos agregados mencionados.
+   - Los fragmentos sobre previsiones de crecimiento para 2020 no contienen las cifras observadas de
+   2019 a 2023.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Indicador: Crecimiento del PIB (% anual) (NY.GDP.MKTP.KD.ZG). Unidad: %. Año base: no aplica.
+     Precios: real (a precios constantes, descontada la inflación). Tipo de medida: tasa
+     (porcentaje).»
+     «Mundo, 2019: 2,68 (%)Mundo, 2020: -2,886 (%)Mundo, 2021: 6,485 (%)Mundo, 2022: 3,44 (%)Mundo,
+     2023: 2,859 (%)»
+     «Europa y Asia central, 2019: 1,831 (%)Europa y Asia central, 2020: -5,376 (%)Europa y Asia
+     central, 2021: 6,825 (%)Europa y Asia central, 2022: 3,428 (%)Europa y Asia central, 2023:
+     1,047 (%)»
+     «Cálculo: 2019: Mundo − Europa y Asia central = 0,849 puntos porcentuales (2,68 − 1,831).»
+     «Cálculo: 2023: Mundo − Europa y Asia central = 1,812 puntos porcentuales (2,859 − 1,047).»
+     «Cálculo: 2019: Mundo − Asia oriental y el Pacífico = -1,361 puntos porcentuales (2,68 −
+     4,041).»
+     «Cálculo: 2023: Mundo − Asia oriental y el Pacífico = -1,212 puntos porcentuales (2,859 −
+     4,071).»
+     «Cálculo: 2019: Mundo − Asia meridional = -1,414 puntos porcentuales (2,68 − 4,095).»
+     «Cálculo: 2023: Mundo − Asia meridional = -3,925 puntos porcentuales (2,859 − 6,785).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·WLD+ECS+EAS+SAS·BM_NY.GDP.MKTP.KD.ZG] (comparar_ambitos; router)
+                        ámbito  año  valor
+                         Mundo 2019   2,68
+                         Mundo 2020 -2,886
+                         Mundo 2021  6,485
+                         Mundo 2022   3,44
+                         Mundo 2023  2,859
+         Europa y Asia central 2019  1,831
+         Europa y Asia central 2020 -5,376
+         Europa y Asia central 2021  6,825
+         Europa y Asia central 2022  3,428
+         Europa y Asia central 2023  1,047
+   Asia oriental y el Pacífico 2019  4,041
+   Asia oriental y el Pacífico 2020 -0,091
+   Asia oriental y el Pacífico 2021   6,48
+   Asia oriental y el Pacífico 2022  3,052
+   Asia oriental y el Pacífico 2023  4,071
+               Asia meridional 2019  4,095
+               Asia meridional 2020 -4,988
+               Asia meridional 2021  9,247
+               Asia meridional 2022  7,101
+               Asia meridional 2023  6,785
+   Unidad: % | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (WLD). Composición según la API del Banco Mundial
+   (/region/WLD/country), vigente en la fecha de descarga: 217 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (ECS). Composición según la API del Banco Mundial
+   (/region/ECS/country), vigente en la fecha de descarga: 58 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (EAS). Composición según la API del Banco Mundial
+   (/region/EAS/country), vigente en la fecha de descarga: 37 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (SAS). Composición según la API del Banco Mundial
+   (/region/SAS/country), vigente en la fecha de descarga: 6 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 2019: Mundo − Europa y Asia central = 0,849 puntos porcentuales (2,68 − 1,831).
+   Cálculo: 2019: Mundo − Asia oriental y el Pacífico = -1,361 puntos porcentuales (2,68 − 4,041).
+   Cálculo: 2019: Mundo − Asia meridional = -1,414 puntos porcentuales (2,68 − 4,095).
+   Cálculo: 2023: Mundo − Europa y Asia central = 1,812 puntos porcentuales (2,859 − 1,047).
+   Cálculo: 2023: Mundo − Asia oriental y el Pacífico = -1,212 puntos porcentuales (2,859 − 4,071).
+   Cálculo: 2023: Mundo − Asia meridional = -3,925 puntos porcentuales (2,859 − 6,785).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «Mundo» se interpreta como el agregado WLD (Mundo, Banco Mundial).
+ - «Europa» se interpreta como el agregado ECS (Europa y Asia central, Banco Mundial), que incluye
+ Europa y Asia central y no solo la Unión Europea.
+ - «Asia» se interpreta como dos agregados: Asia oriental y el Pacífico (EAS) y Asia meridional
+ (SAS).
+ - Se usa el indicador de crecimiento del PIB real (% anual) del Banco Mundial, que mide la
+ variación anual del PIB a precios constantes.
+ - El periodo es 2019-2023, tal como indica la pregunta.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 5.50 s | buscar 0.08 s | sql 0.03 s | generar 13.04 s | total 18.65 s | coste 0.00263 $

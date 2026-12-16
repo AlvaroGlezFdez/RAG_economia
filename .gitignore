@@ -17,3 +17,9 @@ indice/*
 # Caché de modelos de Hugging Face (rutas.cache_modelos en config.yaml)
 modelos/
 .cache/
+
+# Fragmentos generados por src/indexacion/trocear.py (se regeneran)
+datos/procesados/
+
+# Registros de auditoría de las llamadas al LLM (src/generacion/llm.py)
+logs/

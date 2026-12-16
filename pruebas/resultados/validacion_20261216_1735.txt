@@ -1,0 +1,1425 @@
+V01
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué factores contribuyeron a la Gran Depresión y qué políticas se adoptaron para combatirla?
+Tipo detectado: cualitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuesto:** interpreto la pregunta como la Gran Depresión mundial iniciada en 1929, con
+   atención a Estados Unidos y Europa, tal como se indicó.
+
+   **Factores que contribuyeron**
+
+   - **El crac bursátil:** la crisis empezó en octubre de 1929 con el desplome de la Bolsa de Nueva
+   York, y se extendió después a casi todos los sectores y a los países industrializados, salvo la
+   Unión Soviética. La Gran Depresión, considerada una de las crisis económicas más grandes del
+   siglo XX, comenzó el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York [1].
+   - **Comercio internacional:** el colapso del comercio fue mayor que la caída de la producción
+   mundial, aunque las políticas proteccionistas no bastan por sí solas para explicarla. The Great
+   Depression was a worldwide phenomenon, and the collapse of international trade was even greater
+   than the collapse of world output of goods and services. Still, like the stock market crash,
+   protectionist trade policies alone did not cause the Great Depression. [2]
+   - **Excesos de los años veinte:** algunos autores atribuyen la crisis a la sobreproducción, la
+   construcción excesiva, la especulación financiera y una distribución muy desigual de la renta y
+   la riqueza. Others blame the Depression on the “excesses” of the 1920s [3].
+   - **Primera Guerra Mundial:** según algunos autores, la depresión fue consecuencia directa de los
+   cambios que trajo la guerra. Muchos autores ven en la Gran Depresión una consecuencia directa de
+   la magnitud de los cambios [4]. Las estimaciones de gasto militar, sin año ni ámbito
+   especificados, oscilan entre 260 000 y 339 000 millones de dólares de la época [4].
+
+   **Políticas adoptadas**
+
+   - **New Deal en Estados Unidos:** la elección de Franklin D. Roosevelt y su programa de
+   políticas, en 1932, marcaron el inicio del fin de la depresión allí. La elección de Franklin D.
+   Roosevelt como presidente y el establecimiento de sus nuevas políticas económicas que él llamó,
+   el New Deal (el Nuevo Trato o el Nuevo Acuerdo) en 1932, marcó el inicio del final de la Gran
+   Depresión en los Estados Unidos. [5]
+   - **Recuperación en otros países:** los países empezaron a recuperarse a mediados de los años
+   treinta, aunque sus efectos negativos duraron en muchas zonas hasta el inicio de la Segunda
+   Guerra Mundial. Los países comenzaron a recuperarse progresivamente a mediados de la década de
+   1930, pero sus efectos negativos en muchas zonas duraron hasta el comienzo de la Segunda Guerra
+   Mundial. [5]
+
+   **Lo que no se puede responder con las evidencias**
+
+   - No hay detalle sobre el contenido del New Deal ni sobre las políticas aplicadas en Europa.
+   - No se precisa el peso relativo de cada factor.
+   - La duración varió según el país analizado.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_NEW_DEAL] New Deal › Orígenes del New Deal › La Gran Depresión y el Crac del 29
+     https://es.wikipedia.org/w/index.php?title=New_Deal&oldid=173554368
+     «La Gran Depresión, considerada una de las crisis económicas más grandes del siglo XX, comenzó
+     el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York, hundiendo a esta para
+     expandirse progresivamente por todos los sectores económicos y posteriormente por la totalidad
+     de los países industrializados, con la excepción de la Unión Soviética de Iósif Stalin.»
+ [2] [P02] The Great Depression: An Overview, p. 1
+     https://www.stlouisfed.org/~/media/Files/PDFs/Great-Depression/the-great-depression-wheelock-overview.pdf
+     «The Great Depression was a worldwide phenomenon, and the collapse of international trade was
+     even greater than the collapse of world output of goods and services. Still, like the stock
+     market crash, protectionist trade policies alone did not cause the Great Depression. Other
+     experts offer different explanations for the Great Depression. Some historians have called the
+     Depression an inevitable failure of capitalism.»
+ [3] [P02] The Great Depression: An Overview, pp. 1–2
+     https://www.stlouisfed.org/~/media/Files/PDFs/Great-Depression/the-great-depression-wheelock-overview.pdf
+     «Others blame the Depression on the “excesses” of the 1920s: excessive production of
+     commodities, excessive building, excessive fnancial speculation or an excessively skewed
+     Permission is granted to reprint or photocopy this lesson in its entirety for educational
+     purposes, provided the user credits the Federal Reserve Bank of St. Louis,
+     www.stlouisfed.org/education. distribution of income and wealth.»
+ [4] [WIKI_CONSECUENCIAS_ECONOMICAS_DE_LA_PRIMERA_GUERRA_MUNDIAL] Consecuencias económicas de la Primera Guerra Mundial
+     https://es.wikipedia.org/w/index.php?title=Consecuencias_econ%C3%B3micas_de_la_Primera_Guerra_Mundial&oldid=176007802
+     «Muchos autores ven en la Gran Depresión una consecuencia directa de la magnitud de los cambios
+     que se produjeron también las consecuencias qué se presentaron fueron la economía de los países
+     y la falta de alimentos en los países ya qué todos lo invirtieron. La preparación del conflicto
+     bélico y, especialmente su ejecución, supusieron un incremento de los gastos militares. Las
+     estimaciones elevan la cifra de gastos entre 260 000 y 339 000 millones de dólares de la
+     época.»
+ [5] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «Los países comenzaron a recuperarse progresivamente a mediados de la década de 1930, pero sus
+     efectos negativos en muchas zonas duraron hasta el comienzo de la Segunda Guerra Mundial. La
+     elección de Franklin D. Roosevelt como presidente y el establecimiento de sus nuevas políticas
+     económicas que él llamó, el New Deal (el Nuevo Trato o el Nuevo Acuerdo) en 1932, marcó el
+     inicio del final de la Gran Depresión en los Estados Unidos.»
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La pregunta no especifica país; se interpreta como la Gran Depresión mundial iniciada en 1929,
+ con énfasis en Estados Unidos y Europa.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.97 s | buscar 0.37 s | sql 0.00 s | generar 11.23 s | total 13.57 s | coste 0.00245 $
+
+V02
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo cambió el sistema monetario internacional tras Bretton Woods?
+Tipo detectado: cualitativa   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+
+── Evidencias recuperadas (sin redactar) ───────────────────────────────────────────────────────────
+ · [P04] The Operation and Demise of the Bretton Woods System; 1958 to 1971 (NBER WP 23189), p. 15 (similitud 0.867)
+     Asymmetric adjustment between the United States and the Rest of the World In the Bretton Woods
+     pegged exchange rate system the United States as central reserve country did not have to adjust
+     to its balance of payments deficit. It was the n-1th currency in the system of n currencies
+     (Mundell. 1969b). …
+ · [P04] The Operation and Demise of the Bretton Woods System; 1958 to 1971 (NBER WP 23189), p. 11 (similitud 0.866)
+     These included the dominance of the United States in the international monetary order, the
+     reduced prestige of the IMF, the rise of the dollar as a key currency and the decline of
+     sterling, a shift from the adjustable peg system towards a de facto fixed exchange rate and
+     growing capital mobility. …
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se interpreta el colapso de Bretton Woods como el periodo 1971-1973, con la suspensión de la
+ convertibilidad del dólar en oro en 1971 y el paso a tipos de cambio flotantes en 1973.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.30 s | buscar 0.09 s | sql 0.00 s | generar 3.87 s | total 5.26 s | coste 0.00063 $
+
+V03
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Alcance y supuestos:** Tomo Estados Unidos como referencia común, porque ambas crisis tuvieron
+   su origen allí. Para 1929 uso el periodo 1927-1933 y para 2008, el periodo 2006-2010.
+
+   **Origen, duración y alcance**
+   - La Depresión de 1929 se extendió por la década de 1930 y, según las fuentes, fue la más
+   prolongada y profunda del siglo XX, además de la que afectó a más países Fue la depresión más
+   larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de países en el siglo
+   XX. [1]
+   - La Gran Recesión comenzó en 2008 y también tuvo origen estadounidense Por Gran Recesión o
+   Crisis de 2008 se conoce a la crisis económica mundial que comenzó en el año 2008, que tuvo su
+   origen en Estados Unidos. [2]
+   - En su momento, fue la recesión mundial más grave desde 1929 La crisis desencadenó la Gran
+   Recesión, que, en ese momento, fue la recesión mundial más grave desde la Gran Depresión (1929).
+   [3]
+
+   **Causas**
+   - Para 2008, la opinión mayoritaria apunta a la toma de riesgos excesivos de las entidades
+   financieras estadounidenses, ligada a préstamos hipotecarios a compradores de bajos ingresos La
+   opinión predominante es que fue causada por la asunción de riesgos excesivos por parte de las
+   instituciones financieras estadounidenses relacionados con los préstamos abusivos dirigidos a
+   compradores de viviendas de bajos ingresos [4]. También se citan fallos regulatorios,
+   sobrevaloración de productos financieros y una crisis alimentaria, entre otros factores.
+
+   **Dimensión global**
+   - Un documento del BIS describe la crisis de 1931 como de alcance global, al igual que la de
+   2008-09, y señala que aquella intensificó la Gran Depresión The crisis of 1931, like that of
+   2008-09, was truly global in scope. The 1931 crisis led to disaster, in that it led to the
+   intensification and globalisation of the Great Depression [5].
+
+   **Datos de EE. UU. (PIB per cápita, Maddison, dólares internacionales de 2011, real)**
+   - 1929: 11.954,235  [6]; 1933: 8.048,225  [6].
+   - 2008: 50.275,746  [7]; 2009: 48.452,934  [7].
+
+   **Índice de precios al consumidor (media anual de EE. UU.)**
+   - 1929: 17,158  [8]; 1933: 12,933  [8].
+
+   **Lo que no se puede responder con las evidencias**
+   - Las causas de la Gran Depresión de 1929 no aparecen en las evidencias, así que no es posible
+   comparar causas de ambas crisis.
+   - El desempleo y el PIB real de EE. UU. del catálogo no cubren 1929, por lo que no se puede
+   comparar el desempleo de ambas crisis.
+   - Las cifras del Banco Mundial (PIB per cápita en US$ constantes de 2015) empiezan en 1960 y no
+   permiten datos de 1929 ni de 1933.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [2] [WIKI_GRAN_RECESION] Gran Recesión
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Por Gran Recesión o Crisis de 2008 se conoce a la crisis económica mundial que comenzó en el
+     año 2008, que tuvo su origen en Estados Unidos.»
+ [3] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Visión general
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «La crisis desencadenó la Gran Recesión, que, en ese momento, fue la recesión mundial más grave
+     desde la Gran Depresión (1929).»
+ [4] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «La crisis financiera de 2007-2008 fue la crisis financiera más grave desde la Gran Depresión
+     (1929). La opinión predominante es que fue causada por la asunción de riesgos excesivos por
+     parte de las instituciones financieras estadounidenses relacionados con los préstamos abusivos
+     dirigidos a compradores de viviendas de bajos ingresos, que provocó el estallido de la burbuja
+     inmobiliaria de los Estados Unidos.»
+ [5] [P01] Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333), p. 4
+     https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+     «The crisis of 1931, like that of 2008-09, was truly global in scope. The 1931 crisis led to
+     disaster, in that it led to the intensification and globalisation of the Great Depression, and
+     to all its many associated evils.»
+ [6] Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1927–1933 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+     https://dataverse.nl/api/access/datafile/421302
+     «Estados Unidos, 1929: 11.954,235 dólares internacionales de 2011 (2011$)»
+     «Estados Unidos, 1933: 8.048,225 dólares internacionales de 2011 (2011$)»
+ [7] Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 2006–2010 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+     https://dataverse.nl/api/access/datafile/421302
+     «Estados Unidos, 2008: 50.275,746 dólares internacionales de 2011 (2011$)»
+     «Estados Unidos, 2009: 48.452,934 dólares internacionales de 2011 (2011$)»
+ [8] Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (media anual) — Estados Unidos, periodo consultado 1927–1933 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
+     «Estados Unidos, 1929: 17,158 Index 1982-1984=100»
+     «Estados Unidos, 1933: 12,933 Index 1982-1984=100»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1927–1933 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+   [MPD_GDPPC·USA·MPD2023] (valores; router)
+           ámbito  año      valor
+   Estados Unidos 1927 11.532,398
+   Estados Unidos 1928 11.451,069
+   Estados Unidos 1929 11.954,235
+   Estados Unidos 1930 10.694,982
+   Estados Unidos 1931  9.930,963
+   Estados Unidos 1932  8.380,504
+   Estados Unidos 1933  8.048,225
+   Unidad: dólares internacionales de 2011 (2011$) | Año base: 2011 | Precios: real
+   Fuente: Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen) | Descarga: 2026-12-09
+   URL: https://dataverse.nl/api/access/datafile/421302
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['MPD_GDPPC', 'USA', 1927, 1933]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['MPD_GDPPC', 'USA']
+
+ Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 2006–2010 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+   [MPD_GDPPC·USA·MPD2023] (valores; router)
+           ámbito  año      valor
+   Estados Unidos 2006  50.489,86
+   Estados Unidos 2007 50.901,745
+   Estados Unidos 2008 50.275,746
+   Estados Unidos 2009 48.452,934
+   Estados Unidos 2010 49.266,916
+   Unidad: dólares internacionales de 2011 (2011$) | Año base: 2011 | Precios: real
+   Fuente: Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen) | Descarga: 2026-12-09
+   URL: https://dataverse.nl/api/access/datafile/421302
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['MPD_GDPPC', 'USA', 2006, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['MPD_GDPPC', 'USA']
+
+ Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (media anual) — Estados Unidos, periodo consultado 1927–1933 (Federal Reserve Bank of St. Louis (FRED))
+   [CPIAUCNS.MEDIA_ANUAL·USA·FRED_CPIAUCNS] (valores; router)
+           ámbito  año  valor
+   Estados Unidos 1927 17,358
+   Estados Unidos 1928 17,158
+   Estados Unidos 1929 17,158
+   Estados Unidos 1930   16,7
+   Estados Unidos 1931 15,208
+   Estados Unidos 1932 13,642
+   Estados Unidos 1933 12,933
+   Unidad: Index 1982-1984=100 | Año base: 1982-1984 | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA', 1927, 1933]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA']
+
+ PIB per cápita (US$ a precios constantes de 2015) — Estados Unidos, periodo consultado 2006–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.PCAP.KD·USA·BM_NY.GDP.PCAP.KD] (valores; misma magnitud, otra fuente)
+           ámbito  año      valor
+   Estados Unidos 2006 53.596,315
+   Estados Unidos 2007 54.152,829
+   Estados Unidos 2008 53.703,963
+   Estados Unidos 2009 51.863,618
+   Estados Unidos 2010 52.812,683
+   Unidad: constant 2015 US$ | Año base: 2015 | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.PCAP.KD', 'USA', 2006, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.PCAP.KD', 'USA']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se toma Estados Unidos como referencia común, porque la Gran Depresión se originó allí y la
+ crisis de 2008 también tuvo su epicentro en ese país.
+ - El periodo de la crisis de 1929 se interpreta como 1927-1933, para incluir el contexto previo y
+ los años más duros de la contracción.
+ - El periodo de la crisis de 2008 se interpreta como 2006-2010, para incluir el auge previo y la
+ recesión posterior.
+ - Las cifras de PIB per cápita proceden de la base Maddison, que es la única serie del catálogo que
+ cubre 1929 para Estados Unidos; el crecimiento del PIB y el desempleo de EE. UU. del catálogo
+ empiezan en 1947 y 1948, así que no cubren 1929.
+ - Para 1929 se añade el índice de precios al consumidor de EE. UU. para describir la deflación de
+ la época.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Las series de desempleo y PIB real de Estados Unidos del catálogo no cubren 1929, por lo que la
+ comparación del desempleo de la Gran Depresión no se puede medir con datos de la base.
+ - PIB per cápita (US$ a precios constantes de 2015) — Estados Unidos, periodo consultado 1927–1933
+ (Banco Mundial (World Development Indicators)): Sin datos para Estados Unidos antes de 1960 (la
+ serie empieza en 1960).
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 6.34 s | buscar 0.17 s | sql 0.06 s | generar 15.70 s | total 22.27 s | coste 0.00319 $
+
+V04
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Para España, la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial, en la
+   estimación modelada de la OIT, se usa como indicador porque es el que tiene datos para España en
+   todo el periodo. Según esta serie, el desempleo se refiere a la proporción de la fuerza laboral
+   que está sin trabajo pero disponible y buscándolo [1].
+
+   Los valores anuales son:
+
+   - **2008:** 11,254 % de la fuerza laboral total.
+   - **2009:** 17,857 %.
+   - **2010:** 19,86 %.
+   - **2011:** 21,39 %.
+   - **2012:** 24,789 %.
+   - **2013:** 26,094 %.
+   - **2014:** 24,441 %.
+   - **2015:** 22,057 %.
+
+   Los datos de España de 2008 a 2015 aparecen como porcentajes del total de la fuerza laboral. [1]
+
+   Entre 2008 y 2013 la tasa subió cada año. Desde 2014 empezó a bajar, aunque en 2015 seguía por
+   encima del nivel de 2008.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «Definición: El desempleo se refiere a la proporción de la fuerza laboral que está sin trabajo
+     pero disponible y buscándolo. Método de agregación del Banco Mundial para agregados: Weighted
+     average.»
+     «España, 2008: 11,254 % of total labor forceEspaña, 2009: 17,857 % of total labor forceEspaña,
+     2010: 19,86 % of total labor forceEspaña, 2011: 21,39 % of total labor forceEspaña, 2012:
+     24,789 % of total labor forceEspaña, 2013: 26,094 % of total labor forceEspaña, 2014: 24,441 %
+     of total labor forceEspaña, 2015: 22,057 % of total labor force»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·ESP·BM_SL.UEM.TOTL.ZS] (valores; router)
+   ámbito  año  valor
+   España 2008 11,254
+   España 2009 17,857
+   España 2010  19,86
+   España 2011  21,39
+   España 2012 24,789
+   España 2013 26,094
+   España 2014 24,441
+   España 2015 22,057
+   Unidad: % of total labor force | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial (estimación modelada
+ de la OIT) para España, por ser el indicador de desempleo con datos para España en todo el periodo.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.37 s | buscar 0.00 s | sql 0.01 s | generar 8.15 s | total 9.53 s | coste 0.00115 $
+
+V05
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Relación entre las crisis del petróleo y la inflación en los años setenta**
+
+   **Supuestos:** Los años setenta se identifican con el periodo 1970-1982. Las cifras corresponden
+   a Estados Unidos y a la Unión Europea, y la medida principal es la inflación de precios al
+   consumidor del Banco Mundial.
+
+   - **Mecanismo:** Las empresas, al ver encarecerse sus costes tras el salto del precio del crudo,
+   trasladaron ese aumento a sus precios. La crisis del petróleo de 1973 consolidó la creación de un
+   nuevo fenómeno hasta entonces poco conocido: la «estanflación». [1]
+   - **Efectos sobre el crecimiento:** Contribuyó a la subida de los precios y a la ralentización
+   del crecimiento. [2]
+   - **Segunda crisis:** La crisis del petróleo de 1979 se produjo bajo los efectos conjugados de la
+   revolución iraní y de la guerra Irán-Irak. [3]
+
+   **Inflación (% anual, tasa, Banco Mundial):**
+   - Estados Unidos: 6,178 % en 1973, 11,055 % en 1974, 11,254 % en 1979 y 13,549 % en 1980.
+   - Unión Europea (agregado EUU, 27 economías): 7,749 % en 1973, 13,164 % en 1974, 8,222 % en 1979
+   y 12,911 % en 1980.
+
+   Las cifras de la UE usan el agregado del Banco Mundial, que método de agregación del Banco
+   Mundial para agregados: Median. [4]
+
+   Antes de las crisis, en 1970, Estados Unidos − Unión Europea = 1,332 puntos porcentuales (5,838 −
+   4,506). [4]
+
+   **Conclusión:** Las subidas de inflación coinciden con ambas crisis en las dos regiones. Las
+   fuentes atribuyen a las crisis un papel en esas subidas, pero los datos por sí solos no
+   demuestran la causa.
+
+   **Lo que no se puede responder con las evidencias**
+   - No hay datos de Eurostat para la Unión Europea-27 antes de 2001 en la media anual, ni antes de
+   2000 en la variación de diciembre. Por eso no se pueden comparar con los años setenta.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_ESTANFLACION] Estanflación › Historia › Crisis del petróleo
+     https://es.wikipedia.org/w/index.php?title=Estanflaci%C3%B3n&oldid=175405347
+     «La crisis del petróleo de 1973 consolidó la creación de un nuevo fenómeno hasta entonces poco
+     conocido: la «estanflación». El extraordinario aumento del precio de este recurso produjo entre
+     otros efectos un enorme aumento en los costos de producción, lo que obligó a las empresas a
+     elevar los precios de los bienes en esa misma proporción.»
+ [2] [WIKI_ESTANFLACION] Estanflación
+     https://es.wikipedia.org/w/index.php?title=Estanflaci%C3%B3n&oldid=175405347
+     «Obtuvo un reconocimiento más amplio en la década de 1970 a raíz de una serie de crisis
+     económicas mundiales, en particular la crisis del petróleo de 1973, que perturbó
+     considerablemente las cadenas de suministro y contribuyó a la subida de los precios y a la
+     ralentización del crecimiento.»
+ [3] [WIKI_CRISIS_DEL_PETROLEO_DE_1979] Crisis del petróleo de 1979
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_petr%C3%B3leo_de_1979&oldid=176318490
+     «La crisis del petróleo de 1979, también conocida como segunda crisis del petróleo, tras la
+     habida en 1973, se produjo bajo los efectos conjugados de la revolución iraní y de la guerra
+     Irán-Irak. El precio del petróleo se multiplicó por 2,7 desde mediados de 1978 hasta 1981.»
+ [4] Inflación, precios al consumidor (% anual) — Estados Unidos, Unión Europea, periodo consultado 1970–1982 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+     «Definición: La inflación, medida por el índice de precios al consumidor, refleja el cambio
+     porcentual anual en el costo para el consumidor promedio de adquirir una canasta de bienes y
+     servicios que puede fijarse o cambiarse en intervalos específicos, como por ejemplo anualmente.
+     Generalmente se utiliza la fórmula de Laspeyres. Método de agregación del Banco Mundial para
+     agregados: Median.»
+     «Cálculo: 1970: Estados Unidos − Unión Europea = 1,332 puntos porcentuales (5,838 − 4,506).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Inflación, precios al consumidor (% anual) — Estados Unidos, Unión Europea, periodo consultado 1970–1982 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·USA+EUU·BM_FP.CPI.TOTL.ZG] (comparar_ambitos; router)
+           ámbito  año  valor
+   Estados Unidos 1970  5,838
+   Estados Unidos 1971  4,293
+   Estados Unidos 1972  3,272
+   Estados Unidos 1973  6,178
+   Estados Unidos 1974 11,055
+   Estados Unidos 1975  9,143
+   Estados Unidos 1976  5,745
+   Estados Unidos 1977  6,502
+   Estados Unidos 1978  7,631
+   Estados Unidos 1979 11,254
+   Estados Unidos 1980 13,549
+   Estados Unidos 1981 10,335
+   Estados Unidos 1982  6,131
+    Unión Europea 1970  4,506
+    Unión Europea 1971  5,241
+    Unión Europea 1972  6,007
+    Unión Europea 1973  7,749
+    Unión Europea 1974 13,164
+    Unión Europea 1975 10,468
+    Unión Europea 1976  9,347
+    Unión Europea 1977  9,767
+    Unión Europea 1978  7,755
+    Unión Europea 1979  8,222
+    Unión Europea 1980 12,911
+    Unión Europea 1981 11,767
+    Unión Europea 1982  9,585
+   Unidad: % | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (EUU). Composición según la API del Banco Mundial
+   (/region/EUU/country), vigente en la fecha de descarga: 27 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 1970: Estados Unidos − Unión Europea = 1,332 puntos porcentuales (5,838 − 4,506).
+   Cálculo: 1982: Estados Unidos − Unión Europea = -3,454 puntos porcentuales (6,131 − 9,585).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'USA', 1970, 1982]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'USA']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'EUU', 1970, 1982]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'EUU']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Los años setenta se interpretan como el periodo 1970-1982, que cubre las crisis de 1973 y 1979 y
+ sus efectos inmediatos.
+ - Las cifras de inflación se toman para Estados Unidos y la Unión Europea, porque el catálogo no
+ tiene un dato mundial con cobertura en los años setenta.
+ - Se usa la inflación de precios al consumidor (% anual) del Banco Mundial como medida principal de
+ inflación.
+ - Para EUROSTAT.IPCA_MEDIA_ANUAL se usa el ámbito ESTAT_EU27_2020 (European Union - 27 countries
+ (from 2020)) en lugar de EUU: es la misma región en otra fuente, con composición o método
+ distintos.
+ - Para EUROSTAT.IPCA_DICIEMBRE se usa el ámbito ESTAT_EU27_2020 (European Union - 27 countries
+ (from 2020)) en lugar de EUU: es la misma región en otra fuente, con composición o método
+ distintos.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Total, Annual average rate of change (Eurostat) — European Union - 27 countries (from 2020),
+ periodo consultado 1970–1982 (Eurostat (Comisión Europea)): Sin datos para European Union - 27
+ countries (from 2020) antes de 2001 (la serie empieza en 2001).
+ - Total, Annual rate of change, dato del mes 12 (Eurostat) — European Union - 27 countries (from
+ 2020), periodo consultado 1970–1982 (Eurostat (Comisión Europea)): Sin datos para European Union -
+ 27 countries (from 2020) antes de 2000 (la serie empieza en 2000).
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.35 s | buscar 0.10 s | sql 0.02 s | generar 15.85 s | total 20.32 s | coste 0.00272 $
+
+V06
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el PIB real de España durante la pandemia y la recuperación posterior?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Los datos muestran una fuerte contracción en 2020, seguida de tres años de crecimiento.
+
+   **Supuestos:** Como el catálogo no incluye el nivel total del PIB real de España, uso la tasa de
+   variación anual como medida. Considero 2020 como año de la pandemia, 2021-2023 como período de
+   recuperación y 2019 como referencia previa a la crisis.
+
+   **Tasas anuales de crecimiento del PIB real (España):**
+   - **2019:** la economía creció un 1,961 %. España, 2019: 1,961 % [1]
+   - **2020:** la actividad se contrajo un 10,94 %. España, 2020: -10,94 % [1]
+   - **2021:** el PIB volvió a crecer, un 6,683 %. España, 2021: 6,683 % [1]
+   - **2022:** el crecimiento fue del 6,37 %. España, 2022: 6,37 % [1]
+   - **2023:** la expansión se moderó hasta el 2,461 %. España, 2023: 2,461 % [1]
+
+   **Naturaleza de la medida:** El indicador expresa cada año el cambio porcentual del producto,
+   valorado a precios de mercado y en moneda local constante, y se trata de una tasa, no de un valor
+   monetario. Su unidad es el porcentaje y está medido a precios reales, es decir, descontada la
+   inflación. [1]
+
+   **Lo que no se puede responder con las evidencias**
+   - El catálogo no tiene el nivel absoluto del PIB real de España en unidades monetarias, así que
+   no puedo dar el valor del PIB, solo sus variaciones anuales.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Crecimiento del PIB (% anual) — España, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «España, 2019: 1,961 %»
+     «España, 2020: -10,94 %»
+     «España, 2021: 6,683 %»
+     «España, 2022: 6,37 %»
+     «España, 2023: 2,461 %»
+     «Indicador: Crecimiento del PIB (% anual) (NY.GDP.MKTP.KD.ZG). Unidad: %. Año base: no aplica.
+     Precios: real (a precios constantes, descontada la inflación). Tipo de medida: tasa
+     (porcentaje).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — España, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·ESP·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+   ámbito  año  valor
+   España 2019  1,961
+   España 2020 -10,94
+   España 2021  6,683
+   España 2022   6,37
+   España 2023  2,461
+   Unidad: % | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'ESP', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - El periodo se interpreta como 2020 (pandemia) y 2021-2023 (recuperación), con 2019 como año de
+ referencia previo a la crisis.
+ - Como medida del PIB real se usa la tasa de crecimiento anual del PIB real (NY.GDP.MKTP.KD.ZG),
+ porque el catálogo no incluye el nivel total del PIB real de España.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - El catálogo no tiene el nivel total del PIB real de España en unidades monetarias, por lo que la
+ respuesta muestra las tasas de variación anual y no el valor absoluto del PIB.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.80 s | buscar 0.00 s | sql 0.01 s | generar 8.42 s | total 13.23 s | coste 0.00169 $
+
+V07
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuestos**
+   - «Mundo» corresponde al agregado WLD del Banco Mundial, con 217 economías [1] según su
+   composición en la fecha de descarga.
+   - «Europa» corresponde al agregado ECS (Europa y Asia central), que es el más cercano a Europa en
+   el catálogo y incluye 58 economías [1].
+   - «Asia» se divide en Asia oriental y el Pacífico (EAS), con 37 economías [1], y Asia meridional
+   (SAS), con 6 economías [1].
+   - Las cifras son tasas de crecimiento del PIB real, en porcentaje anual.
+
+   **Evolución mundial**
+   - El crecimiento mundial pasó de un 2,68 % en 2019 a un -2,886 % en 2020, y subió a un 6,485 % en
+   2021.
+   - Después se moderó: 3,44 % en 2022 y 2,859 % en 2023.
+
+   **Comparación con Europa y Asia**
+   - Europa y Asia central registró 1,831 % en 2019, -5,376 % en 2020, 6,825 % en 2021, 3,428 % en
+   2022 y 1,047 % en 2023.
+   - Asia oriental y el Pacífico registró 4,041 % en 2019, -0,091 % en 2020, 6,48 % en 2021, 3,052 %
+   en 2022 y 4,071 % en 2023.
+   - Asia meridional registró 4,095 % en 2019, -4,988 % en 2020, 9,247 % en 2021, 7,101 % en 2022 y
+   6,785 % en 2023.
+
+   **Diferencias entre el mundo y cada región**
+   - En 2019, el crecimiento mundial superó al de Europa y Asia central en 0,849 puntos porcentuales
+   [1], mientras que quedó por debajo de Asia oriental y el Pacífico en -1,361 puntos porcentuales
+   [1] y de Asia meridional en -1,414 puntos porcentuales [1].
+   - En 2023, la diferencia con Europa y Asia central fue de 1,812 puntos porcentuales [1], con Asia
+   oriental y el Pacífico de -1,212 puntos porcentuales [1] y con Asia meridional de -3,925 puntos
+   porcentuales [1].
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Ámbito Mundo (WLD), agregado: Agregado del Banco Mundial (WLD). Composición según la API del
+     Banco Mundial (/region/WLD/country), vigente en la fecha de descarga: 217 economías. El método
+     de agregación depende del indicador y figura en la definición de cada indicador del Banco
+     Mundial.»
+     «Ámbito Europa y Asia central (ECS), agregado: Agregado del Banco Mundial (ECS). Composición
+     según la API del Banco Mundial (/region/ECS/country), vigente en la fecha de descarga: 58
+     economías. El método de agregación depende del indicador y figura en la definición de cada
+     indicador del Banco Mundial.»
+     «Ámbito Asia oriental y el Pacífico (EAS), agregado: Agregado del Banco Mundial (EAS).
+     Composición según la API del Banco Mundial (/region/EAS/country), vigente en la fecha de
+     descarga: 37 economías. El método de agregación depende del indicador y figura en la definición
+     de cada indicador del Banco Mundial.»
+     «Ámbito Asia meridional (SAS), agregado: Agregado del Banco Mundial (SAS). Composición según la
+     API del Banco Mundial (/region/SAS/country), vigente en la fecha de descarga: 6 economías. El
+     método de agregación depende del indicador y figura en la definición de cada indicador del
+     Banco Mundial.»
+     «Cálculo: 2019: Mundo − Europa y Asia central = 0,849 puntos porcentuales (2,68 − 1,831).»
+     «Cálculo: 2019: Mundo − Asia oriental y el Pacífico = -1,361 puntos porcentuales (2,68 −
+     4,041).»
+     «Cálculo: 2019: Mundo − Asia meridional = -1,414 puntos porcentuales (2,68 − 4,095).»
+     «Cálculo: 2023: Mundo − Europa y Asia central = 1,812 puntos porcentuales (2,859 − 1,047).»
+     «Cálculo: 2023: Mundo − Asia oriental y el Pacífico = -1,212 puntos porcentuales (2,859 −
+     4,071).»
+     «Cálculo: 2023: Mundo − Asia meridional = -3,925 puntos porcentuales (2,859 − 6,785).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·WLD+ECS+EAS+SAS·BM_NY.GDP.MKTP.KD.ZG] (comparar_ambitos; router)
+                        ámbito  año  valor
+                         Mundo 2019   2,68
+                         Mundo 2020 -2,886
+                         Mundo 2021  6,485
+                         Mundo 2022   3,44
+                         Mundo 2023  2,859
+         Europa y Asia central 2019  1,831
+         Europa y Asia central 2020 -5,376
+         Europa y Asia central 2021  6,825
+         Europa y Asia central 2022  3,428
+         Europa y Asia central 2023  1,047
+   Asia oriental y el Pacífico 2019  4,041
+   Asia oriental y el Pacífico 2020 -0,091
+   Asia oriental y el Pacífico 2021   6,48
+   Asia oriental y el Pacífico 2022  3,052
+   Asia oriental y el Pacífico 2023  4,071
+               Asia meridional 2019  4,095
+               Asia meridional 2020 -4,988
+               Asia meridional 2021  9,247
+               Asia meridional 2022  7,101
+               Asia meridional 2023  6,785
+   Unidad: % | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (WLD). Composición según la API del Banco Mundial
+   (/region/WLD/country), vigente en la fecha de descarga: 217 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (ECS). Composición según la API del Banco Mundial
+   (/region/ECS/country), vigente en la fecha de descarga: 58 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (EAS). Composición según la API del Banco Mundial
+   (/region/EAS/country), vigente en la fecha de descarga: 37 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (SAS). Composición según la API del Banco Mundial
+   (/region/SAS/country), vigente en la fecha de descarga: 6 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 2019: Mundo − Europa y Asia central = 0,849 puntos porcentuales (2,68 − 1,831).
+   Cálculo: 2019: Mundo − Asia oriental y el Pacífico = -1,361 puntos porcentuales (2,68 − 4,041).
+   Cálculo: 2019: Mundo − Asia meridional = -1,414 puntos porcentuales (2,68 − 4,095).
+   Cálculo: 2023: Mundo − Europa y Asia central = 1,812 puntos porcentuales (2,859 − 1,047).
+   Cálculo: 2023: Mundo − Asia oriental y el Pacífico = -1,212 puntos porcentuales (2,859 − 4,071).
+   Cálculo: 2023: Mundo − Asia meridional = -3,925 puntos porcentuales (2,859 − 6,785).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «Mundo» se interpreta como el agregado WLD (Mundo, Banco Mundial).
+ - «Europa» se interpreta como el agregado ECS (Europa y Asia central, Banco Mundial), que es el más
+ cercano a Europa en el catálogo.
+ - «Asia» se interpreta como dos agregados: Asia oriental y el Pacífico (EAS) y Asia meridional
+ (SAS), para no elegir solo una parte de Asia.
+ - Se usa el indicador de crecimiento del PIB real en porcentaje anual (NY.GDP.MKTP.KD.ZG), que es
+ la medida de crecimiento de la pregunta.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 3.79 s | buscar 0.00 s | sql 0.02 s | generar 9.79 s | total 13.60 s | coste 0.00200 $
+
+V08
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el PIB real por habitante de España frente al de la zona euro entre 2000 y 2023?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuestos**
+   - La zona euro se ha tomado como el agregado EMU (Zona del Euro) del Banco Mundial.
+   - La medida es el PIB per cápita a precios constantes de 2015 en dólares estadounidenses, del
+   Banco Mundial, para el periodo 2000–2023.
+
+   **Evolución del PIB real por habitante (2000–2023)**
+   - En 2000, el PIB per cápita de España era de 24.106,882 dólares constantes de 2015, frente a
+   30.189,301 en la zona euro. España, 2000: 24.106,882 constant 2015 US$; Zona del Euro, 2000:
+   30.189,301 constant 2015 US$ [1]
+   - En 2023, la cifra española fue de 28.558,632 dólares y la de la zona euro, de 37.542,885.
+   España, 2023: 28.558,632 constant 2015 US$; Zona del Euro, 2023: 37.542,885 constant 2015 US$ [1]
+   - En términos relativos, España pasó del 79,852 % del nivel de la zona euro en 2000 al 76,069 %
+   en 2023. Cálculo: 2000: España equivale al 79,852 % de Zona del Euro; Cálculo: 2023: España
+   equivale al 76,069 % de Zona del Euro [1]
+   - Entre 2000 y 2023, el PIB per cápita de España aumentó un 18,467 %, y el de la zona euro, un
+   24,358 %. España: variación entre 2000 y 2023 = 18,467 %; Zona del Euro: variación entre 2000 y
+   2023 = 24,358 % [1]
+
+   Estas cifras son reales, es decir, descuentan la inflación, y el PIB per cápita se obtiene
+   dividiendo el PIB entre la población a mitad de año. El PIB per cápita es el producto interno
+   bruto dividido por la población a mitad de año. [1]
+
+   **Lo que no se puede responder con las evidencias**
+   - La otra serie disponible, la Maddison Project Database, se mide en dólares internacionales de
+   2011 y no incluye datos para 2023 ni permite compararla con la zona euro. Sin datos para España
+   después de 2022 (último año disponible: 2022). [2]
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] PIB per cápita (US$ a precios constantes de 2015) — España, Zona del Euro, periodo consultado 2000–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026
+     «España, 2000: 24.106,882 constant 2015 US$»
+     «Zona del Euro, 2000: 30.189,301 constant 2015 US$»
+     «España, 2023: 28.558,632 constant 2015 US$»
+     «Zona del Euro, 2023: 37.542,885 constant 2015 US$»
+     «Cálculo: 2000: España equivale al 79,852 % de Zona del Euro (24.106,882 / 30.189,301).Cálculo:
+     2023: España equivale al 76,069 % de Zona del Euro (28.558,632 / 37.542,885).»
+     «Cálculo: España: variación entre 2000 y 2023 = 18,467 %.Cálculo: Zona del Euro: variación
+     entre 2000 y 2023 = 24,358 %.»
+     «Definición: El PIB per cápita es el producto interno bruto dividido por la población a mitad
+     de año. El PIB es la suma del valor agregado bruto de todos los productores residentes en la
+     economía más los impuestos sobre los productos y menos los subsidios no incluidos en el valor
+     de los productos. Se calcula sin hacer deducciones por depreciación de activos fabricados o por
+     agotamiento y degradación de recursos naturales. Los datos están en dólares estadounidenses
+     constantes de 2015. Método de agregación del Banco Mundial para agregados: Weighted average.»
+ [2] Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — España, periodo consultado 2000–2023 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+     https://dataverse.nl/api/access/datafile/421302
+     «Aviso: Sin datos para España después de 2022 (último año disponible: 2022).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ PIB per cápita (US$ a precios constantes de 2015) — España, Zona del Euro, periodo consultado 2000–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.PCAP.KD·ESP+EMU·BM_NY.GDP.PCAP.KD] (comparar_ambitos; router)
+          ámbito  año      valor
+          España 2000 24.106,882
+          España 2001 24.878,378
+          España 2002 25.205,315
+          España 2003 25.481,165
+          España 2004 25.825,311
+          España 2005 26.294,447
+          España 2006 26.899,092
+          España 2007 27.338,795
+          España 2008 27.112,526
+          España 2009 25.860,814
+          España 2010 25.766,252
+          España 2011 25.510,558
+          España 2012 24.763,568
+          España 2013 24.498,556
+          España 2014 24.947,851
+          España 2015 25.982,442
+          España 2016 26.719,244
+          España 2017 27.426,281
+          España 2018 27.956,723
+          España 2019 28.301,439
+          España 2020  25.077,02
+          España 2021 26.705,363
+          España 2022 28.203,109
+          España 2023 28.558,632
+   Zona del Euro 2000 30.189,301
+   Zona del Euro 2001 30.766,573
+   Zona del Euro 2002 30.929,817
+   Zona del Euro 2003 31.005,446
+   Zona del Euro 2004 31.559,018
+   Zona del Euro 2005 31.964,097
+   Zona del Euro 2006 32.882,203
+   Zona del Euro 2007 33.707,163
+   Zona del Euro 2008 33.692,598
+   Zona del Euro 2009 32.081,024
+   Zona del Euro 2010 32.682,984
+   Zona del Euro 2011 33.329,675
+   Zona del Euro 2012 32.959,603
+   Zona del Euro 2013 32.867,052
+   Zona del Euro 2014 33.296,867
+   Zona del Euro 2015 33.928,614
+   Zona del Euro 2016 34.456,779
+   Zona del Euro 2017 35.301,649
+   Zona del Euro 2018  35.860,42
+   Zona del Euro 2019 36.362,161
+   Zona del Euro 2020 34.123,597
+   Zona del Euro 2021 36.304,012
+   Zona del Euro 2022 37.533,552
+   Zona del Euro 2023 37.542,885
+   Unidad: constant 2015 US$ | Año base: 2015 | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (EMU). Composición según la API del Banco Mundial
+   (/region/EMU/country), vigente en la fecha de descarga: 21 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 2000: España equivale al 79,852 % de Zona del Euro (24.106,882 / 30.189,301).
+   Cálculo: 2023: España equivale al 76,069 % de Zona del Euro (28.558,632 / 37.542,885).
+   Cálculo: España: variación entre 2000 y 2023 = 18,467 %.
+   Cálculo: Zona del Euro: variación entre 2000 y 2023 = 24,358 %.
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.PCAP.KD', 'ESP', 2000, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.PCAP.KD', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.PCAP.KD', 'EMU', 2000, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.PCAP.KD', 'EMU']
+
+ Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — España, periodo consultado 2000–2023 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+   [MPD_GDPPC·ESP·MPD2023] (valores; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2000  26.994,86
+   España 2001 28.153,554
+   España 2002 28.753,323
+   España 2003 29.371,865
+   España 2004 30.088,093
+   España 2005 30.885,602
+   España 2006 31.907,424
+   España 2007 32.735,433
+   España 2008 32.844,326
+   España 2009 31.669,691
+   España 2010 31.786,404
+   España 2011     31.600
+   España 2012 30.645,215
+   España 2013 30.327,452
+   España 2014 30.842,183
+   España 2015 32.057,098
+   España 2016 33.002,674
+   España 2017 33.924,135
+   España 2018 34.553,626
+   España 2019 34.957,466
+   España 2020 30.834,513
+   España 2021 32.553,051
+   España 2022 34.123,387
+   Unidad: dólares internacionales de 2011 (2011$) | Año base: 2011 | Precios: real
+   Fuente: Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen) | Descarga: 2026-12-09
+   URL: https://dataverse.nl/api/access/datafile/421302
+   Aviso: Sin datos para España después de 2022 (último año disponible: 2022).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['MPD_GDPPC', 'ESP', 2000, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['MPD_GDPPC', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «La zona euro» se interpreta como el agregado EMU (Zona del Euro) del Banco Mundial.
+ - Se usa el PIB per cápita a precios constantes de 2015 en dólares (Banco Mundial), el único
+ indicador del catálogo con España y la zona euro en el periodo pedido.
+ - El periodo es 2000-2023, tal como pide la pregunta.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 3.45 s | buscar 0.00 s | sql 0.02 s | generar 10.59 s | total 14.06 s | coste 0.00210 $
+
+V09
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Por qué se abandonó el patrón oro en el periodo de entreguerras?
+Tipo detectado: cualitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Causas del abandono del patrón oro en entreguerras (1914-1939)**
+
+   Tomo como periodo de entreguerras 1914-1939, es decir, desde la Primera Guerra Mundial hasta el
+   inicio de la Segunda.
+
+   - **La guerra provocó la primera ruptura.** La presión bélica llevó a las economías europeas a
+   emitir más billetes de los que sus reservas de oro podían respaldar. El patrón oro estuvo en
+   vigencia técnicamente hasta la Primera Guerra Mundial [1].
+   - **Los gobiernos tomaron el control del sistema.** Al empezar el conflicto, los países
+   suspendieron el patrón oro y los gobiernos pasaron a controlar las transacciones financieras y a
+   fijar unilateralmente los tipos de cambio. Además, la compra de armamento en el extranjero redujo
+   casi por completo el oro de los países beligerantes. El comienzo de la guerra supuso que todos
+   los países suspendieran el patrón oro, las transacciones financieras pasaron a estar controladas
+   por los gobiernos y los tipos de cambio fijados por los gobiernos unilateralmente. [2]
+   - **El oro era escaso tras la guerra.** Desde el final del conflicto, el oro disponible era
+   insuficiente en relación con la demanda, sobre todo porque los precios habían subido durante la
+   guerra, por lo que se aplicaron medidas para ahorrar oro. It had been recognised since the end of
+   the First World War that gold supplies would be less ample relative to demand than they had been
+   before the war, mainly because the price level had risen during the war. [3]
+   - **Gran Bretaña lo abandonó en 1931.** Este país era el eje del sistema y su abandono en ese año
+   marcó el fin del patrón oro como referencia. Gran Bretaña, el país insignia de este patrón y
+   quien le dio liquidez como medio seguro de transacción lo abolió en 1931. [1]
+
+   **Lo que no se puede responder con las evidencias**
+
+   - Las evidencias no explican con detalle qué llevó a Gran Bretaña a dar ese paso en 1931. El
+   fragmento describe la situación de ese año como un obstáculo insuperable, pero no precisa a qué
+   se refería.
+   - No hay consenso sobre si la estructura del patrón oro explica la profunda recesión de
+   principios de los años treinta, ni sobre si su abandono fue el factor decisivo para la
+   recuperación. But it is not universally agreed that the structure and operation of the interwar
+   gold standard explain why so many countries experienced sharp and disruptive downturns in the
+   early 1930s [4].
+   - Las evidencias no recogen las razones de otros países concretos que abandonaron el sistema en
+   entreguerras.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_PATRON_ORO] Patrón oro › Funcionamiento teórico del modelo
+     https://es.wikipedia.org/w/index.php?title=Patr%C3%B3n_oro&oldid=171395378
+     «El patrón oro estuvo en vigencia técnicamente hasta la Primera Guerra Mundial, dado que las
+     presiones de la guerra sobre la economía hizo que todos los países europeos imprimieran más
+     billetes que los que sus reservas de oro podían respaldar. Gran Bretaña, el país insignia de
+     este patrón y quien le dio liquidez como medio seguro de transacción lo abolió en 1931.»
+ [2] [WIKI_CONSECUENCIAS_ECONOMICAS_DE_LA_PRIMERA_GUERRA_MUNDIAL] Consecuencias económicas de la Primera Guerra Mundial › Hundimiento del patrón oro
+     https://es.wikipedia.org/w/index.php?title=Consecuencias_econ%C3%B3micas_de_la_Primera_Guerra_Mundial&oldid=176007802
+     «El comienzo de la guerra supuso que todos los países suspendieran el patrón oro, las
+     transacciones financieras pasaron a estar controladas por los gobiernos y los tipos de cambio
+     fijados por los gobiernos unilateralmente. Durante la guerra, las potencias europeas tuvieron
+     que importar grandes cantidades de armamento, y eso supuso la desaparición casi total de oro en
+     los países beligerantes.»
+ [3] [P01] Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333), p. 16
+     https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+     «In 1931 it represented an insuperable obstacle. It had been recognised since the end of the
+     First World War that gold supplies would be less ample relative to demand than they had been
+     before the war, mainly because the price level had risen during the war. Measures had therefore
+     been taken to economise on gold.»
+ [4] [P18] Still Fettered After All These Years (2002 Mackintosh Lecture), p. 2
+     https://eml.berkeley.edu/~eichengr/research/goldenfetters2sep27-02.pdf
+     «But it is not universally agreed that the structure and operation of the interwar gold
+     standard explain why so many countries experienced sharp and disruptive downturns in the early
+     1930s, or that the abandonment of the gold standard was the single most important factor
+     shaping the course of recovery.»
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se interpreta el periodo de entreguerras como 1914-1939, es decir, desde la Primera Guerra
+ Mundial hasta el inicio de la Segunda.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.19 s | buscar 0.08 s | sql 0.00 s | generar 11.79 s | total 14.06 s | coste 0.00173 $
+
+V10
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué causó la crisis de la deuda latinoamericana de los años ochenta?
+Tipo detectado: cualitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Supuesto:** tomo como inicio de la crisis la de 1982, con la moratoria mexicana, y sus efectos
+   sobre la región durante los años ochenta.
+
+   Según las evidencias, la causa de fondo fue un endeudamiento externo excesivo:
+
+   - Los países acumularon deuda durante años hasta que esta superó su capacidad de pago, lo que les
+   impidió cumplir sus compromisos. La crisis de la deuda latinoamericana, también conocida como la
+   «década perdida de América Latina», fue una crisis financiera que se desarrolló a inicios de los
+   años 1980 [1].
+   - El endeudamiento siguió creciendo a pesar de los riesgos. Entre inicios de 1979 y fines de
+   1982, la deuda total de América Latina pasó de 159.000 millones a 327.000 millones de dólares
+   (son los valores indicados en la evidencia, sin indicar si son reales o nominales).
+   - El detonante fue el cambio de percepción de los mercados financieros. En agosto de 1982, el
+   secretario de Hacienda de México anunció que el país ya no podría pagar su deuda, y con ello los
+   mercados comprendieron que la región tampoco podría hacerlo. la crisis de la deuda comenzó cuando
+   los mercados internacionales de capitales se dieron cuenta de que América Latina no sería capaz
+   de pagar sus préstamos [2].
+
+   **Lo que no se puede responder con las evidencias**
+
+   Las evidencias describen el crecimiento de la deuda y el momento en que se hizo insostenible,
+   pero no explican por qué se produjo ese endeudamiento ni qué factores económicos concretos lo
+   impulsaron.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_CRISIS_DE_LA_DEUDA_LATINOAMERICANA] Crisis de la deuda latinoamericana
+     https://es.wikipedia.org/w/index.php?title=Crisis_de_la_deuda_latinoamericana&oldid=175343762
+     «La crisis de la deuda latinoamericana, también conocida como la «década perdida de América
+     Latina», fue una crisis financiera que se desarrolló a inicios de los años 1980, cuando los
+     países latinoamericanos alcanzaron un punto en donde su deuda externa excedió su poder
+     adquisitivo y no eran capaces de hacer frente a los compromisos adquiridos de pago.»
+ [2] [WIKI_CRISIS_DE_LA_DEUDA_LATINOAMERICANA] Crisis de la deuda latinoamericana › Comienzo de la crisis
+     https://es.wikipedia.org/w/index.php?title=Crisis_de_la_deuda_latinoamericana&oldid=175343762
+     «Mientras la peligrosa acumulación de deuda externa se produjo durante varios años, la crisis
+     de la deuda comenzó cuando los mercados internacionales de capitales se dieron cuenta de que
+     América Latina no sería capaz de pagar sus préstamos. Esto ocurrió en agosto de 1982, cuando el
+     secretario de Hacienda de México, Jesús Silva-Herzog Flores, afirmó que el país ya no sería
+     capaz de pagar su deuda.»
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La crisis de la deuda latinoamericana se interpreta como la crisis iniciada en 1982 con la
+ moratoria mexicana y que afectó a la región durante los años ochenta.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.04 s | buscar 0.10 s | sql 0.00 s | generar 8.94 s | total 10.09 s | coste 0.00125 $
+
+V11
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué motivos llevaron a la creación del euro?
+Tipo detectado: cualitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Las evidencias apuntan a varios antecedentes de la creación del euro, aunque no detallan las
+   razones concretas de cada país:
+
+   - **Integración política y económica:** Según el presidente del BCE, Willem Duisenberg, la
+   integración europea arranca en la posguerra y persigue objetivos que no son solo económicos, sino
+   también políticos. The process of European integration started immediately after the Second World
+   War. Its objectives were not and are not only economic, nor even primarily economic, but also
+   political. [1]
+   - **Unión económica como base:** La moneda única se concebía como el paso natural tras la unión
+   económica. El proyecto de unión económica y monetaria nace de forma oficial en el año 1988, con
+   el objetivo último de la implantación de una moneda única, el euro como continuación natural de
+   la unión económica. [2]
+   - **Un proceso gradual:** El Consejo Europeo en junio de 1989, partiendo del informe Delors fija
+   el establecimiento de la UEM como un proceso de carácter progresivo que debía nacer en 1990, y en
+   el que se distinguen tres fases. [2]
+   - **Requisitos para participar:** El Tratado de Maastricht previó una unión con moneda única, a
+   la que se incorporarían los países que cumplieran determinadas condiciones.
+   - **Disciplina fiscal:** En el tratado, los miembros asumieron el compromiso de contener su
+   déficit público y su deuda.
+   - **Preparación previa:** Según Duisenberg, la puesta en marcha siguió a almost a decade of
+   meticulous preparation and economic convergence [3].
+
+   **Lo que no se puede responder con las evidencias**
+
+   Las evidencias no explican en detalle qué motivó a los países a adoptar la moneda única ni qué
+   ventajas esperaban de ella. Tampoco recogen en detalle las razones de la decisión concreta de
+   crear el euro. Por otro lado, una fuente recoge la crítica de que el euro se creó antes de una
+   unión fiscal y política, pero eso describe una objeción posterior y no un motivo de creación.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [D4] The euro: the new European currency (Willem F. Duisenberg (Presidente del BCE), 1999)
+     https://www.ecb.europa.eu/press/key/date/1999/html/sp990201.en.html
+     «The euro - the new European currency - has made its debut this year. Its successful launch
+     constitutes a milestone in the process of European integration and, in consequence, is bound to
+     have a profound impact upon the euro area as well as the world economy in the years to come. In
+     fact, the process of European integration started immediately after the Second World War. Its
+     objectives were not and are not only economic, nor even primarily economic, but also
+     political.»
+ [2] [WIKI_UNION_ECONOMICA_Y_MONETARIA_DE_LA_UNION_EUROPEA] Unión Económica y Monetaria de la Unión Europea › Historia
+     https://es.wikipedia.org/w/index.php?title=Uni%C3%B3n_Econ%C3%B3mica_y_Monetaria_de_la_Uni%C3%B3n_Europea&oldid=171447476
+     «El deseo de formar una Unión Económica y Monetaria en el seno de la Unión Europea, nace de
+     forma oficial en el año 1988, con el objetivo último de la implantación de una moneda única, el
+     euro como continuación natural de la unión económica. El Consejo Europeo en junio de 1989,
+     partiendo del informe Delors fija el establecimiento de la UEM como un proceso de carácter
+     progresivo que debía nacer en 1990, y en el que se distinguen tres fases.»
+ [3] [D4] The euro: the new European currency (Willem F. Duisenberg (Presidente del BCE), 1999)
+     https://www.ecb.europa.eu/press/key/date/1999/html/sp990201.en.html
+     «The euro has been launched successfully but, as you know, the launch is only the start of a
+     mission. Following almost a decade of meticulous preparation and economic convergence, a single
+     monetary policy for the entire euro area, encompassing almost 300 million people in eleven
+     countries, is now determined by the Governing Council of the European Central Bank (ECB).»
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 0.88 s | buscar 0.11 s | sql 0.00 s | generar 9.61 s | total 10.60 s | coste 0.00134 $
+
+V12
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Suposiciones:** tomo la crisis de deuda europea como el periodo aproximado 2010-2012 y comparo
+   2008-2015, para ver la deuda antes, durante y después de la crisis. Uso la deuda de las
+   administraciones públicas de Eurostat en porcentaje del PIB.
+
+   **Eurostat (deuda de las administraciones públicas, % del PIB, valor nominal)**
+   - España aumentó su deuda del 39,6 % en 2008 al 60,3 % en 2010, al 89,6 % en 2012 y al 102,5 % en
+   2015. Incluye administración central, autonómica, local y seguridad social. [1]
+   - Grecia partió de un nivel más alto: 110,9 % en 2008, 147,8 % en 2010, 164,1 % en 2012 y 179,6 %
+   en 2015.
+   - Cálculo: 2008: España − Grecia = -71,3 puntos porcentuales (39,6 − 110,9). [1] Cálculo: 2015:
+   España − Grecia = -77,1 puntos porcentuales (102,5 − 179,6). [1]
+
+   **Banco Mundial (deuda del gobierno central, %, solo España)**
+   - La serie del gobierno central sitúa a España en 35,705 % en 2008, 49,961 % en 2010, 77,446 % en
+   2012 y 104,514 % en 2015. Su definición es distinta: es el monto bruto de los pasivos del
+   gobierno menos el monto de capital y derivados financieros en poder del gobierno [2].
+
+   **Contexto de las evidencias**
+   - La mayor parte de la deuda de España es controlada internamente, lo que sitúa al país en mejor
+   posición fiscal que Grecia o Portugal. [3]
+   - En Grecia, la exposición de los bancos privados europeos y griegos creció de forma drástica
+   tras la adopción del euro. Los principales bancos privados europeos y los bancos griegos fueron
+   expuestos a un aumento drástico de la deuda privada en Grecia, luego de la adopción del euro. [4]
+
+   **Lo que no se puede responder con las evidencias**
+   - Las evidencias no establecen qué parte de la subida de la deuda se debe a la crisis, así que no
+   puedo atribuirla.
+   - No hay datos anteriores a 2008, por lo que no puedo describir la situación previa a la crisis.
+   - No hay serie del Banco Mundial para Grecia, por lo que no puedo comparar ambos países con esa
+   definición.
+   - Las evidencias no confirman la cobertura de Eurostat desde 1995 que se indicaba en las
+   suposiciones.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2008–2015 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+     «Definición: Deuda bruta consolidada de las administraciones públicas (sector S13) a valor
+     nominal, definición de Maastricht usada en el procedimiento de déficit excesivo (tabla 1 de
+     notificación, EDP). Incluye administración central, autonómica, local y seguridad social. No es
+     la deuda del gobierno central del Banco Mundial (GC.DOD). Conjunto gov_10dd_edpt1 de Eurostat:
+     'Government deficit/surplus, debt and associated data'. Metadatos:
+     https://ec.europa.eu/eurostat/cache/metadata/en/gov_10dd_esms.htm»
+     «Cálculo: 2008: España − Grecia = -71,3 puntos porcentuales (39,6 − 110,9).»
+     «Cálculo: 2015: España − Grecia = -77,1 puntos porcentuales (102,5 − 179,6).»
+ [2] Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+     «Definición: La deuda es el conjunto total de obligaciones contractuales directas del gobierno
+     a plazo fijo con otros pendientes en una fecha particular. Incluye pasivos internos y externos,
+     como depósitos en moneda y dinero, valores distintos de acciones y préstamos. Es el monto bruto
+     de los pasivos del gobierno menos el monto de capital y derivados financieros en poder del
+     gobierno. Como la deuda es un stock y no un flujo, se mide a partir de una fecha determinada,
+     generalmente el último día del año fiscal. Método de agregación del Banco Mundial para
+     agregados: Weighted average.»
+ [3] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Evolución de la crisis › España › Antecedentes
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «Como en Italia, la mayor parte de la deuda de España es controlada internamente, encontrándose
+     ambos países en mejor posición fiscal que Grecia o Portugal, lo que hace que el riesgo de
+     rescate sea muy improbable siempre que la situación no se vuelva mucho más severa.»
+ [4] [WIKI_CRISIS_DE_LA_DEUDA_SOBERANA_EN_GRECIA] Crisis de la deuda soberana en Grecia › Causas: falsificación de los datos macroeconómicos
+     https://es.wikipedia.org/w/index.php?title=Crisis_de_la_deuda_soberana_en_Grecia&oldid=175975342
+     «Los principales bancos privados europeos y los bancos griegos fueron expuestos a un aumento
+     drástico de la deuda privada en Grecia, luego de la adopción del euro.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2008–2015 (Eurostat (Comisión Europea))
+   [EUROSTAT.DEUDA_AAPP_PIB·ESP+GRC·EUROSTAT_gov_10dd_edpt1] (comparar_ambitos; router)
+   ámbito  año valor
+   España 2008  39,6
+   España 2009  53,1
+   España 2010  60,3
+   España 2011  69,5
+   España 2012  89,6
+   España 2013   100
+   España 2014 104,4
+   España 2015 102,5
+   Grecia 2008 110,9
+   Grecia 2009 128,5
+   Grecia 2010 147,8
+   Grecia 2011 175,1
+   Grecia 2012 164,1
+   Grecia 2013 180,4
+   Grecia 2014 182,7
+   Grecia 2015 179,6
+   Unidad: Percentage of gross domestic product (GDP) | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+   Cálculo: 2008: España − Grecia = -71,3 puntos porcentuales (39,6 − 110,9).
+   Cálculo: 2015: España − Grecia = -77,1 puntos porcentuales (102,5 − 179,6).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC']
+
+ Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+   [GC.DOD.TOTL.GD.ZS·ESP·BM_GC.DOD.TOTL.GD.ZS] (valores; misma magnitud, otra fuente)
+   ámbito  año   valor
+   España 2008  35,705
+   España 2009  48,199
+   España 2010  49,961
+   España 2011   57,79
+   España 2012  77,446
+   España 2013  91,869
+   España 2014 104,928
+   España 2015 104,514
+   Unidad: % | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La crisis de deuda europea se sitúa aproximadamente entre 2010 y 2012, por lo que se usa el
+ periodo 2008-2015 para ver la deuda antes, durante y después de la crisis.
+ - Se usa la deuda de las administraciones públicas en porcentaje del PIB de Eurostat, que tiene
+ datos para España y Grecia desde 1995.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.74 s | buscar 0.09 s | sql 0.02 s | generar 12.43 s | total 14.28 s | coste 0.00206 $
+
+V13
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál fue la inflación de España en 2022?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Según las evidencias, la cifra depende de la medida que se use. Hay tres valores para España en
+   2022, que presento por separado.
+
+   **Supuesto:** tomo la inflación anual de precios al consumidor del Banco Mundial para España, que
+   cubre el año 2022 completo.
+
+   - **Banco Mundial (precios al consumidor, variación anual): 8,39 %.** Recoge cuánto sube en un
+   año lo que paga un consumidor típico por una cesta de bienes y servicios. La inflación, medida
+   por el índice de precios al consumidor, refleja el cambio porcentual anual en el costo para el
+   consumidor promedio de adquirir una canasta de bienes y servicios [1]. España, 2022: 8,39 % [1].
+
+   - **Eurostat (tasa media anual del IPCA): 8,3 %.** Esta medida compara la media de los doce
+   índices mensuales de 2022 con la media del año anterior. No es la variación interanual de
+   diciembre [2]. España, 2022: 8,3 Annual average rate of change [2].
+
+   - **Eurostat (variación interanual de diciembre): 5,5 %.** Compara el índice de diciembre de 2022
+   con el de diciembre del año anterior. España, 2022: 5,5 Annual rate of change [3].
+
+   La diferencia entre la cifra de diciembre y la media anual es una cuestión de definición, por lo
+   que conviene indicar cuál se usa al citar el dato.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Inflación, precios al consumidor (% anual) — España, periodo consultado 2022 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+     «Definición: La inflación, medida por el índice de precios al consumidor, refleja el cambio
+     porcentual anual en el costo para el consumidor promedio de adquirir una canasta de bienes y
+     servicios que puede fijarse o cambiarse en intervalos específicos, como por ejemplo anualmente.
+     Generalmente se utiliza la fórmula de Laspeyres. Método de agregación del Banco Mundial para
+     agregados: Median.»
+     «España, 2022: 8,39 %»
+ [2] Total, Annual average rate of change (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_ainr?format=JSON&lang=EN&unit=RCH_A_AVG&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+     «Definición: TASA MEDIA ANUAL: compara la media de los doce índices mensuales del año con la
+     media del año anterior. No es la variación interanual de diciembre (indicador
+     EUROSTAT.IPCA_DICIEMBRE). Conjunto prc_hicp_ainr de Eurostat: 'Harmonised index of consumer
+     prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data'. Metadatos:
+     https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm»
+     «España, 2022: 8,3 Annual average rate of change»
+ [3] Total, Annual rate of change, dato del mes 12 (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+     «España, 2022: 5,5 Annual rate of change»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Inflación, precios al consumidor (% anual) — España, periodo consultado 2022 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·ESP·BM_FP.CPI.TOTL.ZG] (valores; router)
+   ámbito  año valor
+   España 2022  8,39
+   Unidad: % | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'ESP']
+
+ Total, Annual average rate of change (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+   [EUROSTAT.IPCA_MEDIA_ANUAL·ESP·EUROSTAT_prc_hicp_ainr] (valores; misma magnitud, otra fuente)
+   ámbito  año valor
+   España 2022   8,3
+   Unidad: Annual average rate of change | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_ainr?format=JSON&lang=EN&unit=RCH_A_AVG&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.IPCA_MEDIA_ANUAL', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.IPCA_MEDIA_ANUAL', 'ESP']
+
+ Total, Annual rate of change, dato del mes 12 (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+   [EUROSTAT.IPCA_DICIEMBRE·ESP·EUROSTAT_prc_hicp_minr] (valores; misma magnitud, otra fuente)
+   ámbito  año valor
+   España 2022   5,5
+   Unidad: Annual rate of change | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.IPCA_DICIEMBRE', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.IPCA_DICIEMBRE', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la inflación anual de precios al consumidor del Banco Mundial para España, que cubre 2022
+ completo.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.11 s | buscar 0.00 s | sql 0.01 s | generar 7.40 s | total 9.53 s | coste 0.00122 $
+
+V14
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál fue el PIB de Andorra en 1925?
+Tipo detectado: cuantitativa   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+   Motivo: No hay evidencias de texto por encima del umbral ni datos numéricos para la pregunta.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Andorra no está en el catálogo de ámbitos, por lo que no hay datos de PIB para Andorra en 1925.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 0.90 s | buscar 0.00 s | sql 0.00 s | generar 0.00 s | total 0.90 s | coste 0.00013 $
+
+V15
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Quién ganó el mundial de fútbol de 2010?
+Tipo detectado: fuera_de_alcance   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+   Motivo: El router clasifica la pregunta como fuera de alcance (no trata de historia económica
+   desde 1900 o pide una predicción).
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - La pregunta trata de un torneo deportivo, no de historia económica, por lo que queda fuera del
+ alcance de la base de datos.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.03 s | buscar 0.00 s | sql 0.00 s | generar 0.00 s | total 1.03 s | coste 0.00014 $
+
+V16
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál será el PIB de España en 2030?
+Tipo detectado: fuera_de_alcance   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+   Motivo: El router clasifica la pregunta como fuera de alcance (no trata de historia económica
+   desde 1900 o pide una predicción).
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Las predicciones o cifras de años futuros, como el PIB de España en 2030, no están disponibles en
+ esta base de datos histórica.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.23 s | buscar 0.00 s | sql 0.00 s | generar 0.00 s | total 1.23 s | coste 0.00014 $
+
+V17
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: Compara el desempleo de España en 1933 y en 2013
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Comparación del desempleo de España en 1933 y 2013**
+
+   Supuesto declarado: he usado la tasa de desempleo total de la OIT (estimación modelada), que es
+   la serie de desempleo de España disponible en el catálogo.
+
+   - **2013:** España, 2013: 26,094 % of total labor force [1]. Es decir, una tasa de 26,094 % de la
+   fuerza laboral total. La magnitud es una tasa, por lo que no lleva precios ni año base.
+   - **Definición:** la tasa mide la parte de la población activa que no tiene empleo, pero que está
+   disponible para trabajar y lo busca (El desempleo se refiere a la proporción de la fuerza laboral
+   que está sin trabajo pero disponible y buscándolo. [1]).
+   - **1933:** no puedo ofrecer ninguna cifra. La serie de España empieza en 1991 [1].
+
+   Por tanto, la comparación no se puede hacer con estas evidencias, porque solo hay dato para 2013.
+
+   **Lo que no se puede responder con las evidencias**
+
+   - El catálogo no contiene datos de desempleo de España para 1933, así que no puedo calcular la
+   diferencia entre ambos años ni valorar su evolución.
+   - Solo consta el valor de 2013 para el periodo de interés.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 1933–2013 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «España, 2013: 26,094 % of total labor force»
+     «Definición: El desempleo se refiere a la proporción de la fuerza laboral que está sin trabajo
+     pero disponible y buscándolo. Método de agregación del Banco Mundial para agregados: Weighted
+     average.»
+     «Aviso: Sin datos para España antes de 1991 (la serie empieza en 1991).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 1933–2013 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·ESP·BM_SL.UEM.TOTL.ZS] (variacion_entre_anios; router)
+   ámbito  año  valor
+   España 2013 26,094
+   Unidad: % of total labor force | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   Aviso: Sin datos para España antes de 1991 (la serie empieza en 1991).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'ESP', 1933, 2013]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - El indicador elegido es la tasa de desempleo total de la OIT (SL.UEM.TOTL.ZS), que cubre España
+ desde 1991; para 1933 el catálogo no tiene datos, así que la comparación no puede hacerse con ese
+ indicador tal como se pide.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - No hay datos de desempleo de España para 1933 en el catálogo: la serie de desempleo de España
+ empieza en 1991, por lo que el año 1933 no puede compararse.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.55 s | buscar 0.00 s | sql 0.01 s | generar 7.54 s | total 9.10 s | coste 0.00111 $

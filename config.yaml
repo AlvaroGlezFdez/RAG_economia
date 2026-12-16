@@ -15,6 +15,10 @@ rutas:
   series_brutos: datos/series/brutos      # archivos descargados tal cual, sin tocar
   documentos_brutos: datos/documentos/brutos   # respuestas de las APIs de texto, sin tocar
   wikipedia_txt: datos/documentos/txt/wikipedia
+  discursos_txt: datos/documentos/txt/discursos
+  fragmentos: datos/procesados/fragmentos.jsonl   # salida de trocear.py (no se versiona)
+  logs: logs                              # auditoría de llamadas al LLM (no se versiona)
+  resultados_validacion: pruebas/resultados   # salida de pruebas/ejecutar_validacion.py
 
 ingesta:
   # Solo se usa en la ingesta previa; la app nunca descarga nada al responder.
@@ -67,17 +71,78 @@ series:
       CPIAUCNS: {ambito: USA, tipo_medida: nivel, precios: no_aplica}   # índice de precios (IPC)
       GDPC1: {ambito: USA, tipo_medida: nivel, precios: real}           # PIB real
 
+  eurostat:
+    url_api: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data
+    licencia: CC BY 4.0                   # política de reutilización de Eurostat
+    # Código geo de Eurostat -> ámbito ISO3 de la base (Grecia es EL en Eurostat).
+    paises: {ES: ESP, EL: GRC, PT: PRT, IT: ITA, DE: DEU, FR: FRA}
+    # Los agregados de Eurostat (EA21, EA, EU27_2020) son ámbitos propios: su
+    # composición y método no son los de los agregados del Banco Mundial (EMU, EUU).
+    conjuntos:
+      gov_10dd_edpt1:                     # deuda bruta consolidada de las AA. PP. (Maastricht)
+        filtros: {unit: PC_GDP, sector: S13, na_item: GD}
+        geo: [ES, EL, PT, IT, DE, FR, EA21, EU27_2020]
+        indicador_id: EUROSTAT.DEUDA_AAPP_PIB
+        tipo_medida: tasa
+        precios: no_aplica
+        nota: >-
+          Deuda bruta consolidada de las administraciones públicas (sector S13) a valor
+          nominal, definición de Maastricht usada en el procedimiento de déficit excesivo
+          (tabla 1 de notificación, EDP). Incluye administración central, autonómica, local
+          y seguridad social. No es la deuda del gobierno central del Banco Mundial (GC.DOD).
+      prc_hicp_ainr:                      # sustituye a prc_hicp_aind (discontinuado)
+        filtros: {unit: RCH_A_AVG, coicop18: TOTAL}
+        geo: [ES, EA, EU27_2020]
+        indicador_id: EUROSTAT.IPCA_MEDIA_ANUAL
+        tipo_medida: tasa
+        precios: no_aplica
+        nota: >-
+          TASA MEDIA ANUAL: compara la media de los doce índices mensuales del año con la
+          media del año anterior. No es la variación interanual de diciembre (indicador
+          EUROSTAT.IPCA_DICIEMBRE).
+      prc_hicp_minr:                      # sustituye a prc_hicp_manr (discontinuado)
+        filtros: {unit: RCH_A, coicop18: TOTAL}
+        geo: [ES, EA, EU27_2020]
+        mes: "12"                         # solo se carga el dato de diciembre de cada año
+        indicador_id: EUROSTAT.IPCA_DICIEMBRE
+        tipo_medida: tasa
+        precios: no_aplica
+        nota: >-
+          VARIACIÓN INTERANUAL DE DICIEMBRE: el índice de diciembre de cada año comparado con
+          el de diciembre del año anterior. No es la tasa media anual (indicador
+          EUROSTAT.IPCA_MEDIA_ANUAL).
+
+  # Unidad en español de cada indicador (columna indicadores.unidad_es). La columna unidad
+  # conserva la unidad tal como la publica la fuente; esta es la que recibe el LLM, para que
+  # la respuesta no copie unidades en inglés. Es una traducción nuestra, revisada a mano.
+  unidades_es:
+    NY.GDP.MKTP.KD.ZG: "% de variación anual"
+    NY.GDP.PCAP.KD: "dólares constantes de 2015"
+    NY.GDP.MKTP.CD: "dólares corrientes"
+    FP.CPI.TOTL.ZG: "% de variación anual"
+    SL.UEM.TOTL.ZS: "% de la población activa"
+    GC.DOD.TOTL.GD.ZS: "% del PIB"
+    MPD_GDPPC: "dólares internacionales de 2011 (PPA)"
+    MPD_POP: "miles de habitantes"
+    UNRATE.MEDIA_ANUAL: "% de la población activa"
+    CPIAUCNS.MEDIA_ANUAL: "índice (1982-1984 = 100)"
+    GDPC1.MEDIA_ANUAL: "miles de millones de dólares encadenados de 2017"
+    EUROSTAT.DEUDA_AAPP_PIB: "% del PIB"
+    EUROSTAT.IPCA_MEDIA_ANUAL: "% (tasa media anual)"
+    EUROSTAT.IPCA_DICIEMBRE: "% (variación interanual de diciembre)"
+
 # Hitos del anexo 2 del enunciado; sirven para etiquetar documentos y medir cobertura.
+# El periodo es orientativo y solo se usa para rellenar periodo_cubierto en fuentes.csv.
 hitos:
-  H1: Patrón oro, Primera Guerra Mundial y entreguerras
-  H2: Gran Depresión
-  H3: Bretton Woods y reconstrucción de posguerra
-  H4: Crisis del petróleo y estanflación
-  H5: Crisis de la deuda latinoamericana
-  H6: Globalización, integración europea y creación del euro
-  H7: Crisis financiera de 2008
-  H8: Crisis de deuda europea
-  H9: Consecuencias económicas de la pandemia de COVID-19
+  H1: {nombre: "Patrón oro, Primera Guerra Mundial y entreguerras", periodo: "1900-1939"}
+  H2: {nombre: "Gran Depresión", periodo: "1929-1939"}
+  H3: {nombre: "Bretton Woods y reconstrucción de posguerra", periodo: "1944-1973"}
+  H4: {nombre: "Crisis del petróleo y estanflación", periodo: "1973-1982"}
+  H5: {nombre: "Crisis de la deuda latinoamericana", periodo: "1982-1990"}
+  H6: {nombre: "Globalización, integración europea y creación del euro", periodo: "1985-2002"}
+  H7: {nombre: "Crisis financiera de 2008", periodo: "2007-2012"}
+  H8: {nombre: "Crisis de deuda europea", periodo: "2009-2015"}
+  H9: {nombre: "Consecuencias económicas de la pandemia de COVID-19", periodo: "2020-2023"}
 
 documentos:
   wikipedia:
@@ -132,28 +197,526 @@ documentos:
       - {titulo: Recesión por la pandemia de COVID-19, hitos: [H9]}
       - {titulo: Impacto socioeconómico de la pandemia de COVID-19, hitos: [H9]}
 
+  # PDF institucionales y académicos aprobados el 2026-12-09.
+  # paginas: rango que se indexa, en NÚMERO DE PÁGINA DEL ARCHIVO PDF (el del visor, desde 1),
+  # nunca el número impreso. null = todo el documento. Varios tramos: "17-19,231-241".
+  # en_repo: false = sin licencia abierta; se guarda en local pero no se sube a git.
+  # tipo: institucional | academico (para la matriz de cobertura).
+  pdf:
+    min_caracteres_pagina: 200            # por debajo, la página se considera sin texto extraíble
+    documentos:
+      - id: P01
+        archivo: p01_bpi_wp333_crisis_bancarias_1931_2008.pdf
+        titulo: "Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333)"
+        autor_institucion: "Banco de Pagos Internacionales (Moessner, R. y Allen, W. A.)"
+        anio: 2010
+        tipo: institucional
+        hitos: [H1, H2, H7]
+        url: https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+        idioma: en
+        licencia: "© BPI 2010; reproducción o traducción permitida citando la fuente (aviso del propio PDF)"
+        en_repo: true
+        paginas: null
+        notas: ""
+      - id: P02
+        archivo: p02_fed_san_luis_great_depression_overview.pdf
+        titulo: "The Great Depression: An Overview"
+        autor_institucion: "Federal Reserve Bank of St. Louis (Wheelock, D. C.)"
+        anio: null
+        tipo: institucional
+        hitos: [H2]
+        url: https://www.stlouisfed.org/~/media/Files/PDFs/Great-Depression/the-great-depression-wheelock-overview.pdf
+        idioma: en
+        licencia: "Reimpresión o fotocopia permitida con fines educativos citando a la Fed de San Luis (aviso del propio PDF)"
+        en_repo: true
+        paginas: null
+        notas: "Sin fecha de publicación en el documento."
+      - id: P04
+        archivo: p04_bordo_bretton_woods_1958_1971.pdf
+        titulo: "The Operation and Demise of the Bretton Woods System; 1958 to 1971 (NBER WP 23189)"
+        autor_institucion: "Bordo, M. D. (copia en Hoover Institution)"
+        anio: 2017
+        tipo: academico
+        hitos: [H3]
+        url: https://www.hoover.org/sites/default/files/research/docs/16116-bordo.pdf
+        idioma: en
+        licencia: "Sin licencia abierta: derechos del autor"
+        en_repo: false
+        paginas: null
+        notas: ""
+      - id: P05
+        archivo: p05_crs_marshall_plan.pdf
+        titulo: "The Marshall Plan: Design, Accomplishments, and Significance (R45079)"
+        autor_institucion: "Congressional Research Service (EE. UU.)"
+        anio: 2018
+        tipo: institucional
+        hitos: [H3]
+        url: https://www.congress.gov/crs_external_products/R/PDF/R45079/R45079.3.pdf
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        paginas: null
+        notas: ""
+      - id: P06
+        archivo: p06_blinder_rudd_supply_shock_stagflation.pdf
+        titulo: "The Supply-Shock Explanation of the Great Stagflation Revisited (CEPS WP 176)"
+        autor_institucion: "Blinder, A. S. y Rudd, J. B. (Princeton University)"
+        anio: 2008
+        tipo: academico
+        hitos: [H4]
+        url: https://swh.princeton.edu/~ceps/workingpapers/176blinder.pdf
+        idioma: en
+        licencia: "Sin licencia abierta: derechos de los autores"
+        en_repo: false
+        paginas: null
+        notas: "Interlineado amplio: 80 páginas para un artículo de unas 35."
+      - id: P07
+        archivo: p07_fed_nelson_great_inflation.pdf
+        titulo: "How Did It Happen?: The Great Inflation of the 1970s and Lessons for Today (FEDS 2022-037)"
+        autor_institucion: "Junta de Gobernadores de la Reserva Federal (Nelson, E.)"
+        anio: 2022
+        tipo: institucional
+        hitos: [H4]
+        url: https://www.federalreserve.gov/econres/feds/files/2022037pap.pdf
+        idioma: en
+        licencia: "Sin licencia explícita en el documento"
+        en_repo: false
+        paginas: null
+        notas: ""
+      - id: P08
+        archivo: p08_cepal_crisis_deuda_latinoamericana_30_anios.pdf
+        titulo: "La crisis de la deuda latinoamericana: 30 años después. Capítulo I: La crisis latinoamericana de la deuda desde la perspectiva histórica"
+        autor_institucion: "CEPAL (Ocampo, J. A., coord. y autor del cap. I)"
+        anio: 2014
+        tipo: institucional
+        hitos: [H5]
+        url: https://repositorio.cepal.org/bitstream/handle/11362/37070/S20131019_es.pdf
+        idioma: es
+        licencia: "© Naciones Unidas 2014, todos los derechos reservados; reproducción sin autorización solo para Estados miembros"
+        en_repo: false
+        paginas: "20-52"
+        notas: "Páginas físicas 20-52 = impresas 19-51 (impresa = física - 1). La física 53 está en blanco."
+      - id: P09
+        archivo: p09_fdic_history_eighties_ldc_debt.pdf
+        titulo: "History of the Eighties - Lessons for the Future. Chapter 5: The LDC Debt Crisis"
+        autor_institucion: "Federal Deposit Insurance Corporation (FDIC)"
+        anio: 1997
+        tipo: institucional
+        hitos: [H5]
+        url: https://www.fdic.gov/bank/historical/history/191_210.pdf
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        paginas: null
+        notas: "El PDF es solo el capítulo 5 (páginas impresas 191-210 del libro)."
+      - id: P11
+        archivo: p11_comision_europea_one_market_one_money.pdf
+        titulo: "One market, one money (European Economy No 44): Executive summary y Chapter 1. Synthesis"
+        autor_institucion: "Comisión de las Comunidades Europeas, DG de Asuntos Económicos y Financieros"
+        anio: 1990
+        tipo: institucional
+        hitos: [H6]
+        url: https://ec.europa.eu/economy_finance/publications/pages/publication7454_en.pdf
+        idioma: en
+        licencia: "Reproducción permitida citando la fuente (aviso del propio PDF)"
+        en_repo: true
+        paginas: "10-29"
+        notas: "El desfase entre página física e impresa no es constante: física 11 = impresa 10, física 16 = impresa 17 y física 29 = impresa 30."
+      - id: P12
+        archivo: p12_fcic_financial_crisis_inquiry_report.pdf
+        titulo: "The Financial Crisis Inquiry Report: Conclusions of the Financial Crisis Inquiry Commission"
+        autor_institucion: "Financial Crisis Inquiry Commission (EE. UU.)"
+        anio: 2011
+        tipo: institucional
+        hitos: [H7]
+        url: https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        paginas: "16-29"
+        notas: "Páginas físicas 16-29 = impresas xv-xxviii (conclusiones de la Comisión)."
+      - id: P13
+        archivo: p13_bde_informe_crisis_financiera_bancaria_2008_2014.pdf
+        titulo: "Informe sobre la crisis financiera y bancaria en España, 2008-2014: Introducción y capítulo 5, Balance de la crisis"
+        autor_institucion: "Banco de España"
+        anio: 2017
+        tipo: institucional
+        hitos: [H7, H8]
+        url: https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/InformacionInteres/ReestructuracionSectorFinanciero/Arc/Fic/InformeCrisis_Completo_web.pdf
+        idioma: es
+        licencia: "© Banco de España 2017; se permite la reproducción para fines docentes o sin ánimo de lucro citando la fuente"
+        en_repo: true
+        paginas: "17-19,231-241"
+        notas: "Introducción: físicas 17-19 = impresas 23-25 (impresa = física + 6). Capítulo 5: físicas 231-241 = impresas 239-249 (impresa = física + 8). Desde la física 242 empiezan los anejos, que no se indexan."
+      - id: P14
+        archivo: p14_fmi_grecia_evaluacion_ex_post_2010.pdf
+        titulo: "Greece: Ex Post Evaluation of Exceptional Access under the 2010 Stand-By Arrangement (IMF Country Report No. 13/156)"
+        autor_institucion: "Fondo Monetario Internacional"
+        anio: 2013
+        tipo: institucional
+        hitos: [H8]
+        url: https://www.imf.org/external/pubs/ft/scr/2013/cr13156.pdf
+        idioma: en
+        licencia: "© FMI 2013, sin licencia abierta en el documento"
+        en_repo: false
+        paginas: null
+        notas: ""
+      - id: P15
+        archivo: p15_bce_op144_mutating_euro_area_crisis.pdf
+        titulo: "The mutating euro area crisis (ECB Occasional Paper No 144)"
+        autor_institucion: "Banco Central Europeo (Mongelli, F. P.)"
+        anio: 2013
+        tipo: institucional
+        hitos: [H8]
+        url: https://www.ecb.europa.eu/pub/pdf/scpops/ecbocp144.pdf
+        idioma: en
+        licencia: "© BCE 2013, todos los derechos reservados; reproducción solo con autorización (aviso del propio PDF)"
+        en_repo: false
+        paginas: null
+        notas: ""
+      - id: P16
+        archivo: p16_fmi_weo_abril_2020_cap1.pdf
+        titulo: "World Economic Outlook, April 2020: The Great Lockdown. Chapter 1: Global Prospects and Policies"
+        autor_institucion: "Fondo Monetario Internacional"
+        anio: 2020
+        tipo: institucional
+        hitos: [H9]
+        url: https://www.imf.org/-/media/files/publications/weo/2020/april/english/ch1.pdf
+        idioma: en
+        licencia: "© FMI 2020, sin licencia abierta en el documento"
+        en_repo: false
+        paginas: null
+        notas: ""
+      - id: P17
+        archivo: p17_banco_mundial_gep_junio_2020_cap1.pdf
+        titulo: "Global Economic Prospects, June 2020. Chapter 1: Global Outlook (fragmento)"
+        autor_institucion: "Banco Mundial"
+        anio: 2020
+        tipo: institucional
+        hitos: [H9]
+        url: https://thedocs.worldbank.org/en/doc/799351588787987960-0050022020/original/GlobalEconomicProspectsJune2020TopicalIssue3.pdf
+        idioma: en
+        licencia: "CC BY 3.0 IGO (según el registro del informe en el repositorio del Banco Mundial)"
+        en_repo: true
+        paginas: null
+        notas: "Fragmento de 17 páginas del capítulo 1; empieza en la página impresa 13 (impresa = física + 12)."
+      - id: P18
+        archivo: p18_eichengreen_still_fettered_2002.pdf
+        titulo: "Still Fettered After All These Years (2002 Mackintosh Lecture)"
+        autor_institucion: "Eichengreen, B. (University of California, Berkeley)"
+        anio: 2002
+        tipo: academico
+        hitos: [H1, H2]
+        url: https://eml.berkeley.edu/~eichengr/research/goldenfetters2sep27-02.pdf
+        idioma: en
+        licencia: "Sin licencia abierta: derechos del autor"
+        en_repo: false
+        paginas: "1-34"
+        notas: >-
+          Conferencia Mackintosh de 2002 (Queen's University) sobre el patrón oro de
+          entreguerras y la Gran Depresión. Páginas del archivo = páginas impresas. Se
+          excluyen las referencias (35-39) y las figuras (40-44, sin texto). pypdf extrae
+          las notas al pie al principio de cada página.
+
+  # Discursos y textos de política: se guardan como TXT con un encabezado de metadatos.
+  # inicio/fin: primeras y últimas palabras del texto que se conserva (ambas incluidas);
+  # sirven para recortar el cuerpo del discurso de la página web descargada.
+  discursos:
+    documentos:
+      - id: D1
+        archivo: d1_roosevelt_1933_primer_discurso_inaugural.txt
+        titulo: "First Inaugural Address"
+        autor: "Franklin D. Roosevelt"
+        fecha: "1933-03-04"
+        lugar: "Washington D. C., Capitolio"
+        hitos: [H2]
+        url: https://avalon.law.yale.edu/20th_century/froos1.asp
+        institucion_fuente: "The Avalon Project, Lillian Goldman Law Library, Yale Law School"
+        idioma: en
+        licencia: "Dominio público (discurso presidencial de EE. UU.)"
+        en_repo: true
+        inicio: "I am certain that my fellow Americans expect"
+        fin: "May He guide me in the days to come."
+        notas: >-
+          No se usó la fuente oficial: la página de la National Archives (archives.gov,
+          lección educativa) solo reproduce fragmentos del discurso; la web de la FDR
+          Presidential Library no respondía el 2026-12-09, y el Congressional Record de 1933
+          (govinfo) es un escaneo con OCR dañado. Se usa el texto completo del Avalon Project
+          (Yale Law School), que reproduce la versión impresa.
+      - id: D2
+        archivo: d2_nixon_1971_nueva_politica_economica.txt
+        titulo: "Address to the Nation Outlining a New Economic Policy: The Challenge of Peace"
+        autor: "Richard Nixon"
+        fecha: "1971-08-15"
+        lugar: "Washington D. C., Despacho Oval"
+        hitos: [H3]
+        url: https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace
+        institucion_fuente: "The American Presidency Project, University of California, Santa Barbara"
+        idioma: en
+        licencia: "Dominio público (discurso presidencial de EE. UU.)"
+        en_repo: true
+        inicio: "Good evening:"
+        fin: "Thank you and good evening."
+        notas: >-
+          No se usó la fuente oficial: la Nixon Presidential Library no publica la
+          transcripción (solo audio y agenda), y la copia de FRASER (Reserva Federal de San
+          Luis) es un OCR con errores. Se usa el American Presidency Project (UCSB), que
+          reproduce el texto de los Public Papers of the Presidents.
+      - id: D3
+        archivo: d3_bernanke_2002_friedman_90_cumpleanos.txt
+        titulo: "On Milton Friedman's Ninetieth Birthday"
+        autor: "Ben S. Bernanke (Gobernador de la Reserva Federal)"
+        fecha: "2002-11-08"
+        lugar: "Universidad de Chicago, Conference to Honor Milton Friedman"
+        hitos: [H2]
+        url: https://www.federalreserve.gov/boarddocs/speeches/2002/20021108/
+        institucion_fuente: "Junta de Gobernadores de la Reserva Federal"
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        inicio: "I can think of no greater honor"
+        fin: "Best wishes for your next ninety years."
+        notas: "Se excluyen las notas finales y la bibliografía."
+      - id: D4
+        archivo: d4_duisenberg_1999_euro_nueva_moneda.txt
+        titulo: "The euro: the new European currency"
+        autor: "Willem F. Duisenberg (Presidente del BCE)"
+        fecha: "1999-02-01"
+        lugar: "Chicago, Council on Foreign Relations"
+        hitos: [H6]
+        url: https://www.ecb.europa.eu/press/key/date/1999/html/sp990201.en.html
+        institucion_fuente: "Banco Central Europeo"
+        idioma: en
+        licencia: "© BCE; uso libre siempre que se reproduzca con exactitud y se cite al BCE como fuente"
+        en_repo: true
+        inicio: "The euro - the new European currency - has made its debut"
+        fin: "a stable international financial system."
+        notas: >-
+          Condiciones de reproducción según el aviso legal de ecb.europa.eu
+          (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html), consultado el
+          2026-12-09: los usuarios pueden usar libremente la información siempre que, al
+          distribuirla o reproducirla, aparezca con exactitud y se cite al BCE como fuente.
+      - id: D5
+        archivo: d5_draghi_2012_whatever_it_takes.txt
+        titulo: "Verbatim of the remarks made by Mario Draghi (Global Investment Conference)"
+        autor: "Mario Draghi (Presidente del BCE)"
+        fecha: "2012-07-26"
+        lugar: "Londres, Global Investment Conference"
+        hitos: [H8]
+        url: https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html
+        institucion_fuente: "Banco Central Europeo"
+        idioma: en
+        licencia: "© BCE; uso libre siempre que se reproduzca con exactitud y se cite al BCE como fuente"
+        en_repo: true
+        inicio: "I asked myself what sort of message"
+        fin: "my assessment was candid and frank enough."
+        notas: >-
+          La transcripción del BCE empieza con «(…)»: omite el inicio de la intervención.
+          Condiciones de reproducción según el aviso legal de ecb.europa.eu
+          (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html), consultado el
+          2026-12-09: los usuarios pueden usar libremente la información siempre que, al
+          distribuirla o reproducirla, aparezca con exactitud y se cite al BCE como fuente.
+      - id: D6
+        archivo: d6_powell_2020_current_economic_issues.txt
+        titulo: "Current Economic Issues"
+        autor: "Jerome H. Powell (Presidente de la Reserva Federal)"
+        fecha: "2020-05-13"
+        lugar: "Washington D. C., Peterson Institute for International Economics (por webcast)"
+        hitos: [H9]
+        url: https://www.federalreserve.gov/newsevents/speech/powell20200513a.htm
+        institucion_fuente: "Junta de Gobernadores de la Reserva Federal"
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        inicio: "The coronavirus has left a devastating human"
+        fin: "Thank you. I look forward to our discussion."
+        notas: "Sustituye al discurso de Georgieva (FMI, 9-4-2020), cuya página solo ofrece un resumen en puntos. Se excluyen las referencias y las notas."
+      - id: D7
+        archivo: d7_keynes_1925_economic_consequences_mr_churchill.txt
+        titulo: "The Economic Consequences of Mr. Churchill"
+        autor: "John Maynard Keynes"
+        fecha: "1925"
+        lugar: "Londres (Evening Standard, 22-24 de julio de 1925; folleto de Hogarth Press)"
+        hitos: [H1]
+        url: https://www.economicsnetwork.ac.uk/archive/keynes_persuasion/The_Economic_Consequences_of_Mr._Churchill.htm
+        institucion_fuente: "The Economics Network (archivo de Essays in Persuasion)"
+        idioma: en
+        licencia: "Dominio público (Keynes murió en 1946; publicado en 1925)"
+        en_repo: true
+        inicio: "(i) The Misleading of Mr. Churchill"
+        fin: "losers, not gainers, from the system."
+        notas: >-
+          Texto de la versión recogida en Essays in Persuasion (1931), que puede diferir
+          ligeramente del folleto de 1925. Incluye las notas al pie del propio Keynes
+          (marcadas con ↑).
+      - id: D8
+        archivo: d8_bernanke_2009_crisis_policy_response.txt
+        titulo: "The Crisis and the Policy Response (Stamp Lecture)"
+        autor: "Ben S. Bernanke (Presidente de la Reserva Federal)"
+        fecha: "2009-01-13"
+        lugar: "Londres, London School of Economics"
+        hitos: [H7]
+        url: https://www.federalreserve.gov/newsevents/speech/bernanke20090113a.htm
+        institucion_fuente: "Junta de Gobernadores de la Reserva Federal"
+        idioma: en
+        licencia: "Dominio público (obra del Gobierno de EE. UU.)"
+        en_repo: true
+        inicio: "For almost a year and a half the global financial system"
+        fin: "provide the basis for a healthy, sustained recovery."
+        notas: "Se excluyen las notas al pie."
+
 embeddings:
   # PROVISIONAL: modelo multilingüe del ejemplo docente (rag.py). Pendiente de comparar.
+  # Su límite de tokens (max_seq_length) NO se fija aquí: se lee del propio modelo.
   modelo: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
   normalizar: true                        # vectores unitarios -> similitud coseno
+  tamano_lote: 64
+  # Texto que se antepone a la pregunta y a cada fragmento antes de calcular el vector.
+  # Vacíos para este modelo; los modelos e5 exigen "query: " y "passage: ".
+  prefijo_consulta: ""
+  prefijo_pasaje: ""
 
 troceado:
-  # PROVISIONAL: valores de referencia del ejemplo (ventanas de 75 palabras, paso de 60).
-  tamano_palabras: 75
-  solapamiento_palabras: 15
+  # Fragmentos de frases enteras: se añaden frases mientras el fragmento, con su cabecera
+  # de contexto y el prefijo de pasaje, quepa en el límite de tokens del modelo (medido
+  # con su tokenizer). No hay tamaño en palabras.
+  estrategia: frases
+  solapamiento_frases: 1                  # el fragmento repite la última frase del anterior
+  # Abreviaturas en las que el divisor de frases (pysbd) corta por error: si una frase
+  # termina en una de ellas, se une con la siguiente. Probadas en pruebas/probar_frases.py.
+  abreviaturas_extra:
+    es: ["Sr.", "Sra.", "Srta.", "Dr.", "Dra.", "D.", "Dña.", "EE.UU.", "Excmo."]
+    en: []
+  # Limpieza de los PDF (los TXT de Wikipedia y discursos ya están limpios):
+  # - una línea es cabecera o pie si, quitando los números, se repite en al menos esta
+  #   proporción de las páginas del documento (y en 3 páginas como mínimo);
+  repeticion_cabecera_pie: 0.3
+  # - una línea o frase no es prosa si menos de esta proporción de sus caracteres son
+  #   letras (restos de tablas) o si una frase tiene menos de estas palabras.
+  min_proporcion_letras: 0.5
+  min_palabras_frase: 3
+
+indice:
+  coleccion: documentos                   # colección de ChromaDB en rutas.indice_chroma
+
+pruebas_indice:
+  # Preguntas de pruebas/preguntas_validacion.csv para probar_indice.py.
+  preguntas: [V01, V02, V05, V10, V11, V14, V15, V16]
+  top_k: 5
+  # pruebas/calibrar_umbral.py compara estas preguntas antes (una consulta, sin
+  # diversificar) y después (búsqueda bilingüe y diversificada).
+  comparar: [V05, V10, V11]
 
 recuperacion:
-  # PROVISIONAL: top_k del ejemplo docente.
-  top_k: 4
-  # Sin definir: se calibrará con pruebas/preguntas_validacion.csv.
-  umbral_abstencion: null
+  # Se busca con dos consultas (la pregunta reformulada en español y en inglés).
+  n_candidatos: 60          # por consulta; con 20, un documento largo (P04 en V02) acapara todos los candidatos (memoria 6.3)
+  max_por_fuente: 2         # diversificación: como mucho 2 fragmentos de un mismo documento
+  top_k: 6                  # evidencias finales
+  # Preguntas que comparan varios elementos (subconsultas del router, memoria 6.7): cada
+  # elemento recibe max(min_por_subconsulta, top_k // elementos) evidencias, si las hay por
+  # encima del umbral. Con 3 por elemento no entraban a la vez las causas y la política
+  # económica de cada crisis en V03; con 4 sí (2 elementos -> 8 evidencias en total).
+  min_por_subconsulta: 4
+  # En las comparaciones, como mucho 1 fragmento por documento: con pocas plazas por elemento,
+  # dos fragmentos del mismo artículo de Wikipedia dejaban fuera la fuente sobre la política
+  # (D8, Bernanke, en la crisis de 2008).
+  max_por_fuente_comparacion: 1
+  # Si la mejor similitud coseno es menor, la pregunta se marca "sin evidencia".
+  # Valor calibrado: ver pruebas/calibrar_umbral.py y la sección 6.4 de la memoria.
+  umbral_abstencion: 0.60   # primera capa: solo lo claramente fuera de tema; ver memoria 6.4
 
 llm:
-  # Sin definir. Un único LLM en todo el flujo (requisito del enunciado).
-  proveedor: null        # p. ej. local (Ollama) o API
-  modelo: null
-  temperatura: null
-  max_tokens: null
+  # Un único LLM en todo el flujo (requisito del enunciado). Solo interpreta la pregunta
+  # y redacta la respuesta a partir de las evidencias: sin búsqueda web ni herramientas.
+  # La clave se lee SOLO de la variable de entorno ANTHROPIC_API_KEY (ver README).
+  proveedor: anthropic
+  modelo: claude-haiku-5-5
+  # Haiku 5.5 no admite temperature; la profundidad de razonamiento se regula con effort
+  # (low | medium | high), una por propósito.
+  # Razonamiento interno (thinking) por propósito: adaptativo | desactivado. Haiku 5.5 lo
+  # tiene activado por defecto; desactivarlo solo se admite con effort high o menor.
+  # Elegidos con las 17 preguntas de validación (pruebas/comparar_validaciones.py, memoria 7.8):
+  # media por pregunta 12,4 s (medium) / 9,8 s (low) / 5,2 s (low sin razonamiento en la
+  # generación) / 4,4 s (y sin razonamiento en el router), con los mismos aciertos de tipo.
+  # Sin razonamiento, el router decidió igual o mejor en 15 de 17 preguntas (memoria 7.8).
+  effort_interpretar: low
+  razonamiento_interpretar: desactivado
+  effort_generar: low
+  razonamiento_generar: desactivado
+  # Generación de las respuestas que comparan varios elementos (subconsultas del router: V03,
+  # V05, V12). Sin razonamiento, V03 salía inestable entre ejecuciones (copias en inglés, cifras
+  # sin cita, más de 350 palabras); con razonamiento adaptativo solo aquí la media sigue por
+  # debajo de 8 s porque son pocas preguntas (memoria 7.8).
+  effort_comparar: low
+  razonamiento_comparar: adaptativo
+  # El razonamiento interno del modelo cuenta dentro de max_tokens: hay que dejar margen.
+  # Con effort medium y el prompt de la fase 6, 4000 se quedaba corto en V03 y V05 (memoria 7.8).
+  max_tokens: 8000
+  timeout_segundos: 60
+  reintentos: 2             # reintentos automáticos del SDK ante errores transitorios
+  # Precio de Claude Haiku 5.5 (USD por millón de tokens, prompts de hasta 100.000 tokens),
+  # consultado el 2026-12-16. Solo se usa para mostrar el coste estimado de cada respuesta.
+  precio_entrada_usd_millon: 0.10
+  precio_salida_usd_millon: 0.50
+  # Caché del prompt del sistema (el del router lleva el catálogo, ~6.000 tokens, y no
+  # cambia entre preguntas): lectura a 0,1x y escritura (5 min) a 1,25x el precio de entrada.
+  cachear_prompt_sistema: true
+  factor_cache_lectura: 0.1
+  factor_cache_escritura: 1.25
+
+consulta_numerica:
+  # Ruta numérica (src/recuperacion/consulta_numerica.py). El LLM solo elige ids del
+  # catálogo de DuckDB; el código construye el SQL y hace los cálculos.
+  # La tabla de cifras (consola, Excel) muestra el valor guardado en DuckDB, sin redondear.
+  decimales_tabla: 6
+  # Las evidencias que recibe el LLM llevan las cifras ya redondeadas por el código, para que
+  # la respuesta no arrastre decimales sin sentido (26,094 % -> 26,1 %). Los cálculos se hacen
+  # siempre con el valor exacto y solo se redondea el resultado. El verificador compara la
+  # respuesta con estos valores redondeados.
+  decimales_evidencia:
+    tasa: 1                 # tasas y porcentajes; también todos los resultados de cálculos
+    nivel: 0                # importes y otras magnitudes
+  decimales_por_indicador:  # excepciones: un índice con base 100 necesita un decimal
+    CPIAUCNS.MEDIA_ANUAL: 1
+  # Alias en español de cada indicador para el prompt del router (DuckDB no los guarda).
+  alias_indicadores:
+    NY.GDP.MKTP.KD.ZG: [crecimiento del PIB real, crecimiento económico, variación anual del PIB]
+    NY.GDP.PCAP.KD: [PIB real por habitante, PIB per cápita real, renta por habitante]
+    NY.GDP.MKTP.CD: [PIB nominal, PIB en dólares corrientes, tamaño de la economía]
+    FP.CPI.TOTL.ZG: [inflación, IPC, subida de precios]
+    SL.UEM.TOTL.ZS: [desempleo, paro, tasa de paro]
+    GC.DOD.TOTL.GD.ZS: [deuda del gobierno central, deuda pública (gobierno central)]
+    MPD_GDPPC: [PIB por habitante histórico, PIB per cápita desde 1900, Maddison]
+    MPD_POP: [población, población histórica]
+    UNRATE.MEDIA_ANUAL: [desempleo de EE. UU., paro en Estados Unidos]
+    CPIAUCNS.MEDIA_ANUAL: [índice de precios de EE. UU., nivel de precios de EE. UU.]
+    GDPC1.MEDIA_ANUAL: [PIB real de EE. UU., producción de Estados Unidos]
+    EUROSTAT.DEUDA_AAPP_PIB: [deuda pública, deuda de las administraciones públicas, deuda de Maastricht]
+    EUROSTAT.IPCA_MEDIA_ANUAL: [inflación armonizada media anual, IPCA, HICP]
+    EUROSTAT.IPCA_DICIEMBRE: [inflación de diciembre, IPCA interanual de diciembre]
+  # Indicadores que miden la misma magnitud desde fuentes o definiciones distintas: si el
+  # router elige uno, se devuelven también los demás, cada uno por separado y sin mezclarlos.
+  magnitudes:
+    inflacion: [FP.CPI.TOTL.ZG, EUROSTAT.IPCA_MEDIA_ANUAL, EUROSTAT.IPCA_DICIEMBRE]
+    desempleo: [SL.UEM.TOTL.ZS, UNRATE.MEDIA_ANUAL]
+    pib_real_por_habitante: [NY.GDP.PCAP.KD, MPD_GDPPC]
+    deuda_publica: [EUROSTAT.DEUDA_AAPP_PIB, GC.DOD.TOTL.GD.ZS]
+  # Ámbitos que designan la misma región en fuentes distintas (composición y método
+  # diferentes). Solo se usan para buscar el mismo dato en otra fuente, y se declara.
+  ambitos_equivalentes:
+    - [WLD, MPD_WLD]
+    - [EMU, ESTAT_EA, ESTAT_EA21]
+    - [EUU, ESTAT_EU27_2020]
+  # Tasas que son variaciones de un año sobre el anterior: son las únicas que se pueden
+  # componer en un crecimiento acumulado. El desempleo o la deuda sobre el PIB son
+  # proporciones, no variaciones, y componerlas no tiene sentido.
+  tasas_de_variacion: [NY.GDP.MKTP.KD.ZG, FP.CPI.TOTL.ZG, EUROSTAT.IPCA_MEDIA_ANUAL,
+                       EUROSTAT.IPCA_DICIEMBRE]
+
+verificador:
+  # Además de los números sin respaldo (lo pedido), también se regenera una vez si hay cifras
+  # sin cita: son cifras correctas pero que el lector no puede comprobar (memoria 7.6).
+  reintentar_si_cifras_sin_cita: true
 
 mensajes:
   # Frase exacta exigida por el enunciado (requisito prioritario).

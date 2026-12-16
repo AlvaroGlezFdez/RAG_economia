@@ -1,0 +1,499 @@
+V03
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Para la comparación se toma Estados Unidos, epicentro de ambas crisis, con datos de 1927 a 1934
+   para 1929 y de 2007 a 2010 para 2008. Los textos explican las causas y las políticas de cada
+   episodio.
+
+   **Crisis de 1929**
+
+   - **Origen y extensión:** La Gran Depresión comenzó el jueves 24 de octubre de 1929 con el crac
+   de la Bolsa de Nueva York [1], y se extendió después a otros sectores y a casi todos los países
+   industrializados. Fue la depresión más larga en el tiempo, de mayor profundidad y la que afectó a
+   un mayor número de países en el siglo XX. [2]
+   - **Producción por habitante:** el PIB per cápita real estadounidense, en dólares internacionales
+   de 2011, fue de 11.954 en 1929 [3] y de 8.048 en 1933 [3].
+   - **Política:** las primeras soluciones que adoptan casi todos los países ante la crisis fue la
+   adopción de típicas recetas del liberalismo clásico. Reducción del gasto público. Restricción de
+   los créditos. [4]
+
+   **Crisis de 2008**
+
+   - **Origen:** las repercusiones de la crisis hipotecaria se manifestaron desde inicios de 2008,
+   contagiándose primero al sistema financiero estadounidense y después al internacional, con una
+   profunda crisis de liquidez [5].
+   - **Actividad y empleo:** el crecimiento del PIB real fue de 2,0 % de variación anual en 2007, de
+   0,1 % en 2008 y de -2,6 % en 2009 [6], es decir, se contrajo un 2,6 % en 2009. El desempleo,
+   según la serie media anual de FRED, fue de 9,3 % de la población activa en 2009 [7]; la
+   estimación modelada de la OIT da la misma cifra para ese año (9,3 % de la población activa) [8].
+   - **Política:** a principios de octubre de 2008 se presentan acciones a escala internacional para
+   restablecer la confianza tras la espiral de quiebras en el sector bancario [9].
+
+   **Síntesis**
+
+   Ambas crisis tuvieron alcance global: un texto sitúa la de 2008-09 en una escala comparable a la
+   de 1931 [10]. La diferencia principal está en la respuesta: en 1929 predominó la austeridad,
+   mientras que en 2008 se buscó sobre todo restablecer la confianza en la banca. Además, la de 1929
+   se prolongó más en el tiempo.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   - El desempleo de Estados Unidos en 1929 no aparece en los datos; solo puede comentarse en los
+   textos.
+   - No hay PIB per cápita para 2007-2010, por lo que la comparación de producción por habitante
+   solo es posible para 1927-1934.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_NEW_DEAL] New Deal › Orígenes del New Deal › La Gran Depresión y el Crac del 29
+     https://es.wikipedia.org/w/index.php?title=New_Deal&oldid=173554368
+     «La Gran Depresión, considerada una de las crisis económicas más grandes del siglo XX, comenzó
+     el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York, hundiendo a esta para
+     expandirse progresivamente por todos los sectores económicos y posteriormente por la totalidad
+     de los países industrializados, con la excepción de la Unión Soviética de Iósif Stalin.»
+ [2] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [3] Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1927–1934 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+     https://dataverse.nl/api/access/datafile/421302
+     «Estados Unidos, 1929: 11.954 dólares internacionales de 2011 (PPA)»
+     «Estados Unidos, 1933: 8.048 dólares internacionales de 2011 (PPA)»
+ [4] [WIKI_CRAC_DEL_29] Crac del 29 › Salida de la crisis
+     https://es.wikipedia.org/w/index.php?title=Crac_del_29&oldid=176233243
+     «En la década de los 30 los países ensayaron distintas formas para salir de la depresión
+     económica: Liberalismo económico clásico ensayado por los países democráticos en el primer
+     momento de la crisis (Gran Bretaña, Francia, EE. UU.). Las primeras soluciones que adoptan casi
+     todos los países ante la crisis fue la adopción de típicas recetas del liberalismo clásico.
+     Reducción del gasto público. Restricción de los créditos.»
+ [5] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Evolución
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «Las repercusiones de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente
+     grave desde inicios de 2008, contagiándose primero al sistema financiero estadounidense, y
+     después al internacional, teniendo como consecuencia una profunda crisis de liquidez, y
+     causando, indirectamente, otros fenómenos económicos, como una crisis alimentaria global,
+     diferentes derrumbes bursátiles (como la crisis bursátil de enero de 2008 y la crisis bursátil
+     mundial de octubre de 2008) y, en conjunto,»
+ [6] Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 2007: 2,0 % de variación anualEstados Unidos, 2008: 0,1 % de variación
+     anualEstados Unidos, 2009: -2,6 % de variación anual»
+ [7] Unemployment Rate (media anual) — Estados Unidos, periodo consultado 2007–2010 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE
+     «Estados Unidos, 2009: 9,3 % de la población activa»
+ [8] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 2009: 9,3 % de la población activa»
+ [9] [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Política económica de los gobiernos de Zapatero (2008-2011) › Derrumbe de los mercados financieros (octubre de 2008)
+     https://es.wikipedia.org/w/index.php?title=Crisis_econ%C3%B3mica_espa%C3%B1ola_%282008-2014%29&oldid=176428618
+     «A principios de octubre de 2008, se presentan acciones a escala internacional para restablecer
+     la confianza tras la espiral de quiebras en el sector bancario (Fortis, Dexia, Hypo Real Estate
+     Bank, etc.).»
+ [10] [P01] Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333), p. 4
+     https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+     «The crisis of 1931, like that of 2008-09, was truly global in scope. The 1931 crisis led to
+     disaster, in that it led to the intensification and globalisation of the Great Depression, and
+     to all its many associated evils.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Real GDP per capita in 2011$ (Maddison Project Database 2023 (Bolt y van Zanden)) — Estados Unidos, periodo consultado 1927–1934 (Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen))
+   [MPD_GDPPC·USA·MPD2023] (valores; router)
+           ámbito  año         valor
+   Estados Unidos 1927 11.532,397899
+   Estados Unidos 1928  11.451,06896
+   Estados Unidos 1929 11.954,235346
+   Estados Unidos 1930 10.694,982075
+   Estados Unidos 1931  9.930,963394
+   Estados Unidos 1932  8.380,504377
+   Estados Unidos 1933  8.048,224516
+   Estados Unidos 1934  8.667,091849
+   Unidad: dólares internacionales de 2011 (PPA) (en la fuente: dólares internacionales de 2011 (2011$)) | Año base: 2011 | Precios: real
+   Fuente: Bolt, J. y van Zanden, J. L. (Groningen Growth and Development Centre, Universidad de Groningen) | Descarga: 2026-12-09
+   URL: https://dataverse.nl/api/access/datafile/421302
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['MPD_GDPPC', 'USA', 1927, 1934]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['MPD_GDPPC', 'USA']
+
+ Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (media anual) — Estados Unidos, periodo consultado 1927–1934 (Federal Reserve Bank of St. Louis (FRED))
+   [CPIAUCNS.MEDIA_ANUAL·USA·FRED_CPIAUCNS] (valores; router)
+           ámbito  año     valor
+   Estados Unidos 1927 17,358333
+   Estados Unidos 1928 17,158333
+   Estados Unidos 1929 17,158333
+   Estados Unidos 1930      16,7
+   Estados Unidos 1931 15,208333
+   Estados Unidos 1932 13,641667
+   Estados Unidos 1933 12,933333
+   Estados Unidos 1934 13,383333
+   Unidad: índice (1982-1984 = 100) (en la fuente: Index 1982-1984=100) | Año base: 1982-1984 | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA', 1927, 1934]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA']
+
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·USA·BM_SL.UEM.TOTL.ZS] (valores; router)
+           ámbito  año valor
+   Estados Unidos 2007 4,622
+   Estados Unidos 2008 5,784
+   Estados Unidos 2009 9,254
+   Estados Unidos 2010 9,633
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'USA']
+
+ Inflación, precios al consumidor (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·USA·BM_FP.CPI.TOTL.ZG] (valores; router)
+           ámbito  año     valor
+   Estados Unidos 2007  2,852672
+   Estados Unidos 2008    3,8391
+   Estados Unidos 2009 -0,355546
+   Estados Unidos 2010  1,640043
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'USA']
+
+ Unemployment Rate (media anual) — Estados Unidos, periodo consultado 2007–2010 (Federal Reserve Bank of St. Louis (FRED))
+   [UNRATE.MEDIA_ANUAL·USA·FRED_UNRATE] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['UNRATE.MEDIA_ANUAL', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['UNRATE.MEDIA_ANUAL', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 4 evidencias (mejor similitud 0.810) · Causas y consecuencias de la crisis de
+ 1929 (Gran Depresión) | Causes and consequences of the 1929 crisis (Great Depression) || Política
+ económica aplicada durante la crisis de 1929 (Gran Depresión) | Economic policy applied during the
+ 1929 crisis (Great Depression)
+ - crisis de 2008: 4 evidencias (mejor similitud 0.787) · Causas y consecuencias de la crisis
+ financiera de 2008 | Causes and consequences of the 2008 financial crisis || Política económica
+ aplicada durante la crisis financiera de 2008 | Economic policy applied during the 2008 financial
+ crisis
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Las cifras se toman para Estados Unidos, país epicentro de ambas crisis, porque es el ámbito con
+ datos para los dos periodos.
+ - La crisis de 1929 se mide entre 1927 y 1934 para ver la caída y la fase inicial de la Gran
+ Depresión.
+ - La crisis de 2008 se mide entre 2007 y 2010 para ver la recesión y la respuesta inicial.
+ - Las cifras muestran la evolución de la producción por habitante, los precios y, en 2008, el
+ crecimiento, el desempleo y la inflación; los textos explican las causas y las políticas de cada
+ episodio.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - La tasa de desempleo de Estados Unidos para 1929 no está en el catálogo, porque su serie empieza
+ en 1948; el desempleo de 1929 solo puede comentarse en los textos.
+ - PIB per cápita (US$ a precios constantes de 2015) — Estados Unidos, periodo consultado 1927–1934
+ (Banco Mundial (World Development Indicators)): Sin datos para Estados Unidos antes de 1960 (la
+ serie empieza en 1960).
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 9.17 s | buscar 0.60 s | sql 0.05 s | generar 15.36 s | total 25.19 s | coste 0.00481 $
+
+V05
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma Estados Unidos como referencia de inflación, medida con la variación anual de los precios
+   al consumidor entre 1970 y 1982.
+
+   **Crisis de 1973**
+   - Su origen fue una decisión de la OPEP, adoptada el 16 de octubre de 1973, de dejar de exportar
+   petróleo a los países que habían apoyado a Israel en la guerra de Yom Kipur. [1].
+   - El canal hacia la inflación fue el coste de producción: el encarecimiento del crudo obligó a
+   las empresas a subir sus precios en la misma proporción. El extraordinario aumento del precio de
+   este recurso produjo entre otros efectos un enorme aumento en los costos de producción, lo que
+   obligó a las empresas a elevar los precios de los bienes en esa misma proporción. [2]
+   - En Estados Unidos, la inflación pasó del 6,2 % en 1973 al 11,1 % en 1974. [3]
+
+   **Crisis de 1979**
+   - Se produjo tras la revolución iraní y la guerra entre Irán e Irak. La crisis del petróleo de
+   1979, también conocida como segunda crisis del petróleo, tras la habida en 1973, se produjo bajo
+   los efectos conjugados de la revolución iraní y de la guerra Irán-Irak. [4] Antes, el precio real
+   del crudo se había mantenido casi estable desde 1974 hasta finales de 1978. Then energy ceased
+   being an engine of inflation as the real price of crude oil remained roughly flat from 1974 until
+   late 1978 [5]
+   - El precio del petróleo se multiplicó por 2,7 entre mediados de 1978 y 1981, aunque la fuente no
+   precisa si la cifra es real o nominal. [4]
+   - La inflación estadounidense fue del 11,3 % en 1979, del 13,5 % en 1980, del 10,3 % en 1981 y
+   del 6,1 % en 1982. [3]
+
+   **Síntesis**
+   - Ambas crisis actuaron por la vía de los costes, pero con causas distintas: la primera nació de
+   un embargo político y la segunda de una revolución y una guerra, tras un periodo de precios
+   reales estables.
+   - En los dos casos la inflación estadounidense subió en los años siguientes, con el máximo del
+   periodo consultado en 1980, lo que sugiere que la segunda crisis prolongó la presión
+   inflacionaria de la primera.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+   - Las políticas económicas que aplicaron los gobiernos o los bancos centrales frente a cada
+   crisis.
+   - La inflación de otros países o del conjunto mundial en los años setenta.
+   - La contribución exacta del petróleo a la inflación frente a otros factores, pues las fuentes
+   solo describen el mecanismo.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_CRISIS_DEL_PETROLEO_DE_1973] Crisis del petróleo de 1973
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_petr%C3%B3leo_de_1973&oldid=175405345
+     «La crisis del petróleo de 1973 comenzó el 16 de octubre de ese mismo año, a raíz de la
+     decisión de la Organización de Países Exportadores de Petróleo de no exportar más petróleo a
+     los países que habían apoyado a Israel durante la guerra de Yom Kipur, que enfrentaba a Israel
+     y Egipto.»
+ [2] [WIKI_ESTANFLACION] Estanflación › Historia › Crisis del petróleo
+     https://es.wikipedia.org/w/index.php?title=Estanflaci%C3%B3n&oldid=175405347
+     «La crisis del petróleo de 1973 consolidó la creación de un nuevo fenómeno hasta entonces poco
+     conocido: la «estanflación». El extraordinario aumento del precio de este recurso produjo entre
+     otros efectos un enorme aumento en los costos de producción, lo que obligó a las empresas a
+     elevar los precios de los bienes en esa misma proporción.»
+ [3] Inflación, precios al consumidor (% anual) — Estados Unidos, periodo consultado 1970–1982 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 1973: 6,2 % de variación anualEstados Unidos, 1974: 11,1 % de variación anual»
+     «Estados Unidos, 1979: 11,3 % de variación anualEstados Unidos, 1980: 13,5 % de variación
+     anualEstados Unidos, 1981: 10,3 % de variación anualEstados Unidos, 1982: 6,1 % de variación
+     anual»
+ [4] [WIKI_CRISIS_DEL_PETROLEO_DE_1979] Crisis del petróleo de 1979
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_petr%C3%B3leo_de_1979&oldid=176318490
+     «La crisis del petróleo de 1979, también conocida como segunda crisis del petróleo, tras la
+     habida en 1973, se produjo bajo los efectos conjugados de la revolución iraní y de la guerra
+     Irán-Irak. El precio del petróleo se multiplicó por 2,7 desde mediados de 1978 hasta 1981.»
+ [5] [P06] The Supply-Shock Explanation of the Great Stagflation Revisited (CEPS WP 176), p. 31
+     https://swh.princeton.edu/~ceps/workingpapers/176blinder.pdf
+     «Then energy ceased being an engine of inflation as the real price of crude oil remained
+     roughly flat from 1974 until late 1978 (see Figure 3). OPEC II came when the 1978-1979
+     revolution in Iran, followed by the 1980 invasion of Iran by Iraq, sent crude prices
+     skyrocketing again.31»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Inflación, precios al consumidor (% anual) — Estados Unidos, periodo consultado 1970–1982 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·USA·BM_FP.CPI.TOTL.ZG] (valores; router)
+           ámbito  año     valor
+   Estados Unidos 1970  5,838255
+   Estados Unidos 1971  4,292767
+   Estados Unidos 1972  3,272278
+   Estados Unidos 1973   6,17776
+   Estados Unidos 1974 11,054805
+   Estados Unidos 1975  9,143147
+   Estados Unidos 1976  5,744813
+   Estados Unidos 1977  6,501684
+   Estados Unidos 1978  7,630964
+   Estados Unidos 1979 11,254471
+   Estados Unidos 1980 13,549202
+   Estados Unidos 1981 10,334715
+   Estados Unidos 1982  6,131427
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'USA', 1970, 1982]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis del petróleo de 1973: 4 evidencias (mejor similitud 0.812) · Crisis del petróleo de 1973 y
+ su relación con la inflación en los años setenta | 1973 oil crisis and its relationship with
+ inflation in the 1970s
+ - crisis del petróleo de 1979: 4 evidencias (mejor similitud 0.814) · Crisis del petróleo de 1979 y
+ su relación con la inflación en los años setenta | 1979 oil crisis and its relationship with
+ inflation in the 1970s
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se interpreta que «las crisis del petróleo» son las de 1973 y 1979.
+ - Se toma Estados Unidos como referencia para medir la inflación, porque el catálogo no tiene datos
+ de inflación mundial para los años setenta.
+ - Se usa el periodo 1970-1982 para cubrir los años setenta y el efecto posterior de la crisis de
+ 1979.
+ - Se usa la inflación anual de precios al consumidor (FP.CPI.TOTL.ZG) como medida de la inflación.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Verificador: reintento (cifras sin cita ['6,2', '11,1', '2,7', '11,3', '13,5', '10,3']);
+ corregido.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 5.74 s | buscar 0.18 s | sql 0.01 s | generar 29.25 s | total 35.18 s | coste 0.00489 $ | reintentos 1
+
+V07
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se comparó con el de Europa y Asia?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma el agregado mundial del Banco Mundial (WLD), Europa como Europa y Asia central (ECS) y
+   Asia como Asia oriental y el Pacífico (EAS) y Asia meridional (SAS), con el crecimiento del PIB
+   real en porcentaje anual.
+
+   - **Mundo:** La economía mundial creció un 2,7 % en 2019, se contrajo un 2,9 % en 2020 y repuntó
+   un 6,5 % en 2021, para moderarse al 3,4 % en 2022 y al 2,9 % en 2023. [1]
+   - **Europa y Asia central:** Partió de un 1,8 % en 2019, sufrió una caída del 5,4 % en 2020,
+   rebotó un 6,8 % en 2021 y avanzó un 3,4 % en 2022, hasta llegar a solo un 1,0 % en 2023. [1]
+   - **Asia oriental y el Pacífico:** La región apenas retrocedió en 2020, con un -0,1 %, y en 2023
+   volvió a crecer un 4,1 %. [1]
+   - **Asia meridional:** Tuvo la contracción más profunda de las tres agrupaciones asiáticas, con
+   un -5,0 % en 2020, pero también el rebote más intenso, con un 9,2 % en 2021 y un 6,8 % en 2023.
+   [1]
+
+   **Comparación con Europa y Asia:** En 2019 el crecimiento mundial superó en 0,8 puntos
+   porcentuales al de Europa y Asia central, pero quedó 1,4 puntos porcentuales por debajo tanto de
+   Asia oriental y el Pacífico como de Asia meridional. [1] En 2023 la ventaja mundial sobre Europa
+   y Asia central aumentó a 1,8 puntos porcentuales, mientras que el mundo quedó 1,2 puntos
+   porcentuales por debajo de Asia oriental y el Pacífico y 3,9 puntos porcentuales por debajo de
+   Asia meridional. [1]
+
+   **Síntesis:** Europa y Asia central pasó de un crecimiento inferior al mundial en 2019 a otro
+   también inferior en 2023, con una recuperación más débil que la del conjunto global. Asia, en
+   cambio, lideró la expansión en el periodo, con Asia meridional a la cabeza.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Mundo, 2019: 2,7 % de variación anualMundo, 2020: -2,9 % de variación anualMundo, 2021: 6,5 %
+     de variación anualMundo, 2022: 3,4 % de variación anualMundo, 2023: 2,9 % de variación anual»
+     «Europa y Asia central, 2019: 1,8 % de variación anualEuropa y Asia central, 2020: -5,4 % de
+     variación anualEuropa y Asia central, 2021: 6,8 % de variación anualEuropa y Asia central,
+     2022: 3,4 % de variación anualEuropa y Asia central, 2023: 1,0 % de variación anual»
+     «Asia oriental y el Pacífico, 2019: 4,0 % de variación anualAsia oriental y el Pacífico, 2020:
+     -0,1 % de variación anualAsia oriental y el Pacífico, 2021: 6,5 % de variación anualAsia
+     oriental y el Pacífico, 2022: 3,1 % de variación anualAsia oriental y el Pacífico, 2023: 4,1 %
+     de variación anual»
+     «Asia meridional, 2019: 4,1 % de variación anualAsia meridional, 2020: -5,0 % de variación
+     anualAsia meridional, 2021: 9,2 % de variación anualAsia meridional, 2022: 7,1 % de variación
+     anualAsia meridional, 2023: 6,8 % de variación anual»
+     «Cálculo: 2019: Mundo, 0,8 puntos porcentuales más que Europa y Asia centralCálculo: 2019:
+     Mundo, 1,4 puntos porcentuales menos que Asia oriental y el PacíficoCálculo: 2019: Mundo, 1,4
+     puntos porcentuales menos que Asia meridional»
+     «Cálculo: 2023: Mundo, 1,8 puntos porcentuales más que Europa y Asia centralCálculo: 2023:
+     Mundo, 1,2 puntos porcentuales menos que Asia oriental y el PacíficoCálculo: 2023: Mundo, 3,9
+     puntos porcentuales menos que Asia meridional»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Mundo, Europa y Asia central, Asia oriental y el Pacífico, Asia meridional, periodo consultado 2019–2023 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·WLD+ECS+EAS+SAS·BM_NY.GDP.MKTP.KD.ZG] (comparar_ambitos; router)
+                        ámbito  año     valor
+                         Mundo 2019  2,680309
+                         Mundo 2020 -2,886212
+                         Mundo 2021  6,485089
+                         Mundo 2022  3,440011
+                         Mundo 2023  2,859385
+         Europa y Asia central 2019  1,831498
+         Europa y Asia central 2020 -5,375849
+         Europa y Asia central 2021  6,824607
+         Europa y Asia central 2022  3,428102
+         Europa y Asia central 2023  1,046954
+   Asia oriental y el Pacífico 2019  4,040906
+   Asia oriental y el Pacífico 2020 -0,090665
+   Asia oriental y el Pacífico 2021  6,480376
+   Asia oriental y el Pacífico 2022  3,051559
+   Asia oriental y el Pacífico 2023  4,071195
+               Asia meridional 2019  4,094543
+               Asia meridional 2020 -4,987502
+               Asia meridional 2021    9,2466
+               Asia meridional 2022  7,101154
+               Asia meridional 2023  6,784864
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   Agregado: Agregado del Banco Mundial (WLD). Composición según la API del Banco Mundial
+   (/region/WLD/country), vigente en la fecha de descarga: 217 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (ECS). Composición según la API del Banco Mundial
+   (/region/ECS/country), vigente en la fecha de descarga: 58 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (EAS). Composición según la API del Banco Mundial
+   (/region/EAS/country), vigente en la fecha de descarga: 37 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Agregado: Agregado del Banco Mundial (SAS). Composición según la API del Banco Mundial
+   (/region/SAS/country), vigente en la fecha de descarga: 6 economías. El método de agregación
+   depende del indicador y figura en la definición de cada indicador del Banco Mundial.
+   Cálculo: 2019: Mundo, 0,848811 puntos porcentuales más que Europa y Asia central (2,680309 −
+   1,831498)
+   Cálculo: 2019: Mundo, 1,360597 puntos porcentuales menos que Asia oriental y el Pacífico
+   (2,680309 − 4,040906)
+   Cálculo: 2019: Mundo, 1,414234 puntos porcentuales menos que Asia meridional (2,680309 −
+   4,094543)
+   Cálculo: 2023: Mundo, 1,812431 puntos porcentuales más que Europa y Asia central (2,859385 −
+   1,046954)
+   Cálculo: 2023: Mundo, 1,211811 puntos porcentuales menos que Asia oriental y el Pacífico
+   (2,859385 − 4,071195)
+   Cálculo: 2023: Mundo, 3,925479 puntos porcentuales menos que Asia meridional (2,859385 −
+   6,784864)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'WLD']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'ECS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'EAS']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS', 2019, 2023]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'SAS']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «Mundial» se interpreta como el agregado WLD (Mundo, Banco Mundial).
+ - «Europa» se interpreta como el agregado ECS (Europa y Asia central, Banco Mundial), ya que el
+ catálogo no tiene un agregado solo europeo con este indicador.
+ - «Asia» se interpreta como Asia oriental y el Pacífico (EAS) y Asia meridional (SAS), ambos
+ agregados del catálogo.
+ - Se usa el crecimiento del PIB real (% anual) del Banco Mundial como indicador, que es el que mide
+ directamente el crecimiento del PIB real.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.30 s | buscar 0.00 s | sql 0.03 s | generar 10.40 s | total 14.73 s | coste 0.00214 $

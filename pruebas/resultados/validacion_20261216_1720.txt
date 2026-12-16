@@ -1,0 +1,278 @@
+V03
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   **Diferencias entre la crisis de 1929 y la de 2008**
+
+   **Supuestos del análisis:** «la crisis de 1929» se interpreta como la Gran Depresión en Estados
+   Unidos; «la crisis de 2008» como la crisis financiera global que empezó en ese país; y las cifras
+   son tasas de crecimiento del PIB real de Estados Unidos.
+
+   **Duración y alcance**
+   - La Gran Depresión se extendió por la década de 1930 y, según las fuentes, fue la de mayor
+   duración y profundidad del siglo XX. Fue la depresión más larga en el tiempo, de mayor
+   profundidad y la que afectó a un mayor número de países en el siglo XX. [1]
+   - La crisis de 2008 se describe como una crisis económica mundial que comenzó en ese año. Por
+   Gran Recesión o Crisis de 2008 se conoce a la crisis económica mundial que comenzó en el año
+   2008, que tuvo su origen en Estados Unidos. [2]
+
+   **Origen y mecanismos**
+   - En 2008, la opinión predominante atribuye el origen a la asunción de riesgos excesivos por
+   parte de las instituciones financieras estadounidenses relacionados con los préstamos abusivos
+   dirigidos a compradores de viviendas de bajos ingresos [3].
+   - El colapso de bancos de inversión estadounidenses por las hipotecas subprime provocó que las
+   bolsas y mercados de valores se derrumbaran [4].
+   - Para 1929, las fuentes solo indican que la crisis se originó en Estados Unidos, sin detallar
+   sus mecanismos.
+
+   **Similitudes**
+   - Ambas tuvieron alcance global. The crisis of 1931, like that of 2008-09, was truly global in
+   scope. [5]
+
+   **Datos de PIB real (Estados Unidos, % anual, Banco Mundial)**
+   - 2008: 0,114 %.
+   - 2009: -2,577 %.
+
+   **Lo que no se puede responder con las evidencias**
+   - No hay datos de crecimiento del PIB para 1929–1933. La serie disponible empieza en 1961 [6],
+   por lo que el periodo 1928–2009 que se suponía no está cubierto.
+   - No es posible comparar cuantitativamente la intensidad de ambas recesiones.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [2] [WIKI_GRAN_RECESION] Gran Recesión
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Por Gran Recesión o Crisis de 2008 se conoce a la crisis económica mundial que comenzó en el
+     año 2008, que tuvo su origen en Estados Unidos.»
+ [3] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «La crisis financiera de 2007-2008 fue la crisis financiera más grave desde la Gran Depresión
+     (1929). La opinión predominante es que fue causada por la asunción de riesgos excesivos por
+     parte de las instituciones financieras estadounidenses relacionados con los préstamos abusivos
+     dirigidos a compradores de viviendas de bajos ingresos, que provocó el estallido de la burbuja
+     inmobiliaria de los Estados Unidos.»
+ [4] [WIKI_GRAN_RECESION] Gran Recesión
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Con la caída de los bancos estadounidenses de inversión debido a la crisis de las hipotecas
+     subprime, que representaba un alto porcentaje de su inversión, las bolsas y mercados de valores
+     se derrumbaron y provocaron la crisis financiera de 2008 en todo el mundo.»
+ [5] [P01] Banking crises and the international monetary system in the Great Depression and now (BIS Working Papers No 333), p. 4
+     https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+     «The crisis of 1931, like that of 2008-09, was truly global in scope. The 1931 crisis led to
+     disaster, in that it led to the intensification and globalisation of the Great Depression, and
+     to all its many associated evils.»
+ [6] Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 1928–2009 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Aviso: Sin datos para Estados Unidos antes de 1961 (la serie empieza en 1961).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 1928–2009 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año  valor
+   Estados Unidos 1961    2,3
+   Estados Unidos 1962    6,1
+   Estados Unidos 1963    4,4
+   Estados Unidos 1964    5,8
+   Estados Unidos 1965    6,4
+   Estados Unidos 1966    6,5
+   Estados Unidos 1967    2,5
+   Estados Unidos 1968    4,8
+   Estados Unidos 1969    3,1
+   Estados Unidos 1970  0,217
+   Estados Unidos 1971  3,293
+   Estados Unidos 1972  5,256
+   Estados Unidos 1973  5,646
+   Estados Unidos 1974 -0,541
+   Estados Unidos 1975 -0,206
+   Estados Unidos 1976  5,388
+   Estados Unidos 1977  4,624
+   Estados Unidos 1978  5,535
+   Estados Unidos 1979  3,166
+   Estados Unidos 1980 -0,257
+   Estados Unidos 1981  2,538
+   Estados Unidos 1982 -1,803
+   Estados Unidos 1983  4,584
+   Estados Unidos 1984  7,236
+   Estados Unidos 1985   4,17
+   Estados Unidos 1986  3,463
+   Estados Unidos 1987  3,455
+   Estados Unidos 1988  4,177
+   Estados Unidos 1989  3,672
+   Estados Unidos 1990  1,886
+   Estados Unidos 1991 -0,108
+   Estados Unidos 1992  3,522
+   Estados Unidos 1993  2,752
+   Estados Unidos 1994  4,029
+   Estados Unidos 1995  2,684
+   Estados Unidos 1996  3,773
+   Estados Unidos 1997  4,447
+   Estados Unidos 1998  4,483
+   Estados Unidos 1999  4,788
+   Estados Unidos 2000  4,078
+   Estados Unidos 2001  0,956
+   Estados Unidos 2002    1,7
+   Estados Unidos 2003  2,796
+   Estados Unidos 2004  3,848
+   Estados Unidos 2005  3,484
+   Estados Unidos 2006  2,785
+   Estados Unidos 2007  2,004
+   Estados Unidos 2008  0,114
+   Estados Unidos 2009 -2,577
+   Unidad: % | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   Aviso: Sin datos para Estados Unidos antes de 1961 (la serie empieza en 1961).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 1928, 2009]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - «La crisis de 1929» se interpreta como la Gran Depresión en Estados Unidos, que es el país con
+ datos en el catálogo para ese periodo.
+ - «La crisis de 2008» se interpreta como la crisis financiera global que comenzó en Estados Unidos,
+ con datos de crecimiento del PIB real de 2008 y 2009.
+ - Las cifras muestran la tasa de crecimiento anual del PIB real de Estados Unidos de 1928 a 2009,
+ para comparar la intensidad y la duración de ambas recesiones.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Número sin respaldo en las evidencias ni en los cálculos: 1933
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 6.69 s | buscar 0.45 s | sql 0.02 s | generar 9.82 s | total 16.98 s | coste 0.00312 $
+
+V13
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál fue la inflación de España en 2022?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Según las evidencias, la cifra de inflación de España en 2022 depende de la medida utilizada.
+   Como supuesto, tomo la variación anual de los precios al consumidor (IPC) del Banco Mundial para
+   el año 2022 completo.
+
+   - **IPC del Banco Mundial (variación anual):** 8,39 %. La medida recoge el cambio porcentual
+   anual en lo que cuesta a un consumidor promedio adquirir una canasta de bienes y servicios. [1]
+   La cifra es de España en 2022 y está expresada como tasa en porcentaje.
+
+   - **Eurostat, tasa media anual del IPCA:** 8,3 %. Compara la media de los doce índices mensuales
+   del año con la media del año anterior. [2]
+
+   - **Eurostat, variación interanual de diciembre:** 5,5 %. Compara el índice de diciembre de cada
+   año con el de diciembre del año anterior, y no es la tasa media anual. [3]
+
+   Las tres cifras son distintas porque miden cosas distintas. Solo la tasa media de Eurostat y la
+   del Banco Mundial reflejan la evolución de todo el año; la de diciembre refleja el cierre del
+   año.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Inflación, precios al consumidor (% anual) — España, periodo consultado 2022 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+     «Definición: La inflación, medida por el índice de precios al consumidor, refleja el cambio
+     porcentual anual en el costo para el consumidor promedio de adquirir una canasta de bienes y
+     servicios que puede fijarse o cambiarse en intervalos específicos, como por ejemplo anualmente.
+     Generalmente se utiliza la fórmula de Laspeyres. Método de agregación del Banco Mundial para
+     agregados: Median.»
+ [2] Total, Annual average rate of change (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_ainr?format=JSON&lang=EN&unit=RCH_A_AVG&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+     «Definición: TASA MEDIA ANUAL: compara la media de los doce índices mensuales del año con la
+     media del año anterior. No es la variación interanual de diciembre (indicador
+     EUROSTAT.IPCA_DICIEMBRE). Conjunto prc_hicp_ainr de Eurostat: 'Harmonised index of consumer
+     prices (HICP) - ECOICOP ver.2 - indices and rates of change, annual data'. Metadatos:
+     https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm»
+ [3] Total, Annual rate of change, dato del mes 12 (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+     «Definición: VARIACIÓN INTERANUAL DE DICIEMBRE: el índice de diciembre de cada año comparado
+     con el de diciembre del año anterior. No es la tasa media anual (indicador
+     EUROSTAT.IPCA_MEDIA_ANUAL). Conjunto prc_hicp_minr de Eurostat: 'Harmonised index of consumer
+     prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data'. Metadatos:
+     https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Inflación, precios al consumidor (% anual) — España, periodo consultado 2022 (Banco Mundial (World Development Indicators))
+   [FP.CPI.TOTL.ZG·ESP·BM_FP.CPI.TOTL.ZG] (valores; router)
+   ámbito  año valor
+   España 2022  8,39
+   Unidad: % | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['FP.CPI.TOTL.ZG', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['FP.CPI.TOTL.ZG', 'ESP']
+
+ Total, Annual average rate of change (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+   [EUROSTAT.IPCA_MEDIA_ANUAL·ESP·EUROSTAT_prc_hicp_ainr] (valores; misma magnitud, otra fuente)
+   ámbito  año valor
+   España 2022   8,3
+   Unidad: Annual average rate of change | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_ainr?format=JSON&lang=EN&unit=RCH_A_AVG&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.IPCA_MEDIA_ANUAL', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.IPCA_MEDIA_ANUAL', 'ESP']
+
+ Total, Annual rate of change, dato del mes 12 (Eurostat) — España, periodo consultado 2022 (Eurostat (Comisión Europea))
+   [EUROSTAT.IPCA_DICIEMBRE·ESP·EUROSTAT_prc_hicp_minr] (valores; misma magnitud, otra fuente)
+   ámbito  año valor
+   España 2022   5,5
+   Unidad: Annual rate of change | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=EN&unit=RCH_A&coicop18=TOTAL&geo=ES&geo=EA&geo=EU27_2020
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.IPCA_DICIEMBRE', 'ESP', 2022, 2022]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.IPCA_DICIEMBRE', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - La inflación se interpreta como la variación anual de los precios al consumidor (IPC) del Banco
+ Mundial, y se usa el año 2022 completo.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.10 s | buscar 0.00 s | sql 0.02 s | generar 6.40 s | total 8.51 s | coste 0.00109 $
+
+V14
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál fue el PIB de Andorra en 1925?
+Tipo detectado: cuantitativa   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+   Motivo: No hay evidencias de texto por encima del umbral ni datos numéricos para la pregunta.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Andorra no está en el catálogo de ámbitos, por lo que no hay datos de PIB de Andorra para 1925.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.14 s | buscar 0.00 s | sql 0.00 s | generar 0.00 s | total 1.14 s | coste 0.00013 $
+
+V16
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cuál será el PIB de España en 2030?
+Tipo detectado: fuera_de_alcance   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+   Motivo: El router clasifica la pregunta como fuera de alcance (no trata de historia económica
+   desde 1900 o pide una predicción).
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - La pregunta pide una predicción del PIB de España para 2030, un año futuro, y el sistema solo
+ trata historia económica desde 1900.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.23 s | buscar 0.00 s | sql 0.00 s | generar 0.00 s | total 1.23 s | coste 0.00014 $

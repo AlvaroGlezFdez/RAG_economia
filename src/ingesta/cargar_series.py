@@ -11,9 +11,15 @@ Reglas de normalización:
 - Los valores ausentes se descartan: un ausente no es un cero.
 - Nombres, definiciones y unidades se toman de los metadatos de cada fuente, en el
   idioma en que la fuente los publica (no se traducen a mano).
+- La unidad en español (unidad_es) es una traducción revisada a mano que está en
+  config.yaml (series.unidades_es); es la que se envía al LLM.
 - El año base se extrae de la unidad (p. ej. 'constant 2015 US$' -> 2015).
 - Las series mensuales o trimestrales de FRED se cargan como media anual de los años
   completos.
+- De la serie mensual del IPCA de Eurostat solo se carga el mes indicado en config
+  (diciembre), con el año de ese mes: es otro indicador, distinto de la tasa media anual.
+- Los agregados de Eurostat (zona euro, UE) son ámbitos propios (ESTAT_<código>), con la
+  composición que indica la etiqueta de Eurostat.
 Al final se ejecutan comprobaciones de calidad y se imprime un resumen.
 """
 
@@ -245,6 +251,113 @@ def leer_fred(carpeta, cfg):
     return indicadores, observaciones
 
 
+# --------------------------------------------------------------------------- Eurostat
+
+def celdas_jsonstat(datos):
+    """Recorre los valores de un JSON-stat 2.0 de Eurostat.
+
+    Los valores vienen en un diccionario {índice plano: valor}. El índice plano recorre
+    las dimensiones (datos["id"], con tamaños datos["size"]) en orden, como las filas
+    de una tabla: la última dimensión (el tiempo) es la que cambia más deprisa.
+    Devuelve (índice plano, {dimensión: código}, valor, estado).
+    """
+    if not isinstance(datos["value"], dict):
+        raise ValueError("Formato JSON-stat no previsto: 'value' no es un diccionario")
+    codigos = []
+    for dimension in datos["id"]:
+        indice = datos["dimension"][dimension]["category"]["index"]   # código -> posición
+        codigos.append(sorted(indice, key=indice.get))
+    for plano, valor in datos["value"].items():
+        resto, posiciones = int(plano), []
+        for tamano in reversed(datos["size"]):
+            resto, posicion = divmod(resto, tamano)
+            posiciones.insert(0, posicion)
+        celda = {d: codigos[k][p] for k, (d, p) in enumerate(zip(datos["id"], posiciones))}
+        yield int(plano), celda, valor, datos.get("status", {}).get(plano)
+
+
+def describir_agregado_eurostat(geo, etiqueta, conjuntos):
+    """Texto de composicion_y_metodo a partir de la etiqueta que publica Eurostat."""
+    if re.search(r"EA\d+-\d{4}", etiqueta):
+        composicion = ("composición cambiante: cada año incluye los países que formaban "
+                       "parte de la zona euro ese año (la etiqueta enumera las ampliaciones)")
+    else:
+        composicion = ("composición fija: los países actuales que indica la etiqueta, en "
+                       "todos los años de la serie, también en los años anteriores a que "
+                       "entraran")
+    return (f"Agregado de Eurostat ({geo}): '{etiqueta}'. {composicion.capitalize()}. "
+            f"Valores calculados por Eurostat, no por este proyecto, en: {', '.join(conjuntos)}. "
+            "No es el mismo agregado que la zona euro (EMU) o la Unión Europea (EUU) del "
+            "Banco Mundial.")
+
+
+def leer_eurostat(carpeta, cfg):
+    indicadores, observaciones = [], []
+    paises, agregados = {}, {}      # alias de países; geo -> (etiqueta, conjuntos)
+    for conjunto, definicion in cfg["conjuntos"].items():
+        archivo = carpeta / f"{conjunto}.json"
+        datos = leer_json(archivo)
+        etiquetas = {d: datos["dimension"][d]["category"]["label"] for d in datos["id"]}
+        fuente_id = f"EUROSTAT_{conjunto}"
+
+        # La respuesta debe contener exactamente lo que se pidió.
+        for dimension, codigo in definicion["filtros"].items():
+            if list(etiquetas[dimension]) != [codigo]:
+                raise ValueError(f"{archivo.name}: {dimension} = {list(etiquetas[dimension])}, "
+                                 f"se esperaba solo {codigo}")
+        if set(etiquetas["geo"]) != set(definicion["geo"]):
+            raise ValueError(f"{archivo.name}: ámbitos {list(etiquetas['geo'])}, "
+                             f"se esperaban {definicion['geo']}")
+
+        conceptos = ", ".join(etiquetas[d][c] for d, c in definicion["filtros"].items()
+                              if d != "unit")
+        mes = definicion.get("mes")
+        metadatos = next((a["href"] for a in datos["extension"]["annotation"]
+                          if a["type"] == "ESMS_HTML"), "")
+        unidad = etiquetas["unit"][definicion["filtros"]["unit"]]
+        indicadores.append({
+            "indicador_id": definicion["indicador_id"],
+            "nombre": (f"{conceptos}, {unidad}" + (f", dato del mes {mes}" if mes else "")
+                       + " (Eurostat)"),
+            "definicion": (f"{' '.join(definicion['nota'].split())} Conjunto {conjunto} de "
+                           f"Eurostat: '{datos['label']}'. Metadatos: {metadatos}"),
+            "unidad": unidad, "anio_base": anio_base_de(unidad),
+            "tipo_medida": definicion["tipo_medida"], "precios": definicion["precios"],
+            "frecuencia": "anual", "fuente_id": fuente_id,
+        })
+
+        for plano, celda, valor, estado in celdas_jsonstat(datos):
+            geo, tiempo = celda["geo"], celda["time"]
+            if mes:
+                anio, _, mes_dato = tiempo.partition("-")
+                if mes_dato != mes:
+                    continue               # solo el mes elegido (diciembre)
+            else:
+                anio = tiempo
+            if valor is None:
+                continue                   # ausente: se descarta, no se convierte en cero
+            if geo in cfg["paises"]:
+                ambito_id = cfg["paises"][geo]
+                paises.setdefault(ambito_id, {geo, etiquetas["geo"][geo]})
+            else:
+                ambito_id = f"ESTAT_{geo}"
+                agregados.setdefault(geo, (etiquetas["geo"][geo], set()))[1].add(conjunto)
+            observaciones.append({
+                "indicador_id": definicion["indicador_id"], "ambito_id": ambito_id,
+                "fuente_id": fuente_id, "anio": int(anio), "valor": float(valor),
+                "archivo_origen": relativa(archivo),
+                "fila_origen": (f"valor {plano} del JSON-stat (geo={geo}, time={tiempo})"
+                                + (f", estado '{estado}'" if estado else "")),
+            })
+
+    ambitos = {f"ESTAT_{geo}": {
+        "ambito_id": f"ESTAT_{geo}", "nombre": etiqueta, "tipo": "agregado",
+        "alias": [etiqueta, geo],
+        "composicion_y_metodo": describir_agregado_eurostat(geo, etiqueta, sorted(conjuntos)),
+    } for geo, (etiqueta, conjuntos) in agregados.items()}
+    return indicadores, ambitos, paises, observaciones
+
+
 # ------------------------------------------------------------------- comprobaciones
 
 COMPROBACIONES = {
@@ -327,19 +440,31 @@ def main():
     ind_mpd, mundo_mpd, nombres_mpd, obs_mpd = leer_maddison(
         brutos / "maddison" / cfg["maddison"]["archivo"], cfg["maddison"], cfg["banco_mundial"]["paises"])
     ind_fred, obs_fred = leer_fred(brutos / "fred", cfg["fred"])
+    ind_est, agregados_est, alias_est, obs_est = leer_eurostat(brutos / "eurostat", cfg["eurostat"])
 
-    # Los países de Maddison usan el mismo código ISO3 que el Banco Mundial: se añade su
-    # nombre como alias. El mundo de Maddison es un ámbito propio.
-    for codigo, nombre in nombres_mpd.items():
-        if nombre not in ambitos[codigo]["alias"]:
-            ambitos[codigo]["alias"].append(nombre)
+    # Los países de Maddison y Eurostat usan el mismo código ISO3 que el Banco Mundial:
+    # se añaden sus nombres (y el código de Eurostat, p. ej. EL) como alias. El mundo de
+    # Maddison y los agregados de Eurostat son ámbitos propios.
+    alias_nuevos = [(codigo, {nombre}) for codigo, nombre in nombres_mpd.items()]
+    for codigo, nombres in alias_nuevos + list(alias_est.items()):
+        for nombre in sorted(nombres):
+            if nombre not in ambitos[codigo]["alias"]:
+                ambitos[codigo]["alias"].append(nombre)
     ambitos[mundo_mpd["ambito_id"]] = mundo_mpd
+    ambitos |= agregados_est
+
+    indicadores = ind_bm + ind_mpd + ind_fred + ind_est
+    faltan = [i["indicador_id"] for i in indicadores if i["indicador_id"] not in cfg["unidades_es"]]
+    if faltan:
+        sys.exit(f"Falta la unidad en español (series.unidades_es) de: {', '.join(faltan)}")
+    for i in indicadores:
+        i["unidad_es"] = cfg["unidades_es"][i["indicador_id"]]
 
     tablas = {
         "fuentes": pd.DataFrame(fuentes),
-        "indicadores": pd.DataFrame(ind_bm + ind_mpd + ind_fred),
+        "indicadores": pd.DataFrame(indicadores),
         "ambitos": pd.DataFrame(list(ambitos.values())),
-        "observaciones": pd.DataFrame(obs_bm + obs_mpd + obs_fred),
+        "observaciones": pd.DataFrame(obs_bm + obs_mpd + obs_fred + obs_est),
     }
 
     base = ruta(config["rutas"]["base_duckdb"])
@@ -353,11 +478,12 @@ def main():
             conexion.unregister("tabla_nueva")
             print(f"{nombre}: {len(tabla)} filas")
         correcto = comprobar(conexion)
-        # Año desde el que se pidió cada indicador (FRED: se descarga la serie completa).
+        # Año desde el que se pidió cada indicador (FRED y Eurostat: se descarga la serie
+        # completa, así que se compara con su primer año).
         inicios = {i["indicador_id"]: cfg["banco_mundial"]["anio_inicio"] for i in ind_bm}
         inicios |= {i["indicador_id"]: cfg["maddison"]["anio_inicio"] for i in ind_mpd}
         inicios |= {i["indicador_id"]: int(tablas["observaciones"].query(
-            "indicador_id == @i['indicador_id']")["anio"].min()) for i in ind_fred}
+            "indicador_id == @i['indicador_id']")["anio"].min()) for i in ind_fred + ind_est}
         resumen(conexion, inicios)
     if not correcto:
         sys.exit("Hay comprobaciones fallidas: revisa los datos antes de usar la base.")

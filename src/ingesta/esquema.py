@@ -2,7 +2,7 @@
 
 Cuatro tablas:
 - fuentes: de dónde sale cada archivo de datos (URL y fecha de descarga).
-- indicadores: qué se mide, en qué unidad y con qué año base. tipo_medida (nivel/tasa)
+- indicadores: qué se mide, en qué unidad (la de la fuente y su traducción) y con qué año base. tipo_medida (nivel/tasa)
   y precios (real/nominal/no_aplica) son obligatorios para no mezclar magnitudes.
 - ambitos: países y agregados. Un agregado debe documentar su composición y método.
 - observaciones: un valor por indicador, ámbito, fuente y año, con su procedencia
@@ -26,7 +26,8 @@ CREATE TABLE indicadores (
     indicador_id  VARCHAR PRIMARY KEY,
     nombre        VARCHAR NOT NULL,
     definicion    VARCHAR NOT NULL,
-    unidad        VARCHAR NOT NULL,
+    unidad        VARCHAR NOT NULL,   -- tal como la publica la fuente
+    unidad_es     VARCHAR NOT NULL,   -- en español (config.yaml: series.unidades_es)
     anio_base     VARCHAR,          -- texto: puede ser un periodo, p. ej. '1982-1984'
     tipo_medida   VARCHAR NOT NULL CHECK (tipo_medida IN ('nivel', 'tasa')),
     precios       VARCHAR NOT NULL CHECK (precios IN ('real', 'nominal', 'no_aplica')),
