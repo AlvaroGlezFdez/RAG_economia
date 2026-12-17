@@ -4,6 +4,7 @@ Uso (desde la raíz del proyecto, con ANTHROPIC_API_KEY definida):
     python -m pruebas.ejecutar_validacion            # todas las preguntas
     python -m pruebas.ejecutar_validacion V04 V13    # solo algunas
     python -m pruebas.ejecutar_validacion --effort-generar low   # cambia el effort solo en esta ejecución
+    python -m pruebas.ejecutar_validacion --preguntas pruebas/preguntas_demo.csv   # otra batería
 
 Guarda en pruebas/resultados/ (rutas.resultados_validacion):
 - validacion_AAAAMMDD_HHMM.xlsx: una fila por pregunta, con las columnas de la plantilla de
@@ -11,6 +12,7 @@ Guarda en pruebas/resultados/ (rutas.resultados_validacion):
   detectado, las referencias, las alertas, la latencia y el coste. Las columnas de
   puntuación (Corrección, Fidelidad, Completitud, 0-2) quedan en blanco para rellenarlas a mano.
 - validacion_AAAAMMDD_HHMM.txt: la salida completa de cada pregunta, como en la consola.
+Con --preguntas, el nombre lleva además el del archivo (preguntas_demo.csv -> validacion_demo_...).
 """
 
 import argparse
@@ -31,6 +33,8 @@ def referencias(r):
 def main():
     argumentos = argparse.ArgumentParser(description="Validación de principio a fin")
     argumentos.add_argument("ids", nargs="*", help="ID de las preguntas (por defecto, todas)")
+    argumentos.add_argument("--preguntas", help="CSV de preguntas, con las columnas de preguntas_validacion.csv "
+                                               "(por defecto, rutas.preguntas_validacion)")
     argumentos.add_argument("--effort-generar", choices=["low", "medium", "high"],
                             help="effort de la generación solo para esta ejecución (para comparar)")
     argumentos.add_argument("--razonamiento-generar", choices=["adaptativo", "desactivado"],
@@ -52,7 +56,9 @@ def main():
     llm = config["llm"]
     variante = (f"{llm['effort_generar']}_gen-{llm['razonamiento_generar']}"
                 f"_comp-{llm['razonamiento_comparar']}_int-{llm['razonamiento_interpretar']}")
-    preguntas = pd.read_csv(ruta(config["rutas"]["preguntas_validacion"]), dtype=str).fillna("")
+    archivo = ruta(args.preguntas) if args.preguntas else ruta(config["rutas"]["preguntas_validacion"])
+    preguntas = pd.read_csv(archivo, dtype=str).fillna("")
+    prefijo = "validacion" if not args.preguntas else f"validacion_{archivo.stem.removeprefix('preguntas_')}"
     if args.ids:
         preguntas = preguntas[preguntas["id"].isin(args.ids)]
 
@@ -84,9 +90,9 @@ def main():
         })
 
     tabla = pd.DataFrame(filas)
-    excel = carpeta / f"validacion_{marca}.xlsx"
+    excel = carpeta / f"{prefijo}_{marca}.xlsx"
     tabla.to_excel(excel, index=False, sheet_name="validacion")
-    texto = carpeta / f"validacion_{marca}.txt"
+    texto = carpeta / f"{prefijo}_{marca}.txt"
     texto.write_text("\n".join(textos), encoding="utf-8")
 
     print("\nResumen:")

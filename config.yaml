@@ -738,7 +738,8 @@ documentos:
         notas: "Se excluyen las notas al pie."
 
 embeddings:
-  # PROVISIONAL: modelo multilingüe del ejemplo docente (rag.py). Pendiente de comparar.
+  # Modelo multilingüe del ejemplo docente (rag.py). No se llegó a comparar con uno de límite
+  # mayor (p. ej., intfloat/multilingual-e5-base): ver memoria 5.4 y sección 11.
   # Su límite de tokens (max_seq_length) NO se fija aquí: se lee del propio modelo.
   modelo: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
   normalizar: true                        # vectores unitarios -> similitud coseno
@@ -902,6 +903,15 @@ consulta_numerica:
     poblacion: [SP.POP.TOTL, MPD_POP]
     deuda_publica: [EUROSTAT.DEUDA_AAPP_PIB, WEO.GGXWDG_NGDP, HPD.DEUDA_AAPP_PIB, GC.DOD.TOTL.GD.ZS,
                     GFDEGDQ188S.MEDIA_ANUAL]
+  # Indicadores relacionados (otra magnitud) que se prueban, en este orden, cuando el
+  # indicador elegido no tiene ningún dato para un ámbito ni en otra fuente de su misma
+  # magnitud (p. ej., no hay PIB en dólares del Banco Mundial para Kazajistán, pero sí PIB por
+  # habitante de Maddison y crecimiento real del FMI). Se usa el primero con datos y se
+  # declara la sustitución en los supuestos (consulta_numerica.sustituir_sin_datos).
+  sustitutos:
+    NY.GDP.MKTP.CD: [MPD_GDPPC, WEO.NGDP_RPCH]
+    NY.GDP.MKTP.KD: [MPD_GDPPC, WEO.NGDP_RPCH]
+    GDPC1.MEDIA_ANUAL: [MPD_GDPPC, WEO.NGDP_RPCH]
   # Ámbitos que designan la misma región en fuentes distintas (composición y método
   # diferentes). Solo se usan para buscar el mismo dato en otra fuente, y se declara.
   ambitos_equivalentes:
@@ -921,6 +931,10 @@ verificador:
   # Además de los números sin respaldo (lo pedido), también se regenera una vez si hay cifras
   # sin cita: son cifras correctas pero que el lector no puede comprobar (memoria 7.6).
   reintentar_si_cifras_sin_cita: true
+  # Si hay cifras de DuckDB y la respuesta llega sin citas (o como abstención), se reintenta
+  # una vez y, si sigue igual, el código construye la respuesta desde los datos, sin LLM.
+  # Valores por serie que muestra esa respuesta (los primeros y los últimos años).
+  valores_sin_redactar: 10
 
 pipeline:
   # src/pipeline.py: ampliación del corpus de principio a fin (python -m src.pipeline --todo).
@@ -940,7 +954,7 @@ interfaz:
   # Solo escucha en el propio equipo; para proyectar basta abrir la URL en el navegador.
   host: 127.0.0.1
   puerto: 8000
-  # Preguntas de ejemplo de la barra lateral: una de cada tipo, para la demostración.
+  # Sugerencias de la pantalla inicial: una de cada tipo, para la demostración.
   ejemplos:
     - tipo: cualitativa
       pregunta: ¿Cómo cambió el sistema monetario internacional tras Bretton Woods?

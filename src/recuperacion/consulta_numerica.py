@@ -406,4 +406,52 @@ def ejecutar_todas(con, datos_router):
         else:
             errores.append(error)
     ampliadas, suposiciones = ampliar_con_otras_fuentes(validas)
-    return [ejecutar(con, c) for c in ampliadas], errores, suposiciones
+    resultados = [ejecutar(con, c) for c in ampliadas]
+    sustitutas, sustituciones = sustituir_sin_datos(validas, resultados)
+    resultados += [ejecutar(con, c) for c in sustitutas]
+    return resultados, errores, suposiciones + sustituciones
+
+
+def sustituir_sin_datos(consultas, resultados):
+    """Si un ámbito pedido no tiene ningún dato en el periodo pedido, ni del indicador elegido ni
+    de las otras fuentes de su misma magnitud (p. ej., no hay PIB en dólares del Banco Mundial
+    para Kazajistán, ni PIB real de EE. UU. de FRED antes de 1947), prueba
+    en orden los indicadores relacionados de consulta_numerica.sustitutos y usa el primero que
+    tenga datos de ese ámbito. Es otra magnitud, no el mismo dato: se declara en los supuestos.
+    Si el periodo pedido es posterior a la serie, se usa su último año disponible.
+    Devuelve (consultas nuevas, suposiciones)."""
+    cfg, cat = cargar_config()["consulta_numerica"], catalogo()
+    grupos = list(cfg["magnitudes"].values())
+    nuevas, suposiciones = [], []
+    for c in consultas:
+        magnitud = next((g for g in grupos if c.indicador_id in g), [c.indicador_id])
+        con_datos = {f["ambito_id"] for r in resultados if r.consulta.indicador_id in magnitud for f in r.filas}
+        for a in c.ambito_ids:
+            if a in con_datos:
+                continue
+            for otro in cfg["sustitutos"].get(c.indicador_id, []):
+                cobertura = cat["cobertura"].get((otro, a))
+                if not cobertura or c.anio_fin < cobertura[0]:
+                    continue
+                desde, hasta = max(c.anio_inicio, cobertura[0]), min(c.anio_fin, cobertura[1])
+                if desde > hasta:                    # lo pedido es posterior a la serie
+                    desde = hasta = cobertura[1]
+                operacion = "valores"
+                if desde < hasta and c.operacion in ("variacion_entre_anios", "crecimiento_acumulado"):
+                    operacion = ("crecimiento_acumulado" if otro in cfg["tasas_de_variacion"]
+                                 else "variacion_entre_anios")
+                nuevas.append(ConsultaNumerica(otro, [a], desde, hasta, operacion,
+                                               "sustituto: sin datos del indicador pedido"))
+                periodo = str(desde) if desde == hasta else f"{desde}–{hasta}"
+                cambio = "" if (desde, hasta) == (c.anio_inicio, c.anio_fin) else \
+                    f" (periodo {periodo}, el disponible más cercano al pedido)"
+                ind = cat["indicadores"]
+                pedido = str(c.anio_inicio) if c.anio_inicio == c.anio_fin else f"{c.anio_inicio}–{c.anio_fin}"
+                hueco = ("" if not any(cat["cobertura"].get((i, a)) for i in magnitud)
+                         else f" en el periodo pedido ({pedido})")
+                suposiciones.append(
+                    f"No hay datos de «{ind[c.indicador_id]['nombre']}» para {cat['ambitos'][a]['nombre']}{hueco} en "
+                    f"ninguna fuente; en su lugar se usa «{ind[otro]['nombre']}» "
+                    f"({cat['fuentes'][ind[otro]['fuente_id']]['institucion']}){cambio}, que mide otra magnitud.")
+                break
+    return nuevas, suposiciones
