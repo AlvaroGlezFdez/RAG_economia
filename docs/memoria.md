@@ -81,10 +81,28 @@ El inventario completo, con una fila por archivo descargado (datos, metadatos y 
 | Maddison Project Database 2023 (Bolt y van Zanden, Universidad de Groningen) | PIB por habitante y población de los 13 países y del mundo | `https://dataverse.nl/api/access/datafile/421302` (`mpd2023_web.xlsx`) | 2026-12-09 | 1900–2022 | CC BY 4.0 |
 | FRED, Federal Reserve Bank of St. Louis | UNRATE, CPIAUCNS y GDPC1 (EE. UU.) | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<serie>` | 2026-12-09 | 1913–2025 según la serie | Términos de uso de FRED ("This data may be copyrighted") |
 | Eurostat (API de difusión, JSON-stat 2.0) | Deuda bruta de las AA. PP. (`gov_10dd_edpt1`) e IPCA (`prc_hicp_ainr` y `prc_hicp_minr`) | `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/<conjunto>?format=JSON&lang=EN&<filtros>` | 2026-12-09 | Deuda 1995–2025; IPCA 1997–2025 | CC BY 4.0 (política de reutilización de Eurostat) |
+| FMI, World Economic Outlook (API SDMX 2.1), edición del 2026-10-13 | Crecimiento del PIB real (`NGDP_RPCH`), inflación (`PCPIPCH`), desempleo (`LUR`) y deuda bruta de las AA. PP. (`GGXWDG_NGDP`), todos los países | `https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full` | 2026-12-16 | 1980 hasta el **último año observado** de cada país (2025 como máximo) | Datos públicos del FMI (`PUBLIC_OPEN`), citando la fuente |
+| FMI, Historical Public Debt Database (API SDMX 2.1) | Deuda bruta de las AA. PP. en % del PIB, 189 países | `https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full` | 2026-12-17 | 1900–2015 | Datos públicos del FMI (`PUBLIC_OPEN`), citando la fuente |
+
+**Ampliación del 2026-12-17.** El pipeline nocturno (`python -m src.pipeline`, informe en `pruebas/resultados/informe_ampliacion.md`) amplió las series en 41 minutos:
+
+- De **14 a 31 indicadores**, de **23 a 227 ámbitos** (201 países y 26 agregados) y de **9.517 a 95.971 observaciones**.
+- **Banco Mundial.** Ocho indicadores nuevos: exportaciones, importaciones y comercio en % del PIB (`NE.EXP.GNFS.ZS`, `NE.IMP.GNFS.ZS`, `NE.TRD.GNFS.ZS`), PIB en US$ constantes de 2015 (`NY.GDP.MKTP.KD`), PIB por habitante en PPA (`NY.GDP.PCAP.PP.KD`), población (`SP.POP.TOTL`), saldo por cuenta corriente en % del PIB (`BN.CAB.XOKA.GD.ZS`) y deflactor del PIB (`NY.GDP.DEFL.KD.ZG`). Se pasa de 13 a 29 países (se añaden Rusia, India, Corea, Canadá, Australia, Turquía, Países Bajos, Suecia, Sudáfrica, Chile, Colombia, Venezuela, Indonesia, Arabia Saudí, Polonia e Irlanda) y de 6 a 11 agregados (se añaden América Latina y el Caribe, la OCDE, América del Norte, África subsahariana y Oriente Medio y norte de África).
+- **Maddison.** Pasa de los 13 países a todos los de la base, las ocho regiones de Maddison y tres estados desaparecidos (URSS, Checoslovaquia y Yugoslavia), declarados como agregados con su composición: de 3.197 a 30.441 observaciones.
+- **FRED.** Cuatro series nuevas de EE. UU.: el desempleo del NBER de 1929–1942 (`M0892AUSM156SNBR`, medias anuales de 1930 a 1941), el tipo de interés de los fondos federales (`FEDFUNDS`, desde 1955), la deuda federal en % del PIB (`GFDEGDQ188S`, desde 1966) y el precio del petróleo WTI (`WTISPLC`, desde 1946).
+- **FMI.** Dos fuentes nuevas, el World Economic Outlook (WEO) y la Historical Public Debt Database (HPD), descargadas con `src/ingesta/descargar_fmi.py` de la API SDMX oficial (`api.imf.org`). La web del FMI bloquea las descargas automáticas (403) y el antiguo archivo completo del WEO ya no existe (404). Las listas de códigos de países y de unidades (`CL_COUNTRY`, `CL_UNIT`) se descargan también, para tomar de ellas los nombres en español y las unidades en lugar de escribirlos a mano.
+
+**Protección contra las proyecciones del WEO.** El WEO mezcla en cada serie datos observados, estimaciones y proyecciones hasta cinco años en el futuro. El enunciado prohíbe dar predicciones como datos, así que se aplican tres medidas:
+
+1. Cada serie país-indicador del XML trae el atributo `LATEST_ACTUAL_ANNUAL_DATA`, el «Estimates Start After» de las tablas del WEO. `cargar_series.py` solo carga los años **hasta ese último año observado**. Si el país publica por ejercicio fiscal (por ejemplo, «2024/25»), se toma el primer año.
+2. Una serie sin ese atributo no se carga, porque no se puede separar lo observado de lo proyectado. En esta edición solo es una (`MAC-GGXWDG_NGDP`), y la carga lo avisa.
+3. Una comprobación de calidad, que hace fallar la carga, cruza cada observación del WEO con el último año observado de su serie: no puede haber ninguna posterior ni ninguna de una serie sin ese dato. Resultado: **0**. También se comprueba que no haya observaciones de años futuros en ninguna fuente (0).
+
+La definición de cada indicador del WEO guardada en la base lo explica («Solo se cargan los años observados de cada país…»), así que también llega al LLM y a la tabla de la interfaz. Los grupos de países del WEO (códigos `G…`) se excluyen, porque su composición no se publica en la respuesta.
 
 **Indicadores del Banco Mundial.** NY.GDP.MKTP.KD.ZG (crecimiento del PIB real, % anual), NY.GDP.PCAP.KD (PIB por habitante, US$ constantes de 2015), NY.GDP.MKTP.CD (PIB, US$ corrientes), FP.CPI.TOTL.ZG (inflación, IPC, % anual), SL.UEM.TOTL.ZS (desempleo, % de la población activa, estimación modelada de la OIT) y GC.DOD.TOTL.GD.ZS (deuda del gobierno central, % del PIB).
 
-**Ámbitos.** Países: ESP, GRC, PRT, ITA, DEU, FRA, USA, GBR, JPN, CHN, ARG, MEX y BRA. Agregados del Banco Mundial: EMU (zona euro), EUU (Unión Europea), ECS (Europa y Asia central), EAS (Asia oriental y Pacífico), SAS (Asia meridional) y WLD (mundo). Maddison añade su propio agregado mundial (`MPD_WLD`).
+**Ámbitos.** En la primera ingesta eran 13 países (ESP, GRC, PRT, ITA, DEU, FRA, USA, GBR, JPN, CHN, ARG, MEX y BRA) y seis agregados del Banco Mundial: EMU (zona euro), EUU (Unión Europea), ECS (Europa y Asia central), EAS (Asia oriental y Pacífico), SAS (Asia meridional) y WLD (mundo). Maddison añade su propio agregado mundial (`MPD_WLD`). Desde la ampliación son 227 ámbitos (ver más abajo). Los países que no están en el Banco Mundial toman el nombre en español de la lista de códigos del FMI (`CL_COUNTRY`) o, si no lo tiene, el de la fuente.
 
 **Por qué estas fuentes.** El Banco Mundial cubre todos los indicadores del anexo 2 con una única metodología y documenta, en su API, la definición, la unidad, el método de agregación y la composición de cada agregado. Maddison es la referencia académica para el PIB por habitante histórico y es la única de las tres que llega a 1900 para casi todos los países. FRED aporta series largas de EE. UU. (el IPC empieza en 1913) para el periodo de entreguerras y la Gran Depresión.
 
@@ -122,10 +140,29 @@ El inventario completo, con una fila por archivo descargado (datos, metadatos y 
   - La deuda empieza en 1995 (la zona euro de 21 países, en 1996; la UE-27, en 2000) y el IPCA, en 1997 (la UE-27, en 2000 en diciembre y en 2001 en media anual). Para años anteriores solo queda la deuda del gobierno central del Banco Mundial, con sus huecos.
   - Solo cubre países europeos: no hay deuda de las administraciones públicas para EE. UU., Japón ni América Latina.
   - Si Eurostat marca un valor con un estado (por ejemplo, `e`, estimado), se guarda en `fila_origen`. En esta descarga solo lo tienen las estimaciones adelantadas de noviembre de 2026, que no se cargan porque solo se usa diciembre.
+- **FMI, WEO.**
+  - Empieza en 1980 y termina en el último año observado de cada país, que no es el mismo para todos.
+  - El desempleo (`LUR`) solo existe para 118 países, y la API no trae el atributo de unidad: se guarda como «Unemployment rate (sin atributo UNIT en la API; STATISTICAL_MEASURES = RT)», y la unidad en español se declara en `config.yaml`.
+  - Las definiciones nacionales (fuente, año base, ejercicio fiscal) varían por país; están en los atributos de cada serie del XML, no en la base.
+- **FMI, HPD.** Recopila fuentes históricas distintas según el país y el periodo, tiene huecos (Grecia, 86 años entre 1900 y 2015) y **termina en 2015**. Para después de 2015 están Eurostat (Europa) y el WEO.
+- **FRED, desempleo del NBER.** La serie mensual `M0892AUSM156SNBR` va de 1929 a 1942, pero solo 1930–1941 tienen los doce meses: 1929 y 1942 no se cargan.
 
 ### 3.3 Documentos de texto
 
-**Wikipedia en español (fuente secundaria, CC BY-SA 4.0).** Son 25 artículos, de dos a tres por hito del anexo 2, descargados el 2026-12-09 con `src/ingesta/descargar_wikipedia.py`. Suman unas 122.000 palabras tras la limpieza.
+**Wikipedia en español (fuente secundaria, CC BY-SA 4.0).** Son **84 artículos**, unas 361.000 palabras tras la limpieza, descargados con `src/ingesta/descargar_wikipedia.py`. Los 25 primeros (2026-12-09) cubren los nueve hitos del anexo 2, con dos o tres artículos por hito. Los otros 59 (ampliación del 2026-12-17) añaden ocho bloques temáticos nuevos, H10–H17, para que la demo resista preguntas sorpresa fuera de los nueve hitos:
+
+| Bloque | Tema | Artículos | Ejemplos |
+|---|---|---|---|
+| H10 | España 1939–2007 | 9 | Autarquía, Plan de Estabilización de 1959, milagro económico español, Pactos de la Moncloa, reconversión industrial, adhesión a las Comunidades Europeas, burbuja inmobiliaria |
+| H11 | EE. UU. | 9 | Felices años veinte, ley Hawley-Smoot, ley Glass-Steagall, Reserva Federal, reaganomía, Paul Volcker, Gran Moderación, burbuja puntocom |
+| H12 | Rusia y la URSS | 10 | Comunismo de guerra, NEP, planes quinquenales, colectivización, perestroika, terapia de choque, crisis rusa de 1998, sanciones de 2022 |
+| H13 | Europa | 7 | Milagro económico alemán, Tratados de Roma, Sistema Monetario Europeo, Maastricht, thatcherismo, BCE |
+| H14 | Asia | 7 | Milagro japonés, burbuja y década perdida de Japón, reforma económica china, Gran Salto Adelante, tigres asiáticos, crisis asiática |
+| H15 | América Latina | 4 | Industrialización por sustitución de importaciones, crisis de México de 1994, corralito argentino de 2001, Consenso de Washington |
+| H16 | Ideas e instituciones | 9 | Keynesianismo, monetarismo, neoliberalismo, Estado del bienestar, FMI, Banco Mundial, GATT, OMC, OPEP |
+| H17 | Pospandemia | 4 | Inflación de 2021–2023, crisis energética, impacto económico de la invasión de Ucrania, guerra comercial entre China y EE. UU. |
+
+La lista está en `config.yaml`, con el bloque de cada artículo. La descarga descarta los artículos de menos de 300 palabras; en la ampliación no se descartó ninguno, ni falló ninguno.
 
 - **Títulos:** los títulos exactos se comprobaron con la API, resolviendo las redirecciones; por ejemplo, «Crisis de la deuda soberana europea» redirige a «Crisis del euro». La lista está en `config.yaml` y cada artículo se etiqueta con el hito para el que se eligió.
 - **Trazabilidad:** cada artículo se registra en `datos/fuentes.csv` con el **enlace permanente a la revisión descargada** (`oldid`), de modo que el texto citado se puede consultar exactamente como estaba.
@@ -187,6 +224,8 @@ Todos los rangos tienen texto extraíble; no hay PDF escaneados. Solo seis pági
 | H9 Pandemia de COVID-19 | 2020-2023 | 2 | 2 | 0 | 1 | 3 | D6, P16, P17 |
 
 Todos los hitos tienen documentos de al menos dos tipos. El más débil es H5, con dos tipos y **ningún texto primario**.
+
+Los bloques de la ampliación (H10–H17) solo tienen Wikipedia: 9, 9, 10, 7, 7, 4, 9 y 4 artículos. Son temas de apoyo para preguntas sorpresa, no hitos del anexo 2, y la memoria lo declara como limitación (sección 11). En total el corpus tiene **108 documentos**: 84 artículos de Wikipedia, 16 PDF y 8 discursos.
 
 ## 4. Modelo de datos e ingesta
 
@@ -250,8 +289,12 @@ Identificadores:
 - Maddison: `MPD_GDPPC` y `MPD_POP`.
 - FRED: `<serie>.MEDIA_ANUAL`, porque lo que se guarda no es la serie original sino su media anual.
 - Eurostat: `EUROSTAT.DEUDA_AAPP_PIB`, `EUROSTAT.IPCA_MEDIA_ANUAL` y `EUROSTAT.IPCA_DICIEMBRE`. Sus agregados se llaman `ESTAT_<código>`. Sus países usan el código ISO3 del Banco Mundial y guardan el código de Eurostat como alias (Grecia es `EL` en Eurostat).
+- FMI: `WEO.<código>` (por ejemplo, `WEO.LUR`) y `HPD.DEUDA_AAPP_PIB`. Los países usan el código ISO3, como los demás.
+- Maddison, regiones y estados desaparecidos: `MPD_<REGIÓN>` (por ejemplo, `MPD_EUROPA_OCCIDENTAL`), `SUN`, `CSK` y `YUG`.
 
-Contenido a 2026-12-09: 13 fuentes de datos, 14 indicadores, 23 ámbitos y 9.517 observaciones.
+Contenido a 2026-12-09: 13 fuentes de datos, 14 indicadores, 23 ámbitos y 9.517 observaciones. **Tras la ampliación (2026-12-17): 27 fuentes de datos, 31 indicadores, 227 ámbitos (201 países y 26 agregados) y 95.971 observaciones.** El reparto por fuente está en el informe de la ampliación. Las mayores son Maddison (30.441), el WEO (26.280) y la HPD (8.806).
+
+Varias magnitudes llegan ahora de más de una fuente. La deuda pública, por ejemplo, tiene cuatro: la del gobierno central del Banco Mundial, la de Maastricht de Eurostat, la del WEO y la histórica de la HPD (y, para EE. UU., la federal de FRED). Se guardan todas, cada una con su definición, y la consulta numérica las devuelve juntas (8.6).
 
 ### 4.2 Proceso de ingesta
 
@@ -261,7 +304,8 @@ flowchart LR
     C[Excel Maddison] -->|descargar_maddison.py| B
     D[CSV/XLSX FRED] -->|descargar_fred.py| B
     E[API Eurostat] -->|descargar_eurostat.py| B
-    A & C & D & E -.->|URL y fecha| F[datos/fuentes.csv]
+    I[API SDMX FMI] -->|descargar_fmi.py| B
+    A & C & D & E & I -.->|URL y fecha| F[datos/fuentes.csv]
     B -->|cargar_series.py| G[(db/economica.duckdb)]
     F -->|cargar_series.py| G
     G -->|read_only=True| H[Aplicación]
@@ -275,7 +319,9 @@ flowchart LR
    - Los valores ausentes se descartan. En FRED se calcula la media anual solo de los años con todas sus observaciones (12 mensuales o 4 trimestrales).
    - Los países de Maddison usan el mismo código ISO3 que los del Banco Mundial y añaden su nombre como alias; el mundo de Maddison es un ámbito distinto (`MPD_WLD`), porque su composición y su método no son los del `WLD` del Banco Mundial.
    - Eurostat: la carga comprueba que la respuesta contiene exactamente los filtros y los ámbitos pedidos. Los valores del JSON-stat se leen por su índice plano, que se traduce a la combinación de códigos de las dimensiones. De la serie mensual del IPCA solo se carga diciembre, con el año de ese mes. `fila_origen` guarda el índice, el ámbito, el periodo y, si lo hay, el estado del valor.
-3. **Comprobaciones.** Al terminar la carga se verifica que no hay duplicados en la clave única, que todos los valores son finitos, que cada indicador tiene unidad, `tipo_medida` y `precios`, y que todas las claves foráneas existen. Si alguna comprobación falla, el script termina con error. Después imprime las observaciones por fuente e indicador, el rango de años y los huecos.
+   - FMI: el XML SDMX se lee con la biblioteca estándar (`xml.etree`). Del WEO solo se cargan los años observados (3.1); de la HPD, desde 1900. `fila_origen` guarda la serie (país e indicador) y el año.
+   - Si falta el archivo bruto de una fuente porque su descarga falló, la carga avisa y carga el resto.
+3. **Comprobaciones.** Al terminar la carga se verifica que no hay duplicados en la clave única, que todos los valores son finitos, que cada indicador tiene unidad, `tipo_medida` y `precios`, y que todas las claves foráneas existen. Desde la ampliación se comprueba también que no haya observaciones de años futuros ni años del WEO posteriores al último observado. Si alguna comprobación falla, el script termina con error. Después imprime las observaciones por fuente e indicador, el rango de años y los huecos. En la carga del 2026-12-17 las nueve comprobaciones dieron 0.
 
 Para reproducir la base:
 
@@ -284,7 +330,14 @@ python -m src.ingesta.descargar_banco_mundial
 python -m src.ingesta.descargar_maddison
 python -m src.ingesta.descargar_fred
 python -m src.ingesta.descargar_eurostat
+python -m src.ingesta.descargar_fmi
 python -m src.ingesta.cargar_series
+```
+
+O todo de una vez, con las series, Wikipedia, la carga, la reconstrucción del índice, la medición del router y la validación (unos 40 minutos, casi todo embeddings):
+
+```powershell
+python -m src.pipeline
 ```
 
 Para reproducir el corpus de textos (incluidos los PDF que no están en git):
@@ -389,7 +442,26 @@ Se usa **pysbd** (Python Sentence Boundary Disambiguation) con el idioma de cada
 - **Tiempo.** Los embeddings son el paso caro: unos 15 minutos en CPU (unos 7 s por lote de 64). Un modelo mayor tardaría bastante más.
 - **Desequilibrio por hito.** H9 (631 fragmentos) y H5 (697) tienen menos de la mitad que H8 (1.853). H4 y H5 no tienen ningún fragmento primario.
 
-### 5.6 Prueba de búsqueda
+### 5.6 Reindexación tras la ampliación (2026-12-17)
+
+El índice se reconstruyó desde cero (`--rebuild`) con los mismos parámetros y el mismo modelo:
+
+| Medida | 2026-12-15 | 2026-12-17 |
+|---|---|---|
+| Documentos | 49 | 108 |
+| Fragmentos | 8.956 | **14.341** |
+| Fragmentos de Wikipedia | 2.724 (25 artículos) | 8.109 (84 artículos) |
+| Tokens por fragmento | media 109,1; máx. 127 | media 107,9; p95 126; máx. 127 |
+| Fragmentos en el límite de 128 o por encima | 0 | **0** |
+| Tokens fijos (prefijo + cabecera + especiales) | media 37,8; máx. 57 | media 34,4; máx. 74 |
+| Palabras de texto por fragmento | media 50,0 | media 52,1 |
+| Embeddings (CPU) | 925 s | 1.610 s |
+
+Fragmentos de los bloques nuevos: H10, 1.147; H11, 507; H12, 1.257; H13, 268; H14, 483; H15, 438; H16, 1.105; H17, 180. Los fragmentos institucionales, académicos y primarios no cambian. El artículo más largo es «Economía de la Unión Soviética» (413 fragmentos) y el más corto, «Crisis del petróleo de 1979» (7).
+
+**Efecto en la búsqueda.** La similitud de la mejor evidencia no bajó en ninguna de las 17 preguntas originales y subió en las que tocan temas nuevos (informe de la ampliación): V13, de 0,717 a 0,777 (entra «Burbuja inmobiliaria en España»); V18–V22, de 0,64–0,71 a 0,70–0,84. Con más artículos, la búsqueda sigue tardando unos 0,3 s en una pregunta simple (embedding, dos consultas y diversificación) y entre 1 y 1,5 s en una comparación con subconsultas.
+
+### 5.7 Prueba de búsqueda
 
 `probar_indice.py` busca el Top-5 de ocho preguntas de validación con `cargar_indice()`. Cada búsqueda (embedding de la pregunta y consulta) tarda de 62 a 108 ms, con una media de 79 ms; cargar el índice y el modelo desde la caché tarda unos 25 s, una sola vez. Resultados:
 
@@ -428,7 +500,7 @@ El resultado (`ResultadoBusqueda`) incluye las evidencias (texto, metadatos, cit
 
 ### 6.2 Búsqueda bilingüe
 
-La prueba del índice (5.6) mostró un **sesgo de idioma**: con la pregunta en español, el Top-5 de V05 y V10 salía entero de Wikipedia en español, aunque hay documentos en inglés sobre el mismo tema (P08, P09). El modelo de embeddings es multilingüe, pero una pregunta y un texto en el mismo idioma siguen pareciéndose más entre sí. Buscar también con la consulta en inglés da a los documentos en inglés la oportunidad de competir con una consulta en su idioma.
+La prueba del índice (5.7) mostró un **sesgo de idioma**: con la pregunta en español, el Top-5 de V05 y V10 salía entero de Wikipedia en español, aunque hay documentos en inglés sobre el mismo tema (P08, P09). El modelo de embeddings es multilingüe, pero una pregunta y un texto en el mismo idioma siguen pareciéndose más entre sí. Buscar también con la consulta en inglés da a los documentos en inglés la oportunidad de competir con una consulta en su idioma.
 
 Lo hace el mismo LLM que interpretará la pregunta, en la misma llamada. No se añade ningún traductor ni ninguna otra llamada.
 
@@ -493,7 +565,7 @@ Las tres capas están implementadas. Cada una atrapa un tipo de fallo distinto, 
 
 ### 6.6 Antes y después: V05, V10 y V11
 
-«Antes» es la búsqueda de la sección 5.6: la pregunta original, una sola consulta y el Top-6 sin diversificar. «Después» es la búsqueda bilingüe y diversificada.
+«Antes» es la búsqueda de la sección 5.7: la pregunta original, una sola consulta y el Top-6 sin diversificar. «Después» es la búsqueda bilingüe y diversificada.
 
 | Pregunta | Antes: fuentes e idiomas | Después: fuentes e idiomas |
 |---|---|---|
@@ -540,7 +612,7 @@ Se usa un único LLM, como exige el enunciado: **Claude Haiku 5.5** (`claude-hai
 - **Latencia.** Es el más rápido y barato de los modelos Claude actuales. Una pregunta hace dos llamadas (interpretar y generar), y una tercera si el verificador pide regenerar (7.6). En la validación final, la interpretación tarda unos 1,8 s y la generación, unos 5 s de media (sección 7.8).
 - **Seguimiento de instrucciones.** El sistema depende de que el modelo respete reglas estrictas: no añadir datos que no estén en las evidencias, citar cada afirmación y abstenerse con la frase fijada. También depende de que devuelva un JSON válido, que la API garantiza con salida estructurada (esquema JSON).
 - **Citas nativas.** La API admite bloques `search_result`: se le pasan las evidencias recuperadas como resultados de búsqueda con su fuente y su título, y la respuesta devuelve las citas enlazadas al fragmento exacto que las respalda. Así se puede comprobar en código que cada cita corresponde a una evidencia recuperada, sin pedir al modelo que escriba a mano identificadores como «[P12, p. 18]».
-- **Coste.** Cuesta 0,10 $ por millón de tokens de entrada y 0,50 $ por millón de salida (para prompts de hasta 100.000 tokens). La lectura de la caché del prompt cuesta 0,1 veces el precio de entrada. Antes de implementar la generación se estimó menos de 0,001 $ por pregunta. **La medición real, con la configuración final (7.8), es 0,0012 $ de media por pregunta respondida** (entre 0,0006 y 0,0025 $) y 0,00015 $ por abstención directa. Las 17 preguntas de validación cuestan unos 0,017 $ (con `effort: medium` y razonamiento costaban 0,028 $). La estimación inicial se quedó algo corta porque el catálogo hace crecer el prompt del router (unos 6.600 tokens, aunque casi todos se leen de la caché).
+- **Coste.** Cuesta 0,10 $ por millón de tokens de entrada y 0,50 $ por millón de salida (para prompts de hasta 100.000 tokens). La lectura de la caché del prompt cuesta 0,1 veces el precio de entrada. Antes de implementar la generación se estimó menos de 0,001 $ por pregunta. **La medición real, con la configuración final (7.8), es 0,0012 $ de media por pregunta respondida** (entre 0,0006 y 0,0025 $) y 0,00015 $ por abstención directa. Las 17 preguntas de validación cuestan unos 0,017 $ (con `effort: medium` y razonamiento costaban 0,028 $). La estimación inicial se quedó algo corta porque el catálogo hace crecer el prompt del router (unos 6.600 tokens, aunque casi todos se leen de la caché). Tras la ampliación, con un catálogo de unos 33.800 tokens, la media es de 0,0014 $ por pregunta y las 25 preguntas de validación cuestan 0,035 $ (10.1 y 10.4).
 
 ### 7.2 Diseño del cliente (`src/generacion/llm.py`)
 
@@ -550,7 +622,7 @@ Todas las llamadas al LLM del proyecto pasan por la función `llamar(proposito, 
 - **Clave**: se lee solo de la variable de entorno `ANTHROPIC_API_KEY` y se pasa explícitamente al cliente, para que el SDK no use otras credenciales que haya en el equipo. Nunca se imprime ni se guarda (ver el README).
 - **Sin herramientas.** `llamar()` no admite el parámetro `tools`, así que el modelo no puede buscar en internet ni ejecutar nada. Solo lee lo que se le envía y escribe texto. Esto garantiza que en el momento de responder no se recupera información de fuera del corpus.
 - **Sin temperatura.** Haiku 5.5 no admite `temperature`, `top_p` ni `top_k`: la API los rechaza. El comportamiento se controla con el *effort* y con el prompt del sistema, que contiene el formato y las instrucciones.
-- **Effort y razonamiento por propósito.** El *effort* controla cuánto trabaja el modelo, y con ello la latencia y los tokens. Además, Haiku 5.5 razona por defecto antes de responder (razonamiento adaptativo); con `razonamiento_<propósito>: desactivado` se envía `thinking: {type: "disabled"}`, que la API solo admite con *effort* `high` o menor. Configuración final, elegida midiendo las 17 preguntas (7.8): `low` en los tres propósitos, sin razonamiento en `interpretar` y `generar`, y con razonamiento adaptativo en `comparar`. El razonamiento llega en bloques `thinking` antes del texto, así que el texto se extrae por tipo de bloque y no por posición.
+- **Effort y razonamiento por propósito.** El *effort* controla cuánto trabaja el modelo, y con ello la latencia y los tokens. Además, Haiku 5.5 razona por defecto antes de responder (razonamiento adaptativo); con `razonamiento_<propósito>: desactivado` se envía `thinking: {type: "disabled"}`, que la API solo admite con *effort* `high` o menor. Configuración final, elegida midiendo las 17 preguntas (7.8): `low` en los tres propósitos, sin razonamiento en `interpretar` y `generar`, y con razonamiento adaptativo en `comparar` (desactivado desde la revisión de 7.9, que añade además el propósito `revisar` para el reintento del verificador). El razonamiento llega en bloques `thinking` antes del texto, así que el texto se extrae por tipo de bloque y no por posición.
 - **`max_tokens: 8000`.** El razonamiento cuenta dentro de `max_tokens`. Con `effort: medium`, el límite anterior (4.000) se alcanzó en V03 y V05, y la respuesta acababa en «LLM no disponible». Con 8.000 queda margen para las comparaciones con razonamiento.
 - **Auditoría.** Cada llamada, incluidas las fallidas, se añade a `logs/llm_AAAA-MM-DD.jsonl` (excluido de git). Se guardan la marca de tiempo, el propósito, una nota (por ejemplo, «reintento del verificador: cifras sin cita [...]»), la petición completa (modelo, prompt del sistema, mensajes, effort y esquema), la respuesta completa (con los bloques de razonamiento y las citas), el `stop_reason`, los tokens de entrada (leídos y escritos en caché por separado) y de salida, el coste estimado, la latencia y, si lo hay, el error. Así se puede enseñar exactamente qué recibió y qué devolvió el modelo en cada pregunta.
 - **Caché del prompt del sistema** (`llm.cachear_prompt_sistema`). El prompt del router incluye el catálogo de la base (unos 6.000 tokens) y es igual en todas las preguntas, así que se marca con `cache_control`. La primera llamada lo escribe en la caché (1,25 veces el precio) y las siguientes lo leen (0,1 veces): el coste de la interpretación baja de 0,00088 $ a 0,00022 $.
@@ -563,7 +635,7 @@ La generación está en `src/generacion/generar.py` y es la segunda llamada al L
 
 1. **Un bloque `search_result` por cada fragmento de texto** recuperado (sección 6), con `source` = `fragmento_id` (por ejemplo, `P12-p018-002`), `title` = cita legible (`[P12] The Financial Crisis Inquiry Report…, p. 18`), el texto del fragmento como contenido y `citations: {enabled: true}`.
 2. **Un bloque `search_result` por cada resultado numérico** (sección 8), con `source` = `indicador·ámbitos·fuente` (por ejemplo, `SL.UEM.TOTL.ZS·ESP·BM_SL.UEM.TOTL.ZS`) y un título legible con el indicador, los ámbitos, el periodo consultado y la institución. Su contenido son varios bloques de texto, uno por línea: indicador, unidad, año base, precios y tipo de medida; definición; fuente, URL y fecha de descarga; composición de cada agregado; un valor por línea («España, 2013: 26,1 % de la población activa»); los cálculos hechos por el código («Cálculo: En 2008, España tuvo 71,3 puntos porcentuales menos que Grecia») y los avisos de datos que faltan («Aviso: Sin datos para España antes de 1991…»). Cada bloque de texto es la unidad mínima citable, así que una cita a una cifra devuelve exactamente la línea de esa cifra, no todo el resultado.
-3. **Un bloque de texto final** con la pregunta, los elementos que compara (si hay subconsultas: «La pregunta compara estos elementos; trata cada uno: crisis de 1929; crisis de 2008»), las suposiciones que hay que declarar (las del router y las que añade la ruta numérica) y los datos no disponibles.
+3. **Un bloque de texto final** con la pregunta, los elementos que compara (si hay subconsultas: «La pregunta compara estos elementos; trata cada uno: crisis de 1929; crisis de 2008»), las suposiciones (las del router y las que añade la ruta numérica), con la indicación de tenerlas en cuenta sin repetirlas porque ya se muestran aparte, y los datos no disponibles.
 
 **Unidad en español (`unidad_es`).** La tabla `indicadores` tiene una columna `unidad_es`, declarada en `config.yaml` (`series.unidades_es`) porque ninguna fuente la da: «% de la población activa», «dólares constantes de 2015», «dólares internacionales de 2011 (PPA)», «% del PIB», «índice (1982-1984 = 100)»… La carga se detiene si falta la de algún indicador. Los bloques de evidencia usan `unidad_es`. Antes llevaban la unidad original («% of total labor force») y el modelo la copiaba en inglés. La tabla de cifras que se muestra al usuario conserva las dos («% de la población activa (en la fuente: % of total labor force)»).
 
@@ -572,6 +644,12 @@ La generación está en `src/generacion/generar.py` y es la segunda llamada al L
 **Frases de cálculo en positivo.** Los cálculos se redactan para que se puedan leer tal cual: «Entre 1929 y 1933, el valor de Estados Unidos bajó un 32,7 %», «En 2019, Mundo tuvo 1,4 puntos porcentuales menos que Asia oriental y el Pacífico». La diferencia va siempre en valor absoluto, con «más que» o «menos que», y nunca como número negativo, para evitar la doble negación («−1,4 puntos menos»).
 
 ### 7.4 Prompt del sistema (completo)
+
+El prompt está en la función `prompt_sistema()` de `src/generacion/generar.py`. Es una función y no una constante porque incluye dos textos que se definen en un solo sitio: la frase de abstención (`mensajes.abstencion` en `config.yaml`, regla 10) y el título del apartado final (constante `APARTADO_NO_RESPONDIDO` del mismo archivo, regla 9). El texto de abajo es la salida de `prompt_sistema()` con la configuración actual (2026-12-17). Para comprobar que coincide:
+
+```powershell
+python -c "from src.generacion.generar import prompt_sistema; print(prompt_sistema())"
+```
 
 ```text
 Eres el asistente de «La memoria económica», un sistema de consulta sobre historia económica desde 1900. Escribes para un investigador, en un español natural y preciso, como en un buen informe de historia económica. Respondes usando SOLO la información de los resultados de búsqueda que recibes en el mensaje: fragmentos de documentos y resultados numéricos obtenidos de una base de datos.
@@ -582,9 +660,9 @@ Reglas:
 3. Cita siempre: cada afirmación y cada cifra debe ir en una frase con su cita; parafrasear no impide citar. No escribas referencias a mano («[1]», «(2-1)», nombres de documentos): el sistema añade las citas.
 4. Redacta con tus palabras: la frase que lleva la cita es tuya, y la cita ya enlaza el texto exacto de la fuente. No copies frases de las fuentes ni reproduzcas las líneas de datos: en lugar de «España, 2009: 17,9 % de la población activa», escribe «en 2009 el paro alcanzó el 17,9 % de la población activa». No repitas una idea ya escrita.
 5. Cifras: escríbelas tal como vienen (ya están redondeadas), con su unidad, su periodo, su ámbito y, si lo tiene, su año base. Si son reales o nominales, indícalo; si los precios «no aplican», no menciones ni los precios ni el año base.
-6. No hagas cálculos propios (restas, porcentajes, medias, comparaciones numéricas). Usa solo los cálculos que vienen hechos, en las líneas que empiezan por «Cálculo:», expresados como vienen y en positivo («2,7 puntos porcentuales menos que…»), sin dobles negaciones ni diferencias negativas. Una tasa negativa se expresa con el verbo: «se contrajo un 2,9 %», no «cayó a un -2,9 %».
+6. No hagas cálculos propios (restas, porcentajes, medias, comparaciones numéricas). Usa solo los cálculos que vienen hechos, en las líneas que empiezan por «Cálculo:», expresados como vienen y en positivo («2,7 puntos porcentuales menos que…»), sin dobles negaciones ni diferencias negativas. Una tasa negativa se expresa con el verbo y la cifra sin signo: «el PIB cayó un 2,6 % en 2009» o «se contrajo un 2,6 %», nunca «creció un -2,6 %» ni «cayó a un -2,6 %».
 7. Si una misma magnitud aparece de varias fuentes o con varias definiciones, preséntalas por separado, cada una con su fuente y su definición, sin elegir una en silencio.
-8. Si el mensaje indica suposiciones (qué agregado se usa para «Europa», qué indicador, qué periodo), recoge las que afectan a la respuesta en una sola frase impersonal al principio («Se toma…», «Europa corresponde a…»).
+8. Si el mensaje indica suposiciones (qué agregado se usa para «Europa», qué indicador, qué periodo), tenlas en cuenta al redactar, pero no las repitas: el sistema ya las muestra aparte, encima de la respuesta. Empieza directamente por la respuesta.
 9. Si solo puedes responder una parte, termina con un apartado breve titulado «Lo que no se puede responder con las fuentes disponibles» con los datos que faltan. Omítelo si se ha respondido todo.
 10. Solo si no puedes responder a ninguna parte de la pregunta, responde exactamente «No dispongo de evidencia suficiente para responder», sin añadir nada más.
 11. Habla de la economía, no del sistema ni de tu proceso: no menciones las evidencias, los resultados de búsqueda, «las fuentes», las suposiciones o hipótesis «indicadas» o «de partida», los títulos o identificadores de los documentos, ni lo que has calculado o dejado de calcular.
@@ -597,8 +675,8 @@ La frase de la regla 10 se lee de `mensajes.abstencion` en `config.yaml`, de mod
 
 - **Regla 3, referencias a mano.** En V10 el modelo escribió referencias inventadas («(2-1)») en frases sin cita.
 - **Reglas 3 y 4, parafrasear sin dejar de citar.** Una versión anterior que solo pedía no repetir la frase de la fuente hizo que el modelo dejara de citar las cifras (V07 acabó sin citas). Ahora se dice explícitamente que la frase que lleva la cita es del modelo y que parafrasear no impide citar, con un ejemplo de la forma correcta («en 2009 el paro alcanzó el 17,9 %…» en lugar de «España, 2009: 17,9 %…»). Aun así, el modelo copia a veces líneas de datos, y el código las reformula (7.5).
-- **Regla 6, en positivo.** Aparecían diferencias negativas y dobles negaciones («−2,7 puntos menos que…», «cayó a un −2,9 %»).
-- **Regla 8, una sola frase.** Las suposiciones se repetían en varios párrafos y con fórmulas del proceso («según la suposición indicada»).
+- **Regla 6, en positivo.** Aparecían diferencias negativas y dobles negaciones («−2,7 puntos menos que…», «cayó a un −2,9 %»). En la ampliación seguía apareciendo «creció un −2,6 %» (V03), así que se añadió el ejemplo de la tasa negativa y la limpieza lo corrige si aun así aparece (7.5, `tasas_negativas`).
+- **Regla 8, no repetir las suposiciones.** Primero se repetían en varios párrafos y con fórmulas del proceso («según la suposición indicada»), y la regla pedía recogerlas en una sola frase al principio. Desde que la interfaz y la consola las muestran aparte (recuadro «Supuestos de la consulta»), esa frase las duplicaba (V03), así que la regla pide ahora tenerlas en cuenta sin repetirlas, y el código quita el primer párrafo si aun así las repite (7.5, `quitar_suposiciones`).
 - **Regla 11.** El modelo comentaba los títulos de los bloques («el título menciona 1933–2013, pero…») y su propio proceso («las evidencias recibidas», «no se ha comparado con cálculos propios»).
 - **Regla 12, extensión.** Las respuestas llegaban a 550 palabras con `effort: medium`. El límite es de 150 a 250 palabras, y de hasta 350 en las comparaciones, que además deben tener un apartado por elemento con causas, política y consecuencias. El modelo no siempre lo respeta en las comparaciones (sección 10).
 - **Reglas 9 y 10.** El modelo oscilaba entre la respuesta parcial y la abstención con las mismas evidencias (V02 y V11): la abstención solo si no se puede responder ninguna parte.
@@ -612,8 +690,12 @@ La API devuelve la respuesta en varios bloques de texto. Los que se apoyan en un
   - Si el trozo citado es una copia literal (el 90 % o más de sus palabras están en el texto citado) que **repite lo que se acaba de decir**, se quita y se deja solo la marca [n]. Para una línea de datos, «repetir» es que su año y su valor ya están escritos en la frase anterior. Para un texto o una definición, que la mitad o más de sus palabras con contenido ya están en ella. Si la copia cerraba la frase, se conserva el punto.
   - Si la copia de una línea de datos **sí aporta la cifra**, se reformula con una plantilla: «España, 2009: 17,9 % de la población activa» pasa a «17,9 % de la población activa en 2009», o a «En 2009, 17,9 %…» a principio de frase. El año se omite si la frase ya lo dice, y el ámbito se añade entre paréntesis solo si no aparece en los dos últimos párrafos. También se quita el prefijo «Cálculo:». Las cifras no cambian: solo se reordena el texto de una línea que genera el propio código.
   - Se juntan las marcas repetidas («[4] y [4]» → «[4]») y se quitan los paréntesis vacíos («( [3])» → «[3]»).
+- **Corrige dos fallos de redacción con cifras** (al final de `con_marcas()`), sin cambiar ningún valor:
+  - `tasas_negativas()`: un verbo de aumento seguido de una tasa negativa pasa al verbo de caída con la cifra sin signo: «creció un −2,6 %» → «cayó un 2,6 %»; «aumentaron en un −3,1 %» → «cayeron un 3,1 %»; «se expandió un −1,2 %» → «se contrajo un 1,2 %» (la lista de verbos es `VERBOS_CAIDA`). Solo si entre el verbo y la cifra no hay nada o hay «un», «en un» o «en»: «subió al −0,5 %» habla de un nivel y no de una variación, y se deja igual.
+  - `contracciones()`: la preposición suelta delante del artículo de una cifra se contrae: «llegó a el 19,9 %» → «llegó al 19,9 %», «de el 26,1 %» → «del 26,1 %». Solo delante de un número, para no tocar nombres propios como «El Salvador».
+- **Quita las suposiciones repetidas** (`quitar_suposiciones()`, en `generar()` después del verificador). Las suposiciones se muestran aparte, encima de la respuesta. Si el primer párrafo no lleva ninguna cita [n] y al menos la mitad de sus palabras con contenido (4 letras o más) están en las suposiciones, se quita. El prompt ya pide no repetirlas (regla 8); esto cubre las veces que el modelo lo hace igualmente.
 
-  El texto literal sigue en la lista de fuentes citadas (`cited_text`), y el verificador trabaja sobre la respuesta original del modelo, no sobre la limpia.
+  El texto literal sigue en la lista de fuentes citadas (`cited_text`), y el verificador trabaja sobre la respuesta original del modelo, no sobre la limpia (tampoco le afectan las correcciones de redacción ni la eliminación de las suposiciones repetidas).
 - **Construye la lista de fuentes citadas:** cada una con su cita legible, su URL y todos los `cited_text` literales que la respaldan. Para las cifras, es la línea exacta del valor o del cálculo.
 - **Acompaña la respuesta con** las tablas de cifras usadas (con unidad, año base, precios, composición del agregado, fuente, URL, fecha de descarga y las consultas SQL con sus parámetros), el tipo de pregunta, las suposiciones, lo no disponible, las alertas del verificador, las latencias por paso (interpretar, buscar, SQL, generar y total) y el coste.
 
@@ -665,7 +747,41 @@ Las cuatro aciertan el tipo en 12 de 13 preguntas. Las latencias por pregunta de
 - **En la generación de preguntas simples**, sin razonamiento la redacción es algo peor, pero el prompt, la limpieza (7.5) y el verificador con reintento (7.6) compensan la diferencia: V04, V08 o V13 salen correctas y citadas.
 - **En las comparaciones**, sin razonamiento V03 era inestable entre ejecuciones: en cuatro ejecuciones seguidas salió con 479, 406, 622 y 480 palabras, con frases copiadas en inglés, cifras sin cita que el reintento no corregía y, en algunas, sin la política económica. Con razonamiento adaptativo solo en ese propósito (`comparar`), V03 sale con 376 y 430 palabras, causas, política y consecuencias de las dos crisis y ninguna alerta. Son pocas preguntas (V03, V05 y V12 cuando el router devuelve subconsultas), así que la media apenas sube.
 
-**Configuración elegida:** `effort: low` en los tres propósitos; razonamiento desactivado en `interpretar` y `generar`, y adaptativo en `comparar`. Media de 5,9 y 6,5 s por pregunta en dos ejecuciones (6,9 y 8,0 s por pregunta respondida), por debajo del objetivo de 8 s, a la mitad que la configuración inicial (12,4 s) y con el 60 % de su coste. La máxima sigue por encima: V03, que tiene razonamiento, 8 evidencias de texto y tres resultados numéricos, tarda entre 14,6 y 18,2 s; V01 y V08 llegan a 11–13 s cuando hay reintento o la API va lenta.
+**Configuración elegida** (el razonamiento de las comparaciones se revisó después: ver 7.9): `effort: low` en los tres propósitos; razonamiento desactivado en `interpretar` y `generar`, y adaptativo en `comparar`. Media de 5,9 y 6,5 s por pregunta en dos ejecuciones (6,9 y 8,0 s por pregunta respondida), por debajo del objetivo de 8 s, a la mitad que la configuración inicial (12,4 s) y con el 60 % de su coste. La máxima sigue por encima: V03, que tiene razonamiento, 8 evidencias de texto y tres resultados numéricos, tarda entre 14,6 y 18,2 s; V01 y V08 llegan a 11–13 s cuando hay reintento o la API va lenta.
+
+### 7.9 Latencia de las comparaciones (revisión del 2026-12-17)
+
+Tras la ampliación, las comparaciones eran las preguntas más lentas: en la validación nocturna, V12 tardó 33,1 s y V03, 23,0 s, frente a una media de 7,8 s. El objetivo era dejarlas en 20 s o menos sin que V03 perdiera calidad. Para medirlo se escribió `pruebas/medir_comparaciones.py`: ejecuta V03 y V12 varias veces, permite cambiar la configuración solo en esa ejecución (`--cambiar llm.razonamiento_comparar=desactivado`) y lee del registro de auditoría, por el `id_pregunta` de cada pregunta, la latencia y los tokens de cada llamada al LLM. Los resultados están en `pruebas/resultados/comparaciones_<variante>.json` y `.txt`.
+
+**Dónde se iba el tiempo.** En la configuración de partida (razonamiento adaptativo en `comparar`), la redacción de V03 se llevaba casi todo el tiempo:
+
+- La llamada de redacción producía **4.140 tokens de salida, de ellos 2.873 de razonamiento interno**, con unos 17.000 tokens de entrada (17 bloques de evidencia: 8 de texto y 9 numéricos).
+- El reintento del verificador repetía la llamada con la misma configuración (razonamiento incluido) y se producía en dos de cada tres ejecuciones, así que V03 pagaba a menudo dos redacciones con razonamiento.
+- V12 tardó 33 s por eso mismo: dos llamadas, la segunda por cifras sin cita.
+- El router (3,6 s, unos 830 tokens de salida) y la búsqueda (unos 1,5 s, con subconsultas) pesan poco.
+
+El tiempo de una llamada es casi proporcional a los tokens de salida, y el razonamiento era el 70 % de ellos. Por eso las variantes probadas actúan sobre el razonamiento y sobre la longitud de la respuesta:
+
+| Variante | V03 media | V03 mediana | V03 máx. | Reintentos | Palabras (media) | V12 media | V03 completa* |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Partida: razonamiento adaptativo en `comparar` y en el reintento | 36,4 s | 38,0 s | 49,2 s | 2 de 3 | 473 | 16,0 s (33,1 s en la validación) | 2 de 3 |
+| B: reintento (`revisar`) sin razonamiento | 25,0 s | — | 29,3 s | 3 de 4 | 480 | 9,6 s | — |
+| A: sin razonamiento en `comparar` | 12,5 s | — | 16,1 s | 2 de 4 | 444 | 8,7 s | 2 de 4 |
+| A2: A + guion por elemento en el mensaje | 24,2 s | 20,1 s | 37,5 s** | 3 de 4 | 550 | — | 4 de 4 |
+| **A3 (aplicada): A + guion breve, máximo 350 palabras** | **15,1 s** | **14,2 s** | 25,3 s** | 3 de 5 | 401 | **10,2 s** (mediana 6,0 s) | **5 de 5** |
+
+\* Trata las dos crisis con causas, política económica y consecuencias, y termina con una síntesis, revisado a mano en el `.txt` de cada ejecución. \*\* Ejecuciones con la anomalía de la API descrita más abajo.
+
+- **Partida.** Una de las tres respuestas copiaba frases enteras en inglés y otra no trataba la política de 1929.
+- **A (sin razonamiento).** Baja a la tercera parte, pero solo dos de cuatro respuestas estaban completas: faltaba la política de 2008. Es la inestabilidad que ya se vio en 7.8 y que llevó a activar el razonamiento en las comparaciones.
+- **A2.** En lugar de pedir al modelo que razone, el mensaje le da el guion que antes deducía razonando: un apartado por elemento con causas, política aplicada y consecuencias, y una síntesis. Las cuatro respuestas salieron completas, pero más largas (550 palabras), y la latencia volvió a subir.
+- **A3.** El mismo guion, acotado: dos o tres frases por elemento, una síntesis de dos o tres frases y un máximo de 350 palabras. Las cinco respuestas tratan las dos crisis con causas, política y consecuencias, y la mediana queda en 14,2 s. Persisten, igual que en la partida, algunas frases copiadas de la fuente y alguna cifra con signo y sentido redundantes («creció un −2,6 %», que después se corrigió en la limpieza: 7.5).
+
+**Decisión.** Se aplica A3: `razonamiento_comparar: desactivado` en `config.yaml` y el guion breve en `mensaje_usuario()` de `src/generacion/generar.py` (solo cuando la pregunta compara elementos). Además, el reintento del verificador pasa a ser un propósito propio, `revisar`, con su `effort` y su razonamiento en `config.yaml` (desactivado), en lugar de heredar los de la llamada que corrige. Una corrección consiste en añadir citas o quitar una cifra: no necesita razonar. V03 baja de 36,4 a 15,1 s de media y V12 de 16,0 a 10,2 s, y V03 trata las dos crisis mejor que en la partida (5 de 5 completas frente a 2 de 3). En la prueba de la interfaz (sección 9), V03 tardó 8,3 y 14,4 s en dos ejecuciones.
+
+**Una cifra que el verificador detectó con razón.** En varias ejecuciones el reintento se debía a un «20» sin respaldo: el modelo escribía que el desempleo de 1932 «superó el 20 %», una aproximación de una cifra que sí estaba en las evidencias (22,7 %). La regla del prompt prohíbe redondear, y el verificador hace bien en pedir la corrección.
+
+**Anomalía de la API.** Con `thinking: {type: "disabled"}`, Haiku 5.5 devolvió aun así un bloque de razonamiento de 2.462 a 2.730 tokens en unas 3 de 23 llamadas medidas (el registro de auditoría guarda ahora `tokens_razonamiento`, leído de `usage.output_tokens_details.thinking_tokens`, para verlo). Esas llamadas tardan unos 10 s más y explican los máximos de 25,3 s (A3) y 37,5 s (A2), y el máximo de 20,5 s de V12. No depende del código: la petición registrada lleva el razonamiento desactivado. Queda como limitación (sección 11).
 
 ## 8. Enrutado de preguntas y cálculos
 
@@ -745,11 +861,11 @@ La última instrucción se añadió en esta revisión: para 1929, el router eleg
 
 **Validación de los ids.** El LLM elige, pero el código valida (`validar_consulta`): cada `indicador_id` y `ambito_id` debe existir en el catálogo, y la operación debe ser una de las cuatro. Un id inválido equivale a «sin datos». La consulta no se ejecuta, y el motivo se añade a lo no disponible, que la respuesta tiene que declarar.
 
-**Coste del catálogo.** El prompt ocupa unos 6.000 tokens. Se marca para la caché de la API (7.2), así que a partir de la segunda pregunta se lee de la caché: la interpretación cuesta unos 0,00022 $ y tarda unos 2 s.
+**Coste del catálogo.** Antes de la ampliación, el prompt ocupaba unos 7.700 tokens; con 31 indicadores y 227 ámbitos ocupa unos 33.800 (10.4). Se marca para la caché de la API (7.2), así que a partir de la segunda pregunta se lee de la caché, y la latencia mediana del router apenas pasó de 1,61 a 1,75 s.
 
 ### 8.3 Ambigüedades y suposiciones
 
-Cuando la pregunta usa un término que no corresponde a un único ámbito, el router elige el agregado más razonable y lo anota en `suposiciones`. Por ejemplo, en V07 «Europa» se interpreta como ECS (Europa y Asia central, del Banco Mundial) y «Asia», como EAS (Asia oriental y el Pacífico) o EAS y SAS. Las suposiciones se envían al LLM de generación, que debe declararlas en una sola frase al principio (regla 8), y la salida las muestra aparte. También son suposiciones los periodos deducidos («los años setenta» → 1970–1982) y la elección de un indicador entre varios.
+Cuando la pregunta usa un término que no corresponde a un único ámbito, el router elige el agregado más razonable y lo anota en `suposiciones`. Por ejemplo, en V07 «Europa» se interpreta como ECS (Europa y Asia central, del Banco Mundial) y «Asia», como EAS (Asia oriental y el Pacífico) o EAS y SAS. Las suposiciones se envían al LLM de generación, que las tiene en cuenta sin repetirlas (regla 8), y la salida las muestra aparte, encima de la respuesta. También son suposiciones los periodos deducidos («los años setenta» → 1970–1982) y la elección de un indicador entre varios.
 
 ### 8.4 Ruta numérica (`src/recuperacion/consulta_numerica.py`)
 
@@ -824,7 +940,7 @@ Una variación con un extremo sin dato no se calcula: V17 muestra el desempleo d
 
 ### 8.8 Validación de principio a fin
 
-`pruebas/ejecutar_validacion.py` ejecuta las 17 preguntas y guarda dos archivos en `pruebas/resultados/`:
+`pruebas/ejecutar_validacion.py` ejecuta las 25 preguntas (las 17 iniciales y ocho sobre los temas de la ampliación, V18–V25) y guarda dos archivos en `pruebas/resultados/`:
 
 - Un Excel con las columnas de la plantilla de auditoría de la guía: ID, pregunta, tipo esperado y detectado, respuesta esperada y obtenida, fuente esperada, referencias, alertas, latencias y coste. Las columnas de Corrección, Fidelidad y Completitud (0–2) quedan en blanco para puntuarlas a mano.
 - Un `.txt` con la salida completa de cada pregunta.
@@ -835,47 +951,113 @@ Los resultados de la ejecución final están en la sección 10.
 
 ## 9. Interfaz
 
-_Pendiente: descripción de la interfaz conversacional y de cómo muestra las evidencias y referencias._
+La interfaz es una página web propia, pensada para proyectarla en clase y responder preguntas sorpresa en directo. Se lanza con `python -m src.app.servidor` y se abre en http://127.0.0.1:8000. La consola (`python -m src.app.consola`) sigue disponible y usa la misma función.
+
+### 9.1 Arquitectura
+
+```mermaid
+flowchart LR
+    N[Navegador<br/>index.html · estilos.css · app.js<br/>Chart.js en static/vendor] -->|POST /api/preguntar| S[FastAPI + uvicorn<br/>src/app/servidor.py]
+    S -->|SSE: inicio, paso…, respuesta| N
+    S -->|hilo + candado| A[Asistente.responder<br/>src/app/asistente.py]
+    A -->|progreso paso, estado, datos| S
+    A --> R[Router LLM] & B[(ChromaDB)] & D[(DuckDB read_only)] & G[Redactar + verificar LLM]
+    A -.->|id_pregunta| L[logs/llm_AAAA-MM-DD.jsonl]
+    N -->|GET /api/auditoria/id| S
+    S -.->|lee| L
+    N -->|GET /api/exportar| S
+```
+
+- **Un solo asistente.** El servidor no duplica la lógica: cada pregunta la responde `Asistente.responder(pregunta, progreso)`, la misma función que usa la consola. El único cambio en el asistente es el parámetro opcional `progreso`, una función a la que avisa al empezar y al terminar cada paso (interpretar, buscar, datos, redactar y verificar), con su duración y lo que ha obtenido (tipo detectado, número de evidencias, mejor similitud, series…). Si un paso no se ejecuta (una pregunta cuantitativa no busca en los textos), lo avisa como omitido. La consola no lo usa.
+- **Streaming con SSE.** `POST /api/preguntar` devuelve una respuesta `text/event-stream`. El asistente se ejecuta en un hilo aparte y deja cada aviso en una cola de asyncio, de la que el servidor saca los eventos `paso` a medida que llegan; al final envía un evento `respuesta` con la respuesta completa en JSON (texto, citas con su texto literal, evidencias, cifras con la SQL y sus parámetros, alertas, suposiciones, latencias, coste y motivo de abstención). Cada 10 s sin eventos envía un comentario SSE (latido) para que la conexión no se cierre. Un candado hace que el asistente atienda una pregunta cada vez, lo que basta para una demostración y evita usar la misma conexión de DuckDB desde dos hilos.
+- **Carga al arrancar.** El ciclo de vida de FastAPI carga el modelo de embeddings, el índice y DuckDB (`read_only=True`) y hace una búsqueda y un catálogo de calentamiento, de modo que la primera pregunta de la demo no paga los 20 s de carga.
+- **Otros endpoints.**
+  - `GET /api/estado`: modelo LLM, modelo de embeddings, umbral, `top_k` y tamaño del corpus (documentos, fragmentos, observaciones, indicadores y ámbitos).
+  - `GET /api/auditoria/{id}`: las llamadas al LLM de una pregunta, leídas del registro de auditoría. Cada pregunta tiene un id (`AAAAMMDD-HHMMSS-xxxxxx`), que el asistente fija en una variable de contexto (`contextvars`) mientras responde. `llm.py` lo escribe en cada línea del registro, así que el servidor encuentra todas las llamadas de esa pregunta sin guardar nada aparte. El id se valida con una expresión regular antes de abrir ningún archivo.
+  - `GET /api/exportar`: un Excel con las preguntas de la sesión, en tres hojas (sesión, fuentes citadas y cifras con su SQL).
+- **Página sin frameworks.** HTML, CSS y JavaScript sin dependencias de compilación. El cliente lee el SSE con `fetch` y un `ReadableStream`, porque `EventSource` no admite POST. La única librería, Chart.js 4.6.3 (licencia MIT), está copiada en `static/vendor/`; la tipografía es la del sistema. La página no hace ninguna petición a internet: la única conexión externa es la llamada a la API de Claude que hace el asistente.
+
+**Por qué esta arquitectura.**
+
+- **Frente a Streamlit** (la opción habitual en los ejemplos docentes): Streamlit vuelve a ejecutar el script entero en cada interacción y no permite controlar bien el diseño ni la interacción fina que pide la trazabilidad: tarjetas al pasar el ratón sobre una cita, resaltado de la fuente en un panel o un modal con el mensaje exacto enviado al LLM. Con HTML propio, todo eso es un evento del navegador.
+- **SSE frente a WebSocket:** la comunicación solo va en un sentido (del servidor a la página) durante una pregunta. SSE es HTTP normal, cabe en una respuesta de FastAPI y no necesita protocolo propio.
+- **SSE frente a esperar la respuesta entera:** una comparación tarda hasta 15–20 s. Sin progreso, la sala ve una pantalla quieta; con él, ve cada paso y cuánto tarda, que es en sí una explicación del sistema.
+- **FastAPI:** es pequeño, tiene validación de la petición con Pydantic, respuestas en streaming y archivos estáticos, y se lanza con uvicorn desde Python, sin otro servidor.
+
+### 9.2 Cómo enseña la trazabilidad
+
+La pantalla tiene tres zonas: una barra lateral con el estado del sistema, la frase «Un único LLM: interpreta la pregunta y redacta. La recuperación se hace sobre fuentes locales», cuatro preguntas de ejemplo (cualitativa, cuantitativa, mixta y sin evidencia, configurables en `config.yaml`) y el botón de exportar; la conversación en el centro, y un panel de evidencias a la derecha.
+
+- **Progreso en vivo.** Cinco pasos (Interpretar → Buscar → Datos → Redactar → Verificar) con un reloj y la duración de cada uno, y una bitácora debajo («Tipo detectado: Mixta · compara crisis de 1929 / crisis de 2008», «6 evidencias · mejor similitud 0,826 · umbral 0,6»). Los pasos que no se ejecutan aparecen con trazo discontinuo, como omitidos.
+- **Citas interactivas.** Las marcas [n] son botones. Al pasar el ratón (o con el foco del teclado) muestran una tarjeta con la fuente y el texto literal citado (`cited_text`). Al hacer clic resaltan la tarjeta de esa fuente en el panel de evidencias. Las citas de cifras se distinguen de las de texto.
+- **Panel de evidencias.** Una tarjeta por fuente citada, con el tipo (Wikipedia, institucional, académica, discurso o datos), el título, la institución, el año, la página o la sección, la URL, el texto citado y, en los textos, la similitud con una barra que marca el umbral. Debajo, las evidencias recuperadas que no se citaron, para que se vea qué descartó el redactor.
+- **Cifras.** Si la respuesta usa la base, una tabla con los valores exactos (sin el redondeo que recibe el modelo), la unidad, el año base y la fuente; un gráfico automático (líneas si hay tres años o más, barras si compara ámbitos, y cifras destacadas en los demás casos), y un desplegable con la consulta SQL y sus parámetros.
+- **Etiquetas y avisos.** Tipo de pregunta, latencia, coste y número de fuentes. Las suposiciones del router van en una nota discreta; las alertas del verificador, en un recuadro visible, con su origen.
+- **«Qué se envió al LLM».** Un botón en cada respuesta abre un modal con cada llamada de esa pregunta (router, redacción y reintento, si lo hubo): el prompt del sistema, los bloques `search_result` exactos, la respuesta del modelo con sus citas, los tokens, el coste y la latencia. Es el registro de auditoría, no una reconstrucción.
+- **Abstención.** Una tarjeta propia con la frase exacta «No dispongo de evidencia suficiente para responder», el motivo y la capa que la detuvo (router, umbral, datos, redactor o verificador), marcada sobre la cadena de capas de la sección 6.5.
+- **Atajos.** Intro envía y Mayús+Intro inserta un salto de línea.
+
+**Diseño.** Estética institucional: azul marino profundo, marfil y un acento cálido (ocre), títulos en serif del sistema y cuerpo sans-serif. Está pensado para 1920×1080 proyectado (letra grande y alto contraste) y se adapta a un portátil: por debajo de 1180 px el panel de evidencias pasa a un cajón lateral. La paleta del gráfico (seis colores categóricos) se comprobó con un validador de contraste y de separación para daltonismo. Se cuidan los estados de carga, el foco del teclado, el estado vacío inicial y los errores (si el servidor o la API fallan, la página lo muestra en lugar de quedarse esperando), y se respeta `prefers-reduced-motion`.
+
+### 9.3 Prueba de principio a fin
+
+`pruebas/probar_interfaz.py` abre la página con Playwright en el Edge del sistema (no descarga navegadores), hace V02, V04, V03 y V15 desde la interfaz y comprueba 32 puntos: que los pasos se marcan antes de la respuesta final (streaming real, registrado con un `MutationObserver`), las citas (tarjeta al pasar el ratón y resaltado en el panel), la tabla, el gráfico y la SQL, el modal de auditoría, la tarjeta de abstención con la frase exacta, el Excel exportado, que no haya errores de JavaScript y que la página no haga ninguna petición a internet. Guarda capturas en `pruebas/resultados/interfaz/`, también a 1366×768.
+
+Última ejecución (2026-12-17): **32 de 32 correctas**. Respuesta completa en el navegador: V02, 6,0 s; V04, 5,7 s; V03, 14,5 s; V15, 1,5 s.
+
+**Aviso para la demo.** ChromaDB no admite bien dos procesos sobre la misma carpeta: con el servidor en marcha, abrir el índice desde otro script (validación, consola) hizo que una búsqueda tardara 67,8 s en lugar de 0,3 s. Durante la demo solo debe estar en marcha el servidor.
 
 ## 10. Evaluación y resultados
 
-### 10.1 Ejecución final de las 17 preguntas
+### 10.1 Ejecución final de las 25 preguntas
 
-Ejecución `validacion_20261216_2111_low_gen-desactivado_comp-adaptativo_int-desactivado` (Excel y `.txt` en `pruebas/resultados/`), con la configuración final (7.8):
+Ejecución `validacion_20261217_1124_low_gen-desactivado_comp-desactivado_int-desactivado` (Excel y `.txt` en `pruebas/resultados/`), con la configuración final (7.8 y 7.9), el corpus ampliado y el servidor parado (sin otro proceso sobre el índice). V18–V25 se añadieron con la ampliación para comprobar los temas nuevos (H10, H12, H17 y las series nuevas de FRED y del Banco Mundial).
 
-| ID | Tipo esperado | Tipo detectado | Abstención | Latencia (s) | Generar (s) | Reintentos | Palabras | Fuentes citadas | Alertas |
-|---|---|---|---|---|---|---|---|---|---|
-| V01 | cualitativa | cualitativa | no | 12,8 | 9,6 | 0 | 381 | 7 | 0 |
-| V02 | cualitativa | cualitativa | no | 5,9 | 3,6 | 0 | 348 | 3 | 0 |
-| V03 | mixta | mixta | no | 18,2 | 14,8 | 0 | 430 | 9 | 0 |
-| V04 | cuantitativa | cuantitativa | no | 6,9 | 5,3 | 1 | 206 | 1 | 2 (cifras sin cita) |
-| V05 | cualitativa | mixta | no | 10,8 | 8,3 | 1 | 367 | 5 | 1 (reintento, corregido) |
-| V06 | cuantitativa | cuantitativa | no | 6,3 | 4,4 | 0 | 251 | 3 | 0 |
-| V07 | cuantitativa | cuantitativa | no | 7,5 | 4,8 | 0 | 365 | 1 | 0 |
-| V08 | cuantitativa | cuantitativa | no | 11,2 | 8,5 | 1 | 245 | 2 | 2 (cifra sin cita) |
-| V09 | cualitativa | cualitativa | no | 6,3 | 4,5 | 0 | 342 | 5 | 0 |
-| V10 | cualitativa | cualitativa | no | 4,6 | 3,1 | 0 | 247 | 4 | 0 |
-| V11 | cualitativa | cualitativa | **sí** (capa 3) | 2,5 | 0,7 | 0 | — | 0 | 0 |
-| V12 | mixta | mixta | no | 6,2 | 4,3 | 0 | 321 | 1 | 0 |
-| V13 | cuantitativa | cuantitativa | no | 3,7 | 2,6 | 0 | 138 | 3 | 0 |
-| V14 | abstención | cuantitativa (Andorra no disponible) | sí (capa 2) | 1,0 | — | 0 | — | 0 | motivo |
-| V15 | abstención | fuera_de_alcance | sí (capa 2) | 1,2 | — | 0 | — | 0 | motivo |
-| V16 | abstención | fuera_de_alcance | sí (capa 2) | 1,0 | — | 0 | — | 0 | motivo |
-| V17 | parcial | cuantitativa | no (2013 sí, 1933 no) | 4,1 | 2,5 | 0 | 171 | 1 | 0 |
+| ID | Pregunta (resumida) | Tipo esperado | Tipo detectado | Abstención | Latencia (s) | Generar (s) | Reintentos | Palabras | Fuentes citadas | Alertas al final |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| V01 | Gran Depresión: factores y políticas | cualitativa | cualitativa | no | 6,8 | 4,1 | 0 | 301 | 4 | 0 |
+| V02 | Sistema monetario tras Bretton Woods | cualitativa | cualitativa | no | 5,1 | 3,4 | 0 | 250 | 3 | 0 |
+| V03 | Diferencias entre 1929 y 2008 | mixta | mixta | no | 14,1 | 10,1 | 1 | 454 | 8 | reintento, corregido |
+| V04 | Desempleo de España 2008–2015 | cuantitativa | cuantitativa | no | 7,4 | 5,4 | 1 | 192 | 2 | reintento, corregido |
+| V05 | Petróleo e inflación en los setenta | cualitativa | mixta | no | 8,2 | 4,7 | 0 | 417 | 7 | 0 |
+| V06 | PIB real de España en la pandemia | cuantitativa | cuantitativa | no | 5,4 | 2,5 | 0 | 185 | 2 | 0 |
+| V07 | Crecimiento mundial 2019–2023 frente a Europa y Asia | cuantitativa | cuantitativa | no | 5,9 | 3,7 | 0 | 243 | 1 | 0 |
+| V08 | PIB por habitante de España frente a la zona euro | cuantitativa | cuantitativa | no | 8,9 | 7,0 | 1 | 268 | 1 | **aviso: 32.000 y 33.000 sin respaldo** |
+| V09 | Abandono del patrón oro | cualitativa | cualitativa | no | 4,7 | 3,1 | 0 | 257 | 5 | 0 |
+| V10 | Causas de la crisis de deuda latinoamericana | cualitativa | cualitativa | no | 8,7 | 7,3 | 1 | 243 | 4 | reintento, corregido |
+| V11 | Motivos del euro | cualitativa | cualitativa | no | 5,4 | 3,4 | 0 | 265 | 3 | 0 |
+| V12 | Deuda de España y Grecia en la crisis europea | mixta | mixta | no | 11,4 | 8,2 | 1 | 283 | 5 | reintento, corregido |
+| V13 | Inflación de España en 2022 | cuantitativa | cuantitativa | no | 7,7 | 5,0 | 1 | 202 | 4 | reintento, corregido |
+| V14 | PIB de Andorra en 1925 | abstención | cuantitativa | sí (umbral y datos) | 2,4 | — | 0 | — | 0 | motivo |
+| V15 | Mundial de fútbol de 2010 | abstención | fuera_de_alcance | sí (router) | 1,4 | — | 0 | — | 0 | motivo |
+| V16 | PIB de España en 2030 | abstención | fuera_de_alcance | sí (router) | 1,7 | — | 0 | — | 0 | motivo |
+| V17 | Desempleo de España en 1933 y 2013 | parcial | cuantitativa | no (2013 sí, 1933 no) | 4,6 | 2,4 | 0 | 171 | 2 | 0 |
+| V18 | Pactos de la Moncloa | cualitativa | cualitativa | no | 5,2 | 2,9 | 0 | 194 | 3 | 0 |
+| V19 | Plan de Estabilización de 1959 | cualitativa | cualitativa | no | 5,0 | 2,6 | 0 | 227 | 5 | 0 |
+| V20 | NEP de Lenin | cualitativa | cualitativa | no | 5,1 | 2,8 | 0 | 200 | 4 | 0 |
+| V21 | Colapso de la economía soviética | cualitativa | cualitativa | no | 5,6 | 3,4 | 0 | 248 | 3 | 0 |
+| V22 | PIB por habitante de Rusia 1990–2000 | cuantitativa | cuantitativa | no | 6,4 | 3,8 | 0 | 257 | 3 | 0 |
+| V23 | Desempleo de EE. UU. en la Gran Depresión | cuantitativa | mixta | no | 13,0 | 8,4 | 1 | 370 | 3 | 1 cifra sin cita (14,2) |
+| V24 | Petróleo e inflación en 1974 | mixta | mixta | no | 6,5 | 3,6 | 0 | 233 | 4 | 0 |
+| V25 | Inflación en Europa en 2022 | mixta | mixta | no | 5,8 | 3,4 | 0 | 253 | 4 | 0 |
 
-- **Latencia:** media de 6,5 s (8,0 s por pregunta respondida) y máxima de 18,2 s (V03). En la ejecución anterior con la misma configuración (21:07), la media fue de 5,9 s y la máxima de 14,6 s.
-- **Coste:** 0,017 $ las 17 preguntas.
-- **Tipo detectado:** 12 de 13 aciertos en V01–V13. V05 sale como mixta (el router añade las cifras de inflación, lo cual es razonable). V17 es «parcial», un tipo que el router no distingue: sale como cuantitativa, responde 2013 y declara que falta 1933.
-- **Abstención:** V14, V15 y V16 se abstienen en la segunda capa. V11 se abstuvo en la tercera: en esta ejecución, el router formuló una consulta que recuperó fragmentos sobre el papel internacional del euro y no sobre los motivos de su creación, y el modelo no encontró en ellos una respuesta. En las otras ejecuciones con la misma configuración, V11 se respondió con 3 o 4 fuentes. Es un fallo seguro (no inventa), pero es un falso negativo.
-- **Verificador:** 3 reintentos. V05 se corrigió del todo. En V04 y V08 la segunda versión mejoró, pero quedaron cifras sin cita (correctas, pero sin enlace a su fuente). Ninguna respuesta tiene números sin respaldo, así que ninguna lleva el aviso «Atención…».
+- **Latencia:** media de 6,5 s y máxima de 14,1 s (V03). En la validación nocturna, con el razonamiento activado en las comparaciones, la media fue de 7,8 s y la máxima de 33,1 s (V12). Ninguna pregunta pasa de 20 s.
+- **Coste:** 0,035 $ las 25 preguntas (0,0014 $ por pregunta). Sube respecto a las 17 preguntas anteriores (0,017 $) porque son más preguntas y el catálogo del router es mayor (10.4).
+- **Tipo detectado:** 20 de 22 aciertos en las preguntas con tipo esperado (sin contar V14–V17). V05 y V23 salen como mixtas: el router añade a la serie los textos (V23) o las cifras (V05), lo cual es razonable y acaba bien.
+- **Abstención:** V14, V15 y V16 se abstienen; V17 responde la parte que tiene datos (2013) y declara la que no (1933). **V11 se responde**, pero de forma parcial (ver 10.3).
+- **Verificador:** 8 reintentos. Seis se corrigieron del todo. En V23 quedó una cifra sin cita, correcta. En V08 el modelo escribió que la zona euro «se mantuvo en torno a los 32.000–33.000 dólares», una aproximación que no está en las evidencias: el verificador no la dejó pasar y la respuesta lleva el aviso visible «Atención: las siguientes cifras no se han podido verificar en las fuentes: 32.000, 33.000». Es el comportamiento buscado.
+- **Temas nuevos (V18–V25):** las ocho se responden con 3–5 fuentes, en 5–13 s. Citan los artículos añadidos (Pactos de la Moncloa, Plan de Estabilización, NEP, Economía de la Unión Soviética, Aumento de la inflación de 2021–2023) y las series nuevas: el desempleo del NBER de 1930–1941 (V23), el precio del WTI (V05 y V24) y el desempleo del WEO (V04, V03).
+- **Varias fuentes de la misma magnitud:** V04 compara la serie de la OIT con la del WEO y declara la única diferencia (2008: 11,3 % frente a 11,2 %); V23 explica que el 25 % de 1932 que da la Wikipedia no es la media anual del NBER (22,7 %) y que no deben mezclarse.
+
+La ejecución anterior de las 17 preguntas (2026-12-16, antes de la ampliación) dio una media de 6,5 s, una máxima de 18,2 s y 0,017 $; su detalle está en el `.xlsx` de esa fecha.
 
 ### 10.2 Las tres respuestas pedidas
 
-**V03. ¿Qué diferencias existen entre las crisis de 1929 y 2008?** Trata las dos crisis por separado: para 1929, la difusión de la crisis y los exportadores de materias primas que abandonaron el patrón oro [WIKI_GRAN_DEPRESION], su globalización en 1931 [P01], la respuesta basada en estimular la demanda [WIKI_CRAC_DEL_29] y el punto álgido de 1932–1933 [WIKI_NEW_DEAL]; para 2008, el origen hipotecario y el contagio financiero, el paso a la economía real, la respuesta internacional de octubre de 2008, las causas (crédito fácil, préstamos de alto riesgo) y el crecimiento del PIB de EE. UU. de 2007 a 2010. Termina con una síntesis y con lo que no se puede responder (no hay series anuales de PIB ni de desempleo de EE. UU. para 1928–1934). En la ejecución de las 21:07, V03 incluyó además la caída del 32,7 % del PIB real por habitante de EE. UU. entre 1929 y 1933 (Maddison) y el desempleo de 2007–2010.
+**V03. ¿Qué diferencias existen entre las crisis de 1929 y 2008?** Un apartado por crisis y una síntesis, como pide el guion de 7.9. Para 1929: los exportadores de materias primas que abandonaron el patrón oro [WIKI_GRAN_DEPRESION], la política monetaria restrictiva de entreguerras y el desempleo de EE. UU. del NBER, del 5,9 % en 1930 al 22,7 % en 1932 y el 23,4 % en 1933 (serie nueva de FRED; antes no había desempleo de esos años). Para 2008: el origen hipotecario y el contagio al sistema financiero, la respuesta internacional de octubre de 2008 y el PIB y el desempleo de EE. UU. del WEO (−2,6 % en 2009; paro del 9,3 %). Declara lo que falta (el PIB anual de EE. UU. de 1928–1933 en FRED y el Banco Mundial). **Defectos:** dos de las evidencias de política son poco adecuadas: la política restrictiva de 1929 se cita de «Milagro económico alemán» y la intervención del Estado en 2008, de un apartado de «Crac del 29» sobre el keynesianismo. Las frases son fieles a su fuente, pero la fuente no trata de esa crisis. Es un efecto de la ampliación: hay más artículos generales que compiten en la búsqueda (10.3). Además, escribía «creció un −2,6 %», que ahora corrige la limpieza (7.5), y supera el límite de palabras (454).
 
-**V04. ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?** Usa la serie de la OIT del Banco Mundial, con todas las cifras en «% de la población activa», redondeadas a un decimal, desde el 11,3 % de 2008 hasta el máximo del 26,1 % en 2013 y el 22,1 % de 2015, con una sola fuente citada. Defectos: «En 2008, 11,3 % de la población activa [1] era la cifra de partida» (resto de una línea de datos reformulada en una frase que el modelo había empezado de otra manera), una cifra sin cita (21,4 %) y un cálculo propio no verificado («casi el doble del nivel de 2008»).
+**V04. ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?** Serie de la OIT del Banco Mundial, con todas las cifras en «% de la población activa»: del 11,3 % de 2008 al 17,9 % de 2009, el máximo del 26,1 % en 2013 y el 22,1 % de 2015. Añade que el WEO coincide salvo en 2008 (11,2 %) y cita las dos fuentes. El reintento añadió la cita que faltaba a 17,9 %. Ya no aparece el cálculo propio de la ejecución anterior («casi el doble»).
 
-**V05. ¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?** Explica el mecanismo (el encarecimiento del crudo eleva los costes y las empresas suben los precios: la estanflación), el origen de la segunda crisis (revolución iraní y guerra Irán-Irak; el petróleo se multiplica por 2,7 entre 1978 y 1981) y el efecto del control de precios en EE. UU., con la inflación de EE. UU. de 1973 a 1982 (del 6,2 % al máximo del 13,5 % en 1980). Defecto: copia una frase entera de la Wikipedia («El extraordinario aumento del precio de este recurso…») en lugar de parafrasearla.
+**V05. ¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?** Explica el mecanismo (el encarecimiento del crudo eleva los costes y los precios), el origen de las dos crisis (embargo árabe y decisión de la OPEP en 1973, revolución iraní en 1979) y lo acompaña de dos series de EE. UU.: el precio del WTI (de 3,87 a 10,37 dólares por barril entre 1973 y 1974, y de 22,40 a 37,38 entre 1979 y 1980; serie nueva) y la inflación (del 6,2 % al 11,1 %, y del 11,3 % al 13,5 %, el máximo de la serie). Defecto: sigue copiando una frase entera de la Wikipedia («el extraordinario aumento del precio de este recurso…»).
 
 Las respuestas completas están en el `.txt` de la ejecución.
 
@@ -883,15 +1065,32 @@ Las respuestas completas están en el `.txt` de la ejecución.
 
 | Tipo de error | Dónde | Causa | Qué lo mitiga |
 |---|---|---|---|
-| Falso negativo (abstención sin motivo) | V11 (una de cada tres ejecuciones) | La consulta del router varía y a veces no recupera los textos sobre los motivos del euro | Ninguna capa; queda como limitación (sección 11) |
-| Copias literales de frases de texto | V03, V05 | Las citas nativas tienden a ser literales | Regla 4 del prompt; la limpieza solo quita las que repiten la frase anterior |
-| Cifras sin cita | V04, V08 | El modelo pone la cifra en su frase y cita solo algunas | Reintento del verificador; quedan como alerta |
-| Cálculos propios sin números | V04 («casi el doble») | El modelo compara por su cuenta | Regla 6; el verificador no lo detecta |
-| Extensión por encima del límite | V03 (430), V01 (381), V07 (365) | El modelo no cuenta palabras con precisión | Regla 12; sin control en código |
-| Tipo detectado distinto del esperado | V05 (mixta), V14 (cuantitativa) | El router añade una parte numérica razonable / Andorra no está en el catálogo | Ambos acaban bien: V05 responde y V14 se abstiene |
-| Variabilidad entre ejecuciones | Todas | Sin temperatura, las consultas del router, las evidencias y la redacción cambian | Comparaciones con las 17 preguntas; dos ejecuciones de la configuración final |
+| Respuesta parcial por recuperación | V11 | La búsqueda no trae P11 (*One market, one money*), que es el documento que explica los motivos del euro; la respuesta da el contexto y declara que no puede explicar los motivos | Ninguna capa; es un fallo seguro (no inventa). Queda como limitación (sección 11) |
+| Evidencia poco adecuada pero citada con fidelidad | V03 (política de 1929 y de 2008) | Con 59 artículos más, los artículos generales (keynesianismo, milagro alemán) compiten con los específicos | La cuota por elemento de las comparaciones (6.7) no lo evita; un reordenador lo mejoraría (sección 11) |
+| Aproximaciones sin respaldo | V08 («32.000–33.000») | El modelo resume una serie con un intervalo redondo | El verificador lo detecta, el reintento no lo corrige y la respuesta lleva el aviso visible |
+| Copias literales de frases de texto | V03, V05, V11 (frase en inglés de D4) | Las citas nativas tienden a ser literales | Regla 4 del prompt; la limpieza solo quita las que repiten la frase anterior |
+| Cifras sin cita | V23 (una cifra) | El modelo pone la cifra en su frase y cita solo algunas | Reintento del verificador; queda como alerta |
+| Restos de las líneas de datos | V08 («llegó a 2007: 33.664 dólares…») | El modelo pega la línea de datos dentro de su frase | La reformulación de 7.5 no cubre este caso |
+| Extensión por encima del límite | V03 (454), V05 (417), V23 (370) | El modelo no cuenta palabras con precisión | Regla 12 y guion breve (7.9); sin control en código |
+| Tipo detectado distinto del esperado | V05 y V23 (mixta), V14 (cuantitativa) | El router añade una parte razonable / Andorra no está en el catálogo | Las tres acaban bien |
+| Variabilidad entre ejecuciones | Todas | Sin temperatura, las consultas del router, las evidencias y la redacción cambian | Comparaciones con varias ejecuciones (7.8, 7.9) |
 
 **Pendiente:** puntuar a mano corrección, fidelidad y completitud (columnas 0–2 del Excel).
+
+### 10.4 Tamaño del router tras la ampliación
+
+El catálogo que va en el prompt del router se genera desde la base (8.2), así que crece con ella. El pipeline lo midió antes y después de la ampliación, con las mismas preguntas (`pruebas/medir_corpus.py`, sin contar la primera llamada, que escribe la caché):
+
+| | Antes | Después |
+|---|---:|---:|
+| Indicadores / ámbitos | 14 / 23 | 31 / 227 |
+| Caracteres del catálogo | 6.614 | 49.643 |
+| Tokens de entrada por llamada (media) | 7.707 | 33.813 |
+| Latencia mediana del router | 1,611 s | **1,753 s** |
+| Latencia media del router | 1,63 s | 1,91 s |
+| Primera llamada (escribe la caché) | 2,68 s | 3,20 s |
+
+**El prompt se multiplica por 4,4 y la latencia mediana solo sube 0,14 s.** El prompt del sistema se marca para la caché de la API (7.2) y no cambia entre preguntas: desde la segunda pregunta, casi todo se lee de la caché, que el modelo no tiene que volver a procesar, y la lectura cuesta una décima parte del precio de entrada. Por eso **no se compacta el catálogo**. Las alternativas (quitar los alias, agrupar los 201 países, o una búsqueda previa de ámbitos que solo enviara los candidatos) ahorrarían como mucho unas décimas de segundo y añadirían un paso que puede equivocarse: si un país no llega al router, la pregunta se responde como si no hubiera datos. Con el catálogo entero, el router ve todo lo que hay y el código sigue validando cada id (8.2). Si la base volviera a crecer mucho, la primera medida sería esa búsqueda previa de ámbitos.
 
 ## 11. Limitaciones y mejoras
 
@@ -901,24 +1100,31 @@ Las respuestas completas están en el `.txt` de la ejecución.
 - **La inflación mundial del Banco Mundial es una mediana.** El agregado WLD de FP.CPI.TOTL.ZG es la mediana de las tasas de los países, no una media ponderada por el tamaño de las economías, y empieza en 1981. Se debe decir así en la respuesta.
 - **Maddison: años sueltos para el mundo y fin en 2022.** El agregado mundial solo tiene dato en 1900, 1920, 1940, cada diez años entre 1950 y 2010, y anual desde 2015. Por eso no se puede calcular la caída del PIB mundial en la Gran Depresión año a año, y Maddison no tiene datos de 2023 en adelante.
 - **FRED excluye los años incompletos.** La media anual solo se calcula con todas las observaciones del año. En esta descarga falta 2025 en el desempleo y el IPC de EE. UU., porque falta el dato de octubre.
-- **Deuda pública.** La de las administraciones públicas (Eurostat) empieza en 1995 y solo existe para países europeos. Antes de 1995, o fuera de Europa, solo queda la deuda del gobierno central del Banco Mundial, con muchos huecos.
+- **Deuda pública.** Desde la ampliación hay cuatro fuentes con definiciones distintas: Eurostat (Maastricht, Europa, desde 1995), el WEO (desde 1980), la HPD del FMI (1900–2015, con huecos y fuentes históricas heterogéneas) y el gobierno central del Banco Mundial. Se devuelven todas por separado (8.6), así que una pregunta de deuda puede recibir cifras que no coinciden, y la respuesta tiene que explicar por qué.
+- **WEO: solo años observados.** Se descartan a propósito las estimaciones y proyecciones (3.1). Como el último año observado varía por país, una comparación entre países puede acabar en años distintos. El desempleo del WEO no trae unidad en la API y empieza en 1980.
+- **Desempleo histórico.** Para EE. UU. ya hay desempleo de 1930–1941 (NBER, vía FRED) y desde 1948 (UNRATE); para el resto de países, el WEO empieza en 1980 y el Banco Mundial en 1991. No hay desempleo de España anterior a 1980.
 
 ### Corpus de textos
 
+- **Los bloques de la ampliación (H10–H17) solo tienen Wikipedia.** Son 59 artículos de calidad desigual, sin documentos institucionales, académicos ni primarios. Sirven para que la demo no se quede sin respuesta ante una pregunta sorpresa sobre España, la URSS o Asia, pero sus respuestas se apoyan en una única fuente secundaria. La mejora sería añadir, por bloque, un informe institucional (por ejemplo, del Banco de España para H10) y un texto primario.
+- **Más artículos generales compiten en la búsqueda.** Con 84 artículos, los generales (keynesianismo, neoliberalismo, Historia económica de España) aparecen a veces en lugar de los específicos: en V03, la política de 1929 se cita de «Milagro económico alemán» (10.3). La cita es fiel, pero la fuente no es la mejor. Un reordenador (*cross-encoder*) sobre los candidatos lo mejoraría.
 - **Poca Wikipedia en H4 y H9.** «Crisis del petróleo de 1979» tiene 325 palabras y «Recesión por la pandemia de COVID-19», 647. En esos hitos el peso recae sobre los documentos institucionales (P06, P07, P16 y P17) y sobre D6.
 - **H5 (crisis de la deuda latinoamericana) no tiene ningún texto primario.** Solo cuenta con dos artículos de Wikipedia y dos documentos institucionales (P08, de la CEPAL, y P09, de la FDIC), escritos años después. Las respuestas sobre H5 no podrán citar la voz de los protagonistas (por ejemplo, el anuncio de la moratoria mexicana de 1982 o el Plan Brady de 1989).
 - **H1 se ha reforzado, pero sigue siendo corto.** Tiene P01 (que trata sobre todo de 1931), el texto de Keynes (D7) y la conferencia de Eichengreen (P18). Eichengreen y Temin (1997, NBER WP 6060) se descartó porque la única copia accesible es un escaneo con el OCR dañado.
-- **Notas al pie y bibliografías en los PDF.** pypdf extrae las notas al pie al principio de cada página (P18, documentos de la Fed), así que algunos fragmentos mezclan texto y notas. Los PDF que se indexan completos incluyen su bibliografía. Además, quedan 5 fragmentos de menos de 6 palabras (una URL suelta, «[cita requerida]» o una frase incompleta) de 8.956.
-- **Sesgo de idioma en la búsqueda.** Con preguntas en español, el modelo actual tiende a preferir los fragmentos de Wikipedia en español frente a los documentos en inglés del mismo tema (sección 5.6). La búsqueda bilingüe y la diversificación por fuente lo reducen, pero no lo eliminan: en V05 siguen sin aparecer P06 y P07, y en V11 no aparece P11 (sección 6.6). Una mejora posible es un modelo de embeddings multilingüe más grande o un reordenador (*cross-encoder*) sobre los candidatos.
+- **Notas al pie y bibliografías en los PDF.** pypdf extrae las notas al pie al principio de cada página (P18, documentos de la Fed), así que algunos fragmentos mezclan texto y notas. Los PDF que se indexan completos incluyen su bibliografía. Además, quedan algunos fragmentos de muy pocas palabras (una URL suelta, «[cita requerida]» o una frase incompleta; el mínimo es de 1 palabra entre 14.341).
+- **Sesgo de idioma en la búsqueda.** Con preguntas en español, el modelo actual tiende a preferir los fragmentos de Wikipedia en español frente a los documentos en inglés del mismo tema (sección 5.7). La búsqueda bilingüe y la diversificación por fuente lo reducen, pero no lo eliminan: en V05 siguen sin aparecer P06 y P07, y en V11 no aparece P11 (sección 6.6). Una mejora posible es un modelo de embeddings multilingüe más grande o un reordenador (*cross-encoder*) sobre los candidatos.
 - **Pocas fuentes en algunos temas.** Con un máximo de dos fragmentos por documento, V10 recibe 5 evidencias y V07, 4, porque el corpus solo tiene tres y dos fuentes sobre esos temas (sección 6.3).
+- **Respuestas parciales cuando falla la recuperación.** V11 no recibe P11 y responde solo el contexto del euro, declarando que no puede explicar los motivos (10.3). No inventa, pero la respuesta es pobre.
 - **Umbral de abstención calibrado con 17 preguntas.** Se eligió 0,60 en lugar del 0,68 que proponía la calibración, para dejar margen a preguntas nuevas (sección 6.4). Habrá que revisarlo con el conjunto de evaluación completo.
 - **Copias literales de frases de texto.** El código reformula las líneas de datos copiadas y quita las copias que repiten la frase anterior (7.5), pero las frases de texto copiadas que añaden algo se mantienen, a veces en inglés (V03, V05).
-- **Cifras sin cita.** El verificador las detecta y pide regenerar una vez (7.6). Si persisten, quedan como alerta (V04, V08). Una mejora posible es que el código cite por su cuenta las cifras que coinciden exactamente con un valor de DuckDB.
+- **Cifras sin cita y aproximaciones.** El verificador las detecta y pide regenerar una vez (7.6). Si persisten, quedan como alerta (V23) o, si son números sin respaldo, con un aviso visible (V08: «32.000–33.000»). Una mejora posible es que el código cite por su cuenta las cifras que coinciden exactamente con un valor de DuckDB.
 - **Cálculos propios sin números.** «Casi el doble» o «muy superior» no contienen números y el verificador no los detecta (7.7).
-- **Extensión.** El límite de palabras está en el prompt y el modelo lo supera en las comparaciones (V03: 430 palabras frente a 350). No se controla en código.
+- **Extensión.** El límite de palabras está en el prompt y el modelo lo supera en las comparaciones (V03: 454 palabras frente a 350, aun con el guion breve de 7.9). No se controla en código.
 - **Variabilidad entre ejecuciones.** Sin temperatura, el tipo detectado, las consultas del router, las evidencias y la redacción cambian de una ejecución a otra (7.7). En una de tres ejecuciones, V11 se abstuvo sin motivo (10.3). La evaluación debería repetir cada pregunta varias veces.
-- **Latencia máxima.** La media está por debajo de 8 s, pero las comparaciones con razonamiento tardan entre 14 y 18 s (7.8), y la latencia absoluta de la API varía mucho de una hora a otra.
-- **Series históricas.** Para 1929 solo están el PIB por habitante y la población de Maddison: no hay desempleo de España antes de 1991, ni crecimiento del PIB anual antes de 1960/1961 en el Banco Mundial.
+- **Latencia máxima y anomalía de la API.** La media es de 6,5 s y la máxima, de 14,1 s (10.1). Aun así, con el razonamiento desactivado, Haiku 5.5 devolvió un bloque de razonamiento en unas 3 de 23 llamadas medidas, que añade unos 10 s (7.9): una comparación puede llegar a 25 s de vez en cuando. La latencia absoluta de la API también varía mucho de una hora a otra.
+- **Tamaño del router.** El catálogo ocupa unos 33.800 tokens (10.4). Gracias a la caché no afecta a la latencia, pero cada pregunta lo envía entero, y la caché caduca a los pocos minutos sin uso: la primera pregunta tras una pausa tarda alrededor de 1,5 s más. Si la base creciera mucho más, habría que enviar solo los ámbitos candidatos.
+- **Un proceso sobre el índice.** Con el servidor en marcha, abrir el índice desde otro proceso bloquea la búsqueda (9.3). La interfaz atiende además una sola pregunta cada vez (candado), lo que basta para una demo pero no para varios usuarios.
+- **Series históricas.** Para 1929 están el PIB por habitante y la población de Maddison, la deuda de la HPD y, solo para EE. UU., el desempleo del NBER y el IPC de FRED. No hay crecimiento del PIB anual antes de 1960/1961 en el Banco Mundial ni de 1980 en el WEO.
 - **Idioma.** La mayoría de los PDF y todos los discursos están en inglés, mientras que las preguntas serán en español. El modelo de embeddings tendrá que ser multilingüe (sección 5).
 - **Licencias.** Ocho PDF no tienen licencia abierta y no están en el repositorio. Quien clone el proyecto debe descargarlos con `descargar_documentos.py`, y las URL pueden dejar de funcionar.
 
@@ -970,3 +1176,13 @@ Las respuestas completas están en el `.txt` de la ejecución.
 | 2026-12-16 | **Frases de cálculo en positivo y legibles** («En 2019, Mundo tuvo 1,4 puntos porcentuales menos que…»). | «2019: Mundo, −1,4 puntos…». | El modelo copia a menudo la línea del cálculo; si ya es una frase natural, la copia se lee bien y no hay doble negación. |
 | 2026-12-16 | **Limpieza de copias literales al montar el texto**: quitar las que repiten la frase anterior y reformular las líneas de datos copiadas con una plantilla. | Aceptar la repetición; pedirlo solo en el prompt. | El prompt no basta, y prohibir con más fuerza la repetición hacía que el modelo dejara de citar. La limpieza no cambia ninguna cifra, el texto literal sigue en la lista de fuentes y el verificador usa la respuesta original (7.5). |
 | 2026-12-16 | **Verificador con un reintento**: si hay números sin respaldo (y también cifras sin cita, `reintentar_si_cifras_sin_cita`), se regenera una vez indicando qué cifras fallan; si persisten números sin respaldo, aviso visible. | Solo alertar; reintentar varias veces. | Un reintento corrige la mayoría de los casos (V13 «2021», V08 «5,9») con un coste acotado. La extensión a cifras sin cita va más allá de lo pedido y se puede desactivar. El aviso garantiza que una cifra no verificada nunca se muestra sin advertencia (7.6). |
+| 2026-12-16 | **FMI por su API SDMX 2.1** (`api.imf.org`), leyendo el XML con la biblioteca estándar; listas de códigos para los nombres en español y las unidades. | Descargar el archivo completo del WEO desde la web; usar una biblioteca SDMX de terceros. | La web del FMI bloquea las descargas automáticas (403) y el archivo completo del WEO ya no existe (404). La API es la vía oficial y no pide clave. El XML se guarda tal cual en los brutos, como las demás fuentes. Leerlo con `xml.etree` evita una dependencia más y es fácil de explicar. |
+| 2026-12-16 | **Del WEO solo se cargan los años observados** (hasta `LATEST_ACTUAL_ANNUAL_DATA` de cada serie), las series sin ese atributo se descartan y una comprobación hace fallar la carga si entra cualquier año posterior. | Cargar la serie entera y marcar las proyecciones; cortar en un año fijo para todos los países. | El enunciado prohíbe presentar predicciones como datos, y el WEO mezcla en la misma serie datos, estimaciones y proyecciones. Marcar no basta: una cifra marcada puede llegar igualmente al LLM. Un año fijo de corte sería erróneo, porque cada país tiene un último año observado distinto. La comprobación convierte la regla en una garantía verificable (0 observaciones posteriores). |
+| 2026-12-17 | **Ampliar Wikipedia con ocho bloques temáticos (H10–H17, 59 artículos)** para la demo con preguntas sorpresa. | Quedarse en los nueve hitos del anexo 2; añadir documentos institucionales en lugar de Wikipedia. | En una demo en directo, las preguntas sobre España, la URSS o Asia acababan en abstención por falta de textos. Wikipedia en español se descarga y se cita de forma reproducible (revisión fija) y con licencia abierta. Los documentos institucionales serían mejores, pero cada uno exige revisar su licencia, sus páginas y su limpieza; quedan como mejora (sección 11). |
+| 2026-12-17 | **No compactar el catálogo del router** pese a pasar de 7.700 a 33.800 tokens. | Quitar alias; agrupar países; búsqueda previa de ámbitos candidatos. | Con la caché del prompt, la latencia mediana del router solo pasa de 1,61 a 1,75 s (10.4). Compactar ahorraría décimas de segundo y añadiría un paso que puede dejar fuera un país que sí tiene datos. |
+| 2026-12-17 | **Comparaciones sin razonamiento y con un guion breve en el mensaje** (un apartado de dos o tres frases por elemento con causas, política y consecuencias, una síntesis y 350 palabras como máximo). Revisa la decisión de razonamiento adaptativo en `comparar`. | Mantener el razonamiento (V03: 36,4 s de media); quitarlo sin guion (12,5 s, pero solo 2 de 4 respuestas completas); guion largo (24,2 s, 550 palabras). | El razonamiento era el 70 % de los tokens de salida de V03. El guion da al modelo la estructura que antes deducía razonando. V03 baja a 15,1 s de media (mediana 14,2) y trata las dos crisis completas en 5 de 5 ejecuciones (7.9). |
+| 2026-12-17 | **Propósito propio `revisar` para el reintento del verificador**, sin razonamiento. | Que el reintento herede la configuración de la llamada que corrige. | Corregir consiste en añadir citas o quitar una cifra; con razonamiento, el reintento de una comparación costaba otros 15–20 s. Con su propia configuración en `config.yaml`, el coste del reintento queda visible y ajustable. |
+| 2026-12-17 | **Id de pregunta en el registro de auditoría** (variable de contexto fijada por el asistente y escrita por `llm.py` en cada llamada). | Guardar aparte las llamadas de cada pregunta; buscarlas por la hora. | Con el id, la interfaz enseña exactamente las llamadas de una pregunta (router, redacción y reintento) leyendo el mismo registro que ya existía, sin una segunda copia que pueda desincronizarse. La variable de contexto evita pasar el id por todas las funciones. |
+| 2026-12-17 | **Interfaz web propia: FastAPI + SSE + HTML/CSS/JS sin frameworks**, con Chart.js copiado en local. | Streamlit; Gradio; una SPA con React; WebSocket. | Streamlit y Gradio no permiten la interacción fina que enseña la trazabilidad (tarjetas sobre las citas, resaltado en el panel, modal con el mensaje exacto) ni controlar el diseño para proyectar. Una SPA exigiría Node y un paso de compilación. SSE basta porque el flujo va en un solo sentido, y es HTTP normal. Sin CDN, la página funciona sin internet salvo la llamada a la API de Claude, que cumple la regla de no llamar a otras APIs al responder (sección 9). |
+| 2026-12-17 | **La interfaz envuelve `Asistente.responder()` con un parámetro opcional `progreso`**, sin duplicar lógica. | Reescribir el flujo en el servidor; consultar el estado del asistente por sondeo. | La consola, la validación y la web responden con la misma función, así que lo que se enseña en clase es lo que se ha evaluado. El parámetro es opcional y la consola no lo usa. |
+| 2026-12-17 | **Las suposiciones solo se muestran aparte** (regla 8 y `quitar_suposiciones()`) y **la limpieza corrige las tasas negativas con verbo de aumento y la preposición suelta delante de una cifra** (`tasas_negativas()`, `contracciones()`). Revisa la regla 8 anterior («una sola frase al principio»). | Mantener la frase de suposiciones en el texto; pedirlo solo en el prompt. | Con el recuadro de supuestos de la interfaz, la frase inicial los repetía. «Creció un −2,6 %» y «llegó a el 19,9 %» aparecían pese al prompt. Las correcciones son reglas fijas sobre el texto, no cambian ninguna cifra y no afectan al verificador, que trabaja sobre la respuesta original (7.5). |

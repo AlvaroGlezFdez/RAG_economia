@@ -1,0 +1,1717 @@
+V03 · ejecución 1
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma Estados Unidos como referencia para ambas crisis, y para 2008 se usan el crecimiento del
+   PIB y el desempleo de 2007-2010.
+
+   **Crisis de 1929**
+
+   La Gran Depresión comenzó alrededor de 1929 en la mayoría de los países y se extendió hasta
+   finales de los años treinta [1], y es considerada la más larga y profunda del siglo XX. Comenzó
+   el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York, hundiendo a esta para
+   expandirse progresivamente por todos los sectores económicos [2]. En cuanto al empleo, en Estados
+   Unidos el paro subió hasta niveles muy altos: en 1933 la tasa de desempleo alcanzó el 23,4 % de
+   la población activa [3], y en 1937 se situó en el 12,2 % de la población activa [3].
+
+   En cuanto a las respuestas, las primeras soluciones que adoptan casi todos los países ante la
+   crisis fue la adopción de típicas recetas del liberalismo clásico, como la reducción del gasto
+   público y la restricción de los créditos [4]. Después, se viró hacia políticas económicas
+   keynesianas expansivas con el objetivo de controlar el ciclo económico y evitar el desempleo
+   masivo [5].
+
+   **Crisis de 2008**
+
+   La crisis tuvo su origen en la hipoteca. Sus repercusiones comenzaron a manifestarse de manera
+   extremadamente grave desde inicios de 2008, contagiándose primero al sistema financiero
+   estadounidense, y después al internacional, con una profunda crisis de liquidez [6]. Los efectos
+   de la crisis financiera se contagian a la economía real, y Estados Unidos entra en una posible
+   recesión económica [7]. Respecto a la producción, en 2009 el PIB de Estados Unidos cayó un 2,6 %
+   de variación anual [8], y en el empleo, el desempleo llegó al 9,3 % de la población activa en
+   2009 [9].
+
+   **Síntesis de diferencias**
+
+   Ambas crisis partieron del sistema financiero estadounidense, pero difieren en alcance y en el
+   tipo de respuesta. La de 1929 fue más prolongada y afectó a más países, y en sus primeros años la
+   respuesta fue de corte liberal, mientras que en 2008 las medidas se orientaron hacia la
+   estabilidad del sistema financiero, como las acciones para restablecer la confianza tras la
+   espiral de quiebras en el sector bancario [10]. Las cifras de desempleo de 2008-2010 son también
+   muy inferiores a los niveles máximos de 1933.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   Las series de desempleo y PIB real para 1929-1941 en Estados Unidos no tienen datos anteriores a
+   1947 en el caso del PIB real ni anteriores a 1948 en algunas series de desempleo, por lo que no
+   es posible comparar directamente la caída del PIB de 1929-1933 con la de 2008-2009.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [2] [WIKI_NEW_DEAL] New Deal › Orígenes del New Deal › La Gran Depresión y el Crac del 29
+     https://es.wikipedia.org/w/index.php?title=New_Deal&oldid=173554368
+     «La Gran Depresión, considerada una de las crisis económicas más grandes del siglo XX, comenzó
+     el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York, hundiendo a esta para
+     expandirse progresivamente por todos los sectores económicos y posteriormente por la totalidad
+     de los países industrializados, con la excepción de la Unión Soviética de Iósif Stalin.»
+ [3] Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+     «Estados Unidos, 1933: 23,4 % de la población activa»
+     «Estados Unidos, 1937: 12,2 % de la población activa»
+ [4] [WIKI_CRAC_DEL_29] Crac del 29 › Salida de la crisis
+     https://es.wikipedia.org/w/index.php?title=Crac_del_29&oldid=176233243
+     «En la década de los 30 los países ensayaron distintas formas para salir de la depresión
+     económica: Liberalismo económico clásico ensayado por los países democráticos en el primer
+     momento de la crisis (Gran Bretaña, Francia, EE. UU.). Las primeras soluciones que adoptan casi
+     todos los países ante la crisis fue la adopción de típicas recetas del liberalismo clásico.
+     Reducción del gasto público. Restricción de los créditos.»
+ [5] [WIKI_MILAGRO_ECONOMICO_ALEMAN] Milagro económico alemán › Resultados
+     https://es.wikipedia.org/w/index.php?title=Milagro_econ%C3%B3mico_alem%C3%A1n&oldid=173025469
+     «Los problemas del período de depresión económica de entreguerras en Europa Occidental y en los
+     Estados Unidos fueron por una política monetaria restrictiva. Ya en la posguerra se viró hacia
+     políticas económicas keynesianas expansivas con el objetivo de controlar el ciclo económico y
+     evitar el desempleo masivo. A finales de la década de 1950 el crecimiento experimentó un fuerte
+     impulso, ayudado por el crecimiento de las exportaciones durante esa década.»
+ [6] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Evolución
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «Las repercusiones de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente
+     grave desde inicios de 2008, contagiándose primero al sistema financiero estadounidense, y
+     después al internacional, teniendo como consecuencia una profunda crisis de liquidez, y
+     causando, indirectamente, otros fenómenos económicos, como una crisis alimentaria global,
+     diferentes derrumbes bursátiles (como la crisis bursátil de enero de 2008 y la crisis bursátil
+     mundial de octubre de 2008) y, en conjunto,»
+ [7] [WIKI_CRISIS_DE_LAS_HIPOTECAS_SUBPRIME] Crisis de las hipotecas subprime › La extensión del problema: agosto de 2007 › 2008 y el plan de rescate
+     https://es.wikipedia.org/w/index.php?title=Crisis_de_las_hipotecas_subprime&oldid=176338462
+     «Lejos de amainar, los efectos de la crisis financiera se contagian a la economía real,
+     entrando Estados Unidos en una posible recesión económica, lo que obliga a tomar medidas que no
+     logran evitar la caída de la bolsa. a lo que se une la pérdida de beneficios de los principales
+     bancos del mundo.»
+ [8] Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 2009: -2,6 % de variación anual»
+ [9] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 2009: 9,3 % de la población activa»
+ [10] [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Política económica de los gobiernos de Zapatero (2008-2011) › Derrumbe de los mercados financieros (octubre de 2008)
+     https://es.wikipedia.org/w/index.php?title=Crisis_econ%C3%B3mica_espa%C3%B1ola_%282008-2014%29&oldid=176428618
+     «A principios de octubre de 2008, se presentan acciones a escala internacional para restablecer
+     la confianza tras la espiral de quiebras en el sector bancario (Fortis, Dexia, Hypo Real Estate
+     Bank, etc.).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve Bank of St. Louis (FRED))
+   [M0892AUSM156SNBR.MEDIA_ANUAL·USA·FRED_M0892AUSM156SNBR] (valores; router)
+           ámbito  año     valor
+   Estados Unidos 1930  5,904167
+   Estados Unidos 1931   14,1975
+   Estados Unidos 1932   22,7225
+   Estados Unidos 1933    23,385
+   Estados Unidos 1934 19,063333
+   Estados Unidos 1935 17,580833
+   Estados Unidos 1936 14,238333
+   Estados Unidos 1937   12,1625
+   Estados Unidos 1938 18,419167
+   Estados Unidos 1939 16,346667
+   Estados Unidos 1940 14,024167
+   Estados Unidos 1941  6,001667
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-17
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+   Aviso: Sin datos para Estados Unidos antes de 1930 (la serie empieza en 1930).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA', 1929, 1941]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA']
+
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·USA·BM_SL.UEM.TOTL.ZS] (valores; router)
+           ámbito  año valor
+   Estados Unidos 2007 4,622
+   Estados Unidos 2008 5,784
+   Estados Unidos 2009 9,254
+   Estados Unidos 2010 9,633
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'USA']
+
+ Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.NGDP_RPCH·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año     valor
+   Estados Unidos 2007  2,003876
+   Estados Unidos 2008  0,113647
+   Estados Unidos 2009 -2,576498
+   Estados Unidos 2010  2,695251
+   Unidad: % de variación anual (en la fuente: Percent) | Año base: no aplica | Precios: real
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.NGDP_RPCH', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.NGDP_RPCH', 'USA']
+
+ Unemployment rate (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.LUR·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Unemployment rate (sin atributo UNIT en la API; STATISTICAL_MEASURES = RT)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.LUR', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.LUR', 'USA']
+
+ Unemployment Rate (media anual) — Estados Unidos, periodo consultado 2007–2010 (Federal Reserve Bank of St. Louis (FRED))
+   [UNRATE.MEDIA_ANUAL·USA·FRED_UNRATE] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['UNRATE.MEDIA_ANUAL', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['UNRATE.MEDIA_ANUAL', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 4 evidencias (mejor similitud 0.811) · Causas y consecuencias de la crisis
+ económica de 1929 (Gran Depresión) | Causes and consequences of the 1929 economic crisis (Great
+ Depression) || Política económica aplicada durante la crisis de 1929 y la Gran Depresión | Economic
+ policy applied during the 1929 crisis and the Great Depression
+ - crisis de 2008: 4 evidencias (mejor similitud 0.790) · Causas y consecuencias de la crisis
+ financiera de 2008 | Causes and consequences of the 2008 financial crisis || Política económica
+ aplicada durante la crisis financiera de 2008 | Economic policy applied during the 2008 financial
+ crisis
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se toma Estados Unidos como referencia para las cifras de ambas crisis, por ser el país de origen
+ de la crisis de 1929 y uno de los epicentros de la de 2008.
+ - Para 1929 se usan la tasa de desempleo y el PIB real de Estados Unidos del periodo 1929-1941 para
+ cubrir la Gran Depresión; para 2008, el crecimiento del PIB y el desempleo de 2007-2010.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Real Gross Domestic Product (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal
+ Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1947 (la serie empieza en
+ 1947).
+ - Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos,
+ periodo consultado 1929–1941 (Banco Mundial (World Development Indicators)): Sin datos para Estados
+ Unidos antes de 1991 (la serie empieza en 1991).
+ - Unemployment rate (FMI) — Estados Unidos, periodo consultado 1929–1941 (Fondo Monetario
+ Internacional): Sin datos para Estados Unidos antes de 1980 (la serie empieza en 1980).
+ - Unemployment Rate (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve
+ Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1948 (la serie empieza en 1948).
+ - Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 2007–2010
+ (Federal Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos después de 1941 (último
+ año disponible: 1941).
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Verificador: reintento (cifras sin cita ['5,9', '23,4', '4,6', '9,3', '9,6']); corregido.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 4.06 s | buscar 0.96 s | sql 0.14 s | generar 10.61 s | total 15.77 s | coste 0.00373 $ | reintentos 1
+
+V03 · ejecución 2
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma la crisis de 1929 como la Gran Depresión en Estados Unidos y se compara con la crisis
+   financiera global de 2008, centrada en Estados Unidos. Para 1929 se usa la tasa de desempleo de
+   EE. UU. de la Gran Depresión (1929-1941) y para 2008 el crecimiento del PIB real de EE. UU.
+   (2007-2010).
+
+   **Crisis de 1929**
+
+   La Gran Depresión fue una gran crisis financiera mundial originada en los Estados Unidos que se
+   prolongó durante la década de 1930 [1]. Comenzó el jueves 24 de octubre de 1929 con el crac de la
+   Bolsa de Nueva York [2], y su impacto se extendió a casi todos los países industrializados. En
+   cuanto a la respuesta, las primeras soluciones que adoptan casi todos los países ante la crisis
+   fue la adopción de típicas recetas del liberalismo clásico [3], con reducción del gasto público y
+   restricción de los créditos. El desempleo en EE. UU. alcanzó el 23,4 % de la población activa en
+   1933 [4].
+
+   **Crisis de 2008**
+
+   La crisis tuvo su origen en el mercado hipotecario. Sus repercusiones comenzaron a manifestarse
+   de manera extremadamente grave desde inicios de 2008, contagiándose primero al sistema financiero
+   estadounidense, y después al internacional [5]. Entre sus causas figuran la globalización de las
+   finanzas, las fáciles condiciones para acceder al crédito entre 2002 y 2008 que incentivaron
+   prácticas de préstamo de alto riesgo [6]. En cuanto a su impacto real, en Estados Unidos el PIB
+   real cayó un 2,6 % en 2009 [7], tras un crecimiento de 0,1 % en 2008 [7].
+
+   **Diferencias principales**
+
+   Ambas crisis partieron de Estados Unidos, pero se diferencian en su origen y en la respuesta. La
+   de 1929 se inició con el hundimiento bursátil y se alargó durante una década con políticas
+   restrictivas, mientras que la de 2008 surgió del crédito hipotecario y se extendió rápidamente a
+   la economía real. Las respuestas también fueron distintas: en la de 1929 dominó la austeridad, y
+   en la posguerra se viró hacia políticas económicas keynesianas expansivas con el objetivo de
+   controlar el ciclo económico y evitar el desempleo masivo [8].
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   No es posible comparar cuantitativamente la caída del producto en 1929 con la de 2008, porque no
+   hay serie de PIB real anual de EE. UU. para el periodo de la Gran Depresión en las fuentes
+   consultadas. Tampoco hay datos de desempleo para EE. UU. en 2008 en las series disponibles, por
+   lo que la comparación del desempleo entre ambas crisis queda incompleta.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «La Gran Depresión, también conocida como la Crisis de 1929, fue una gran crisis financiera
+     mundial originada en los Estados Unidos que se prolongó durante la década de 1930, en los años
+     previos a la Segunda Guerra Mundial. Su duración depende de los países que se analicen, pero en
+     la mayoría comenzó alrededor de 1929 y se extendió hasta finales de los años treinta. Fue la
+     depresión más larga en el tiempo, de mayor profundidad y la que afectó a un mayor número de
+     países en el siglo XX.»
+ [2] [WIKI_NEW_DEAL] New Deal › Orígenes del New Deal › La Gran Depresión y el Crac del 29
+     https://es.wikipedia.org/w/index.php?title=New_Deal&oldid=173554368
+     «La Gran Depresión, considerada una de las crisis económicas más grandes del siglo XX, comenzó
+     el jueves 24 de octubre de 1929 con el crac de la Bolsa de Nueva York, hundiendo a esta para
+     expandirse progresivamente por todos los sectores económicos y posteriormente por la totalidad
+     de los países industrializados, con la excepción de la Unión Soviética de Iósif Stalin.»
+ [3] [WIKI_CRAC_DEL_29] Crac del 29 › Salida de la crisis
+     https://es.wikipedia.org/w/index.php?title=Crac_del_29&oldid=176233243
+     «En la década de los 30 los países ensayaron distintas formas para salir de la depresión
+     económica: Liberalismo económico clásico ensayado por los países democráticos en el primer
+     momento de la crisis (Gran Bretaña, Francia, EE. UU.). Las primeras soluciones que adoptan casi
+     todos los países ante la crisis fue la adopción de típicas recetas del liberalismo clásico.
+     Reducción del gasto público. Restricción de los créditos.»
+ [4] Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+     «Estados Unidos, 1933: 23,4 % de la población activa»
+ [5] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Evolución
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «Las repercusiones de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente
+     grave desde inicios de 2008, contagiándose primero al sistema financiero estadounidense, y
+     después al internacional, teniendo como consecuencia una profunda crisis de liquidez, y
+     causando, indirectamente, otros fenómenos económicos, como una crisis alimentaria global,
+     diferentes derrumbes bursátiles (como la crisis bursátil de enero de 2008 y la crisis bursátil
+     mundial de octubre de 2008) y, en conjunto,»
+ [6] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Causas
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «Entre ellos están la globalización de las finanzas, las fáciles condiciones para acceder al
+     crédito entre 2002 y 2008 que incentivaron prácticas de préstamo de alto riesgo, la Gran
+     Recesión, los desequilibrios en el comercio internacional, la existencia de diferentes burbujas
+     en el sector inmobiliario que durante la crisis fueron pinchadas, la recesión global de
+     2008–2012, la política fiscal elegida en relación con los ingresos y gastos gubernamentales,»
+ [7] Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+     https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+     «Estados Unidos, 2009: -2,6 % de variación anual»
+     «Estados Unidos, 2008: 0,1 % de variación anual»
+ [8] [WIKI_MILAGRO_ECONOMICO_ALEMAN] Milagro económico alemán › Resultados
+     https://es.wikipedia.org/w/index.php?title=Milagro_econ%C3%B3mico_alem%C3%A1n&oldid=173025469
+     «Los problemas del período de depresión económica de entreguerras en Europa Occidental y en los
+     Estados Unidos fueron por una política monetaria restrictiva. Ya en la posguerra se viró hacia
+     políticas económicas keynesianas expansivas con el objetivo de controlar el ciclo económico y
+     evitar el desempleo masivo. A finales de la década de 1950 el crecimiento experimentó un fuerte
+     impulso, ayudado por el crecimiento de las exportaciones durante esa década.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+ Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve Bank of St. Louis (FRED))
+   [M0892AUSM156SNBR.MEDIA_ANUAL·USA·FRED_M0892AUSM156SNBR] (valores; misma magnitud, otra fuente)
+           ámbito  año     valor
+   Estados Unidos 1930  5,904167
+   Estados Unidos 1931   14,1975
+   Estados Unidos 1932   22,7225
+   Estados Unidos 1933    23,385
+   Estados Unidos 1934 19,063333
+   Estados Unidos 1935 17,580833
+   Estados Unidos 1936 14,238333
+   Estados Unidos 1937   12,1625
+   Estados Unidos 1938 18,419167
+   Estados Unidos 1939 16,346667
+   Estados Unidos 1940 14,024167
+   Estados Unidos 1941  6,001667
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-17
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+   Aviso: Sin datos para Estados Unidos antes de 1930 (la serie empieza en 1930).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA', 1929, 1941]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA']
+
+ Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.NGDP_RPCH·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año     valor
+   Estados Unidos 2007  2,003876
+   Estados Unidos 2008  0,113647
+   Estados Unidos 2009 -2,576498
+   Estados Unidos 2010  2,695251
+   Unidad: % de variación anual (en la fuente: Percent) | Año base: no aplica | Precios: real
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.NGDP_RPCH', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.NGDP_RPCH', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 4 evidencias (mejor similitud 0.811) · Causas y consecuencias de la crisis
+ económica de 1929 (Gran Depresión) | Causes and consequences of the 1929 economic crisis (Great
+ Depression) || Política económica aplicada durante la crisis de 1929 y la Gran Depresión | Economic
+ policy applied during the 1929 crisis and the Great Depression
+ - crisis de 2008: 4 evidencias (mejor similitud 0.790) · Causas y consecuencias de la crisis
+ financiera de 2008 | Causes and consequences of the 2008 financial crisis || Política económica
+ aplicada durante la crisis financiera de 2008 | Economic policy applied during the 2008 financial
+ crisis
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se toma la crisis de 1929 como la Gran Depresión en Estados Unidos y se compara con la crisis
+ financiera global de 2008, centrada en Estados Unidos.
+ - Para 1929 se usa la tasa de desempleo de EE. UU. de la Gran Depresión (1929-1941) y para 2008 el
+ crecimiento del PIB real de EE. UU. (2007-2010).
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Los indicadores del catálogo para 1929-1941 solo cubren el desempleo; no hay serie de PIB real
+ anual de EE. UU. en ese periodo más allá de la de 1947 en adelante, por lo que la comparación
+ cuantitativa de la caída del producto en 1929 no está disponible.
+ - Unemployment Rate (media anual) — Estados Unidos, periodo consultado 1929–1941 (Federal Reserve
+ Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1948 (la serie empieza en 1948).
+ - Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos,
+ periodo consultado 1929–1941 (Banco Mundial (World Development Indicators)): Sin datos para Estados
+ Unidos antes de 1991 (la serie empieza en 1991).
+ - Unemployment rate (FMI) — Estados Unidos, periodo consultado 1929–1941 (Fondo Monetario
+ Internacional): Sin datos para Estados Unidos antes de 1980 (la serie empieza en 1980).
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 3.67 s | buscar 0.38 s | sql 0.04 s | generar 4.93 s | total 9.02 s | coste 0.00194 $
+
+V03 · ejecución 3
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma Estados Unidos como referencia de ambas crisis, por ser el origen de las dos. Para 1929
+   se usan el PIB real y el desempleo de la Gran Depresión; para 2008, el crecimiento del PIB real y
+   el desempleo de la OIT.
+
+   **Crisis de 1929**
+
+   Los datos disponibles para la Gran Depresión son escasos. La serie de desempleo de FRED registra
+   en Estados Unidos una tasa del 5,9 % en 1930, que subió al 14,2 % en 1931, al 22,7 % en 1932 y al
+   23,4 % en 1933 [1]. En cuanto a la contracción de la producción, la caída de la renta y de la
+   producción industrial alcanzó su mayor profundidad en 1932 año que marcó el momento de mayor
+   profundidad en el descenso de los indicadores económicos [2]. Además, el punto álgido económico
+   de la crisis se alcanzó en marzo de 1933 [3], según otra referencia.
+
+   **Crisis de 2008**
+
+   La crisis se originó en el sector hipotecario y se extendió a la economía real. Las repercusiones
+   de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente grave desde inicios
+   de 2008, contagiándose primero al sistema financiero estadounidense, y después al internacional
+   [4]. El crecimiento del PIB real de Estados Unidos fue del 2,0 % en 2007, del 0,1 % en 2008 y del
+   -2,6 % en 2009, recuperándose al 2,7 % en 2010 [5]. El desempleo de la OIT pasó del 4,6 % en 2007
+   al 5,8 % en 2008 y al 9,3 % en 2009, llegando al 9,6 % en 2010 [6].
+
+   **Síntesis de las diferencias**
+
+   Ambas crisis arrancaron en el sistema financiero estadounidense y provocaron un fuerte aumento
+   del desempleo. Sin embargo, la magnitud del desempleo en la Gran Depresión fue muy superior, con
+   una tasa que llegó al 23,4 % frente al 9,6 % de 2010. Las series disponibles no permiten comparar
+   ambas crisis con el mismo indicador ni con el mismo periodo, por lo que la comparación del PIB
+   real solo puede hacerse para 2007-2010.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   - Serie del PIB real de Estados Unidos para 1928-1933: no hay datos antes de 1947 en la serie de
+   FRED consultada.
+   - Desempleo de la OIT para 1929-1933: no hay datos antes de 1991 en la serie del Banco Mundial.
+   - Desempleo del FMI para 1929-1933: no hay datos antes de 1980.
+   - Desempleo de FRED para 1929-1933: no hay datos antes de 1948.
+   - Desempleo de FRED para 2007-2010: la serie consultada termina en 1941, por lo que no cubre ese
+   periodo.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1933 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+     «Estados Unidos, 1930: 5,9 % de la población activa; Estados Unidos, 1931: 14,2 % de la
+     población activa; Estados Unidos, 1932: 22,7 % de la población activa; Estados Unidos, 1933:
+     23,4 % de la población activa»
+ [2] [WIKI_GRAN_DEPRESION] Gran Depresión › La difusión de la crisis
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «El siguiente cuadro muestra la caída de la renta y la producción industrial entre el comienzo
+     de la crisis en 1929 y 1932, año que marcó el momento de mayor profundidad en el descenso de
+     los indicadores económicos. A principios de 1931, si bien persistía la deflación y la
+     desocupación era alta, los países más afectados eran los exportadores de materias primas, y
+     varios de ellos debieron abandonar el patrón oro.»
+ [3] [WIKI_NEW_DEAL] New Deal › Los «Cien Primeros Días» › Las reformas estructurales › Una reforma profunda del sistema bancario y monetario
+     https://es.wikipedia.org/w/index.php?title=New_Deal&oldid=173554368
+     «El punto álgido económico de la crisis se alcanzó en marzo de 1933. El historiador Broadus
+     Mitchell anota así que la inmensa mayoría de los indicios indican un empeoramiento de la
+     situación hasta el verano de 1932, que puede considerarse el punto álgido de la crisis, tanto
+     en el plano económico como psicológico.»
+ [4] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Evolución
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «Las repercusiones de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente
+     grave desde inicios de 2008, contagiándose primero al sistema financiero estadounidense, y
+     después al internacional, teniendo como consecuencia una profunda crisis de liquidez, y
+     causando, indirectamente, otros fenómenos económicos, como una crisis alimentaria global,
+     diferentes derrumbes bursátiles (como la crisis bursátil de enero de 2008 y la crisis bursátil
+     mundial de octubre de 2008) y, en conjunto,»
+ [5] Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+     https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+     «Estados Unidos, 2007: 2,0 % de variación anual; Estados Unidos, 2008: 0,1 % de variación
+     anual; Estados Unidos, 2009: -2,6 % de variación anual; Estados Unidos, 2010: 2,7 % de
+     variación anual»
+ [6] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «Estados Unidos, 2007: 4,6 % de la población activa; Estados Unidos, 2008: 5,8 % de la
+     población activa; Estados Unidos, 2009: 9,3 % de la población activa; Estados Unidos, 2010: 9,6
+     % de la población activa»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1929–1933 (Federal Reserve Bank of St. Louis (FRED))
+   [M0892AUSM156SNBR.MEDIA_ANUAL·USA·FRED_M0892AUSM156SNBR] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 1930 5,904167
+   Estados Unidos 1931  14,1975
+   Estados Unidos 1932  22,7225
+   Estados Unidos 1933   23,385
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-17
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+   Aviso: Sin datos para Estados Unidos antes de 1930 (la serie empieza en 1930).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA', 1929, 1933]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA']
+
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·USA·BM_SL.UEM.TOTL.ZS] (valores; router)
+           ámbito  año valor
+   Estados Unidos 2007 4,622
+   Estados Unidos 2008 5,784
+   Estados Unidos 2009 9,254
+   Estados Unidos 2010 9,633
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'USA']
+
+ Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.NGDP_RPCH·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año     valor
+   Estados Unidos 2007  2,003876
+   Estados Unidos 2008  0,113647
+   Estados Unidos 2009 -2,576498
+   Estados Unidos 2010  2,695251
+   Unidad: % de variación anual (en la fuente: Percent) | Año base: no aplica | Precios: real
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.NGDP_RPCH', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.NGDP_RPCH', 'USA']
+
+ Unemployment rate (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.LUR·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Unemployment rate (sin atributo UNIT en la API; STATISTICAL_MEASURES = RT)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.LUR', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.LUR', 'USA']
+
+ Unemployment Rate (media anual) — Estados Unidos, periodo consultado 2007–2010 (Federal Reserve Bank of St. Louis (FRED))
+   [UNRATE.MEDIA_ANUAL·USA·FRED_UNRATE] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['UNRATE.MEDIA_ANUAL', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['UNRATE.MEDIA_ANUAL', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 4 evidencias (mejor similitud 0.771) · Causas y consecuencias de la crisis
+ económica de 1929 | Causes and consequences of the 1929 economic crisis || Política económica
+ aplicada durante la crisis de 1929 | Economic policy applied during the 1929 economic crisis
+ - crisis de 2008: 4 evidencias (mejor similitud 0.790) · Causas y consecuencias de la crisis
+ financiera de 2008 | Causes and consequences of the 2008 financial crisis || Política económica
+ aplicada durante la crisis financiera de 2008 | Economic policy applied during the 2008 financial
+ crisis
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se toma Estados Unidos como referencia de ambas crisis, por ser el origen de las dos.
+ - Para 1929 se usan el PIB real y el desempleo de la Gran Depresión; para 2008, el crecimiento del
+ PIB real y el desempleo de la OIT.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Real Gross Domestic Product (media anual) — Estados Unidos, periodo consultado 1928–1933 (Federal
+ Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1947 (la serie empieza en
+ 1947).
+ - Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos,
+ periodo consultado 1929–1933 (Banco Mundial (World Development Indicators)): Sin datos para Estados
+ Unidos antes de 1991 (la serie empieza en 1991).
+ - Unemployment rate (FMI) — Estados Unidos, periodo consultado 1929–1933 (Fondo Monetario
+ Internacional): Sin datos para Estados Unidos antes de 1980 (la serie empieza en 1980).
+ - Unemployment Rate (media anual) — Estados Unidos, periodo consultado 1929–1933 (Federal Reserve
+ Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1948 (la serie empieza en 1948).
+ - Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 2007–2010
+ (Federal Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos después de 1941 (último
+ año disponible: 1941).
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 3.44 s | buscar 0.36 s | sql 0.09 s | generar 5.42 s | total 9.30 s | coste 0.00227 $
+
+V03 · ejecución 4
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se comparan la Gran Depresión de 1929 y la crisis financiera de 2008, con cifras de Estados
+   Unidos en ambos casos. Para 1929 se usan el desempleo del periodo 1928-1933, y para 2008 el
+   crecimiento del PIB y el desempleo de 2007-2010.
+
+   **Crisis de 1929**
+
+   La caída se produjo entre 1929 y 1932, año de mayor profundidad. El siguiente cuadro muestra la
+   caída de la renta y la producción industrial entre el comienzo de la crisis en 1929 y 1932, año
+   que marcó el momento de mayor profundidad en el descenso de los indicadores económicos. [1] Según
+   la serie de la Reserva Federal de St. Louis, el paro pasó de 5,9 % de la población activa en 1930
+   a 14,2 % en 1931 [2], y alcanzó 22,7 % de la población activa en 1932 [2]. La crisis se
+   transmitió a los países exportadores de materias primas, y varios de ellos debieron abandonar el
+   patrón oro. [1] La respuesta se orientó a estimular la demanda: la idea clave reside en la
+   intervención del Estado en la economía con la finalidad de compensar los desajustes de la
+   economía de mercado. [3]
+
+   **Crisis de 2008**
+
+   El contagio se inició en el sistema financiero estadounidense: las repercusiones de la crisis
+   hipotecaria comenzaron a manifestarse de manera extremadamente grave desde inicios de 2008,
+   contagiándose primero al sistema financiero estadounidense, y después al internacional [4]. El
+   crecimiento del PIB de Estados Unidos fue de 2,0 % de variación anual en 2007, 0,1 % en 2008 y
+   -2,6 % de variación anual en 2009 [5], según el FMI, y el desempleo subió de 4,6 % de la
+   población activa en 2007 a 5,8 % en 2008 [6], hasta 9,3 % en 2009 y 9,6 % en 2010 [6]. La
+   respuesta incluyó acciones internacionales: a principios de octubre de 2008, se presentan
+   acciones a escala internacional para restablecer la confianza tras la espiral de quiebras en el
+   sector bancario [7].
+
+   **Diferencias**
+
+   Ambas crisis comenzaron en el sistema financiero, pero sus trayectorias difieren. En 1929 el paro
+   llegó a una cota mucho mayor, pero las series de 2008 solo cubren 2007-2010, por lo que no se
+   puede comparar el desempleo de ambos periodos en la misma escala temporal. La crisis de 2008 se
+   contagió a la economía real y a otros fenómenos, como la crisis alimentaria global, mientras que
+   en 1929 la recesión se transmitió sobre todo a través del patrón oro. En cuanto a la respuesta,
+   la de 1929 se apoyó en el estímulo de la demanda por el Estado.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   - El PIB real de Estados Unidos para 1928-1933 no está disponible en las fuentes consultadas.
+   - Las series de desempleo de 1928-1933 de la OIT/Banco Mundial y del FMI no cubren esos años en
+   Estados Unidos.
+   - La serie de desempleo de FRED para 2007-2010 no tiene datos para esos años en Estados Unidos.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] [WIKI_GRAN_DEPRESION] Gran Depresión › La difusión de la crisis
+     https://es.wikipedia.org/w/index.php?title=Gran_Depresi%C3%B3n&oldid=176024185
+     «El siguiente cuadro muestra la caída de la renta y la producción industrial entre el comienzo
+     de la crisis en 1929 y 1932, año que marcó el momento de mayor profundidad en el descenso de
+     los indicadores económicos. A principios de 1931, si bien persistía la deflación y la
+     desocupación era alta, los países más afectados eran los exportadores de materias primas, y
+     varios de ellos debieron abandonar el patrón oro.»
+ [2] Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1928–1933 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+     «Estados Unidos, 1930: 5,9 % de la población activa; Estados Unidos, 1931: 14,2 % de la
+     población activa»
+     «Estados Unidos, 1932: 22,7 % de la población activa»
+ [3] [WIKI_CRAC_DEL_29] Crac del 29 › Salida de la crisis › Medidas adoptadas
+     https://es.wikipedia.org/w/index.php?title=Crac_del_29&oldid=176233243
+     «Su idea clave reside en la intervención del Estado en la economía con la finalidad de
+     compensar los desajustes de la economía de mercado. Según él, la crisis del 29 la había
+     provocado el hundimiento de la demanda y era necesario una intervención del Estado para
+     estimularla. El reequilibrio entre oferta y demanda debía provenir de un aumento de la demanda,
+     y no tanto, de una disminución de la oferta excesiva, como preconizaba la mentalidad liberal
+     clásica.»
+ [4] [WIKI_CRISIS_FINANCIERA_DE_2007_2008] Crisis financiera de 2007-2008 › Evolución
+     https://es.wikipedia.org/w/index.php?title=Crisis_financiera_de_2007-2008&oldid=175566666
+     «Las repercusiones de la crisis hipotecaria comenzaron a manifestarse de manera extremadamente
+     grave desde inicios de 2008, contagiándose primero al sistema financiero estadounidense, y
+     después al internacional, teniendo como consecuencia una profunda crisis de liquidez, y
+     causando, indirectamente, otros fenómenos económicos, como una crisis alimentaria global,
+     diferentes derrumbes bursátiles (como la crisis bursátil de enero de 2008 y la crisis bursátil
+     mundial de octubre de 2008) y, en conjunto,»
+ [5] Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+     https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+     «Estados Unidos, 2007: 2,0 % de variación anual; Estados Unidos, 2008: 0,1 % de variación
+     anual; Estados Unidos, 2009: -2,6 % de variación anual»
+ [6] Unemployment rate (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+     https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+     «Estados Unidos, 2007: 4,6 % de la población activa; Estados Unidos, 2008: 5,8 % de la
+     población activa»
+     «Estados Unidos, 2009: 9,3 % de la población activa; Estados Unidos, 2010: 9,6 % de la
+     población activa»
+ [7] [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Política económica de los gobiernos de Zapatero (2008-2011) › Derrumbe de los mercados financieros (octubre de 2008)
+     https://es.wikipedia.org/w/index.php?title=Crisis_econ%C3%B3mica_espa%C3%B1ola_%282008-2014%29&oldid=176428618
+     «A principios de octubre de 2008, se presentan acciones a escala internacional para restablecer
+     la confianza tras la espiral de quiebras en el sector bancario (Fortis, Dexia, Hypo Real Estate
+     Bank, etc.).»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Crecimiento del PIB (% anual) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [NY.GDP.MKTP.KD.ZG·USA·BM_NY.GDP.MKTP.KD.ZG] (valores; router)
+           ámbito  año    valor
+   Estados Unidos 2007 2,003858
+   Estados Unidos 2008 0,113587
+   Estados Unidos 2009  -2,5765
+   Estados Unidos 2010 2,695193
+   Unidad: % de variación anual (en la fuente: %) | Año base: no aplica | Precios: real
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['NY.GDP.MKTP.KD.ZG', 'USA']
+
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos, periodo consultado 2007–2010 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·USA·BM_SL.UEM.TOTL.ZS] (valores; router)
+           ámbito  año valor
+   Estados Unidos 2007 4,622
+   Estados Unidos 2008 5,784
+   Estados Unidos 2009 9,254
+   Estados Unidos 2010 9,633
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'USA']
+
+ Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 1928–1933 (Federal Reserve Bank of St. Louis (FRED))
+   [M0892AUSM156SNBR.MEDIA_ANUAL·USA·FRED_M0892AUSM156SNBR] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 1930 5,904167
+   Estados Unidos 1931  14,1975
+   Estados Unidos 1932  22,7225
+   Estados Unidos 1933   23,385
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-17
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=M0892AUSM156SNBR
+   Aviso: Sin datos para Estados Unidos antes de 1930 (la serie empieza en 1930).
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA', 1928, 1933]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['M0892AUSM156SNBR.MEDIA_ANUAL', 'USA']
+
+ Gross domestic product (GDP), Constant prices, Percent change (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.NGDP_RPCH·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año     valor
+   Estados Unidos 2007  2,003876
+   Estados Unidos 2008  0,113647
+   Estados Unidos 2009 -2,576498
+   Estados Unidos 2010  2,695251
+   Unidad: % de variación anual (en la fuente: Percent) | Año base: no aplica | Precios: real
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.NGDP_RPCH', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.NGDP_RPCH', 'USA']
+
+ Unemployment rate (FMI) — Estados Unidos, periodo consultado 2007–2010 (Fondo Monetario Internacional)
+   [WEO.LUR·USA·FMI_WEO] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Unemployment rate (sin atributo UNIT en la API; STATISTICAL_MEASURES = RT)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.LUR', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.LUR', 'USA']
+
+ Unemployment Rate (media anual) — Estados Unidos, periodo consultado 2007–2010 (Federal Reserve Bank of St. Louis (FRED))
+   [UNRATE.MEDIA_ANUAL·USA·FRED_UNRATE] (valores; misma magnitud, otra fuente)
+           ámbito  año    valor
+   Estados Unidos 2007 4,616667
+   Estados Unidos 2008      5,8
+   Estados Unidos 2009 9,283333
+   Estados Unidos 2010 9,608333
+   Unidad: % de la población activa (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['UNRATE.MEDIA_ANUAL', 'USA', 2007, 2010]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['UNRATE.MEDIA_ANUAL', 'USA']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - crisis de 1929: 4 evidencias (mejor similitud 0.771) · Causas y consecuencias de la crisis
+ económica de 1929 | Causes and consequences of the 1929 economic crisis || Política económica
+ aplicada durante la crisis de 1929 | Economic policy applied during the 1929 economic crisis
+ - crisis de 2008: 4 evidencias (mejor similitud 0.790) · Causas y consecuencias de la crisis
+ financiera de 2008 | Causes and consequences of the 2008 financial crisis || Política económica
+ aplicada durante la crisis financiera de 2008 | Economic policy applied during the 2008 financial
+ crisis
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se comparan la Gran Depresión de 1929 en Estados Unidos y la crisis financiera de 2008, con
+ cifras de Estados Unidos en ambos casos.
+ - Para 1929 se usan el PIB real y el desempleo de Estados Unidos del periodo 1928-1933; para 2008
+ el crecimiento del PIB y el desempleo de 2007-2010.
+
+── No disponible ───────────────────────────────────────────────────────────────────────────────────
+ - Real Gross Domestic Product (media anual) — Estados Unidos, periodo consultado 1928–1933 (Federal
+ Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1947 (la serie empieza en
+ 1947).
+ - Unemployment Rate (media anual) — Estados Unidos, periodo consultado 1928–1933 (Federal Reserve
+ Bank of St. Louis (FRED)): Sin datos para Estados Unidos antes de 1948 (la serie empieza en 1948).
+ - Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — Estados Unidos,
+ periodo consultado 1928–1933 (Banco Mundial (World Development Indicators)): Sin datos para Estados
+ Unidos antes de 1991 (la serie empieza en 1991).
+ - Unemployment rate (FMI) — Estados Unidos, periodo consultado 1928–1933 (Fondo Monetario
+ Internacional): Sin datos para Estados Unidos antes de 1980 (la serie empieza en 1980).
+ - Unemployment Rate for United States (media anual) — Estados Unidos, periodo consultado 2007–2010
+ (Federal Reserve Bank of St. Louis (FRED)): Sin datos para Estados Unidos después de 1941 (último
+ año disponible: 1941).
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Verificador: reintento (números sin respaldo ['20']; cifras sin cita ['2,0']); corregido.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 3.65 s | buscar 0.23 s | sql 0.08 s | generar 12.12 s | total 16.08 s | coste 0.00386 $ | reintentos 1
+
+V12 · ejecución 1
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma como medida la deuda bruta consolidada de las administraciones públicas de Eurostat, en %
+   del PIB, para el periodo 2008-2015.
+
+   **España**
+
+   La deuda pública española creció de forma sostenida durante la crisis. España pasó del 39,6 % del
+   PIB en 2008 al 53,1 % en 2009, al 60,3 % en 2010, al 69,5 % en 2011, al 89,6 % en 2012, al 100,0
+   % en 2013, al 104,4 % en 2014 y al 102,5 % en 2015 [1]. Según los datos del FMI, la deuda bruta
+   de las administraciones públicas también se situó en el 99,3 % del PIB del ejercicio fiscal en
+   2015 [2].
+
+   **Grecia**
+
+   Grecia partió de un nivel ya elevado y su deuda subió con mayor intensidad. La deuda griega fue
+   del 110,9 % del PIB en 2008, del 128,5 % en 2009, del 147,8 % en 2010 y del 175,1 % en 2011 [1].
+   En 2012 bajó hasta el 164,1 % del PIB y, en 2015, se situó en el 179,6 % del PIB [1].
+
+   **Comparación**
+
+   En 2008, España tuvo 71,3 puntos porcentuales menos que Grecia [1], y en 2015, España tuvo 77,1
+   puntos porcentuales menos que Grecia [1]. La brecha, por tanto, se mantuvo prácticamente estable
+   a lo largo del periodo.
+
+   **Lo que no se puede responder con las fuentes disponibles**
+
+   Los resultados no explican las causas de la evolución de la deuda en cada país ni la política
+   económica aplicada en ellos, por lo que la respuesta se limita a las cifras de deuda.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2008–2015 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+     «España, 2008: 39,6 % del PIB; España, 2009: 53,1 % del PIB; España, 2010: 60,3 % del PIB;
+     España, 2011: 69,5 % del PIB; España, 2012: 89,6 % del PIB; España, 2013: 100,0 % del PIB;
+     España, 2014: 104,4 % del PIB; España, 2015: 102,5 % del PIB»
+     «Grecia, 2008: 110,9 % del PIB; Grecia, 2009: 128,5 % del PIB; Grecia, 2010: 147,8 % del PIB;
+     Grecia, 2011: 175,1 % del PIB»
+     «Grecia, 2012: 164,1 % del PIB»
+     «Grecia, 2015: 179,6 % del PIB»
+     «Cálculo: En 2008, España tuvo 71,3 puntos porcentuales menos que Grecia»
+     «Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia»
+ [2] Gross debt, General government, Percent of fiscal year GDP (FMI) — España, Grecia, periodo consultado 2008–2015 (Fondo Monetario Internacional)
+     https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full
+     «España, 2015: 99,3 % del PIB del ejercicio fiscal»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2008–2015 (Eurostat (Comisión Europea))
+   [EUROSTAT.DEUDA_AAPP_PIB·ESP+GRC·EUROSTAT_gov_10dd_edpt1] (comparar_ambitos; router)
+   ámbito  año valor
+   España 2008  39,6
+   España 2009  53,1
+   España 2010  60,3
+   España 2011  69,5
+   España 2012  89,6
+   España 2013   100
+   España 2014 104,4
+   España 2015 102,5
+   Grecia 2008 110,9
+   Grecia 2009 128,5
+   Grecia 2010 147,8
+   Grecia 2011 175,1
+   Grecia 2012 164,1
+   Grecia 2013 180,4
+   Grecia 2014 182,7
+   Grecia 2015 179,6
+   Unidad: % del PIB (en la fuente: Percentage of gross domestic product (GDP)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+   Cálculo: En 2008, España tuvo 71,3 puntos porcentuales menos que Grecia (39,6 − 110,9)
+   Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia (102,5 − 179,6)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC']
+
+ Gross debt, General government, Percent of GDP (FMI) — España, Grecia, periodo consultado 2008–2015 (Fondo Monetario Internacional)
+   [WEO.GGXWDG_NGDP·ESP+GRC·FMI_WEO] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2008    39,6088
+   España 2009  53,079279
+   España 2010   60,26603
+   España 2011   69,52841
+   España 2012   89,56038
+   España 2013 100,000313
+   España 2014 104,417616
+   España 2015 102,442124
+   Grecia 2008 110,907306
+   Grecia 2009 128,481845
+   Grecia 2010 147,846174
+   Grecia 2011 175,075562
+   Grecia 2012 164,278496
+   Grecia 2013 180,509547
+   Grecia 2014 182,823596
+   Grecia 2015 180,000548
+   Unidad: % del PIB (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2008, España tuvo 71,298506 puntos porcentuales menos que Grecia (39,6088 −
+   110,907306)
+   Cálculo: En 2015, España tuvo 77,558424 puntos porcentuales menos que Grecia (102,442124 −
+   180,000548)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'GRC', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'GRC']
+
+ Gross debt, General government, Percent of fiscal year GDP (FMI) — España, Grecia, periodo consultado 2008–2015 (Fondo Monetario Internacional)
+   [HPD.DEUDA_AAPP_PIB·ESP+GRC·FMI_HPD] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2008  39,398724
+   España 2009  52,704573
+   España 2010  60,065787
+   España 2011  69,461995
+   España 2012  85,410843
+   España 2013  93,674679
+   España 2014  99,287092
+   España 2015  99,259949
+   Grecia 2008 109,415678
+   Grecia 2009 126,744803
+   Grecia 2010 146,249851
+   Grecia 2011  172,09618
+   Grecia 2012 159,564653
+   Grecia 2013 177,677131
+   Grecia 2014 180,062965
+   Grecia 2015 176,938241
+   Unidad: % del PIB del ejercicio fiscal (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-17
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2008, España tuvo 70,016954 puntos porcentuales menos que Grecia (39,398724 −
+   109,415678)
+   Cálculo: En 2015, España tuvo 77,678292 puntos porcentuales menos que Grecia (99,259949 −
+   176,938241)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC']
+
+ Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+   [GC.DOD.TOTL.GD.ZS·ESP·BM_GC.DOD.TOTL.GD.ZS] (valores; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2008  35,704718
+   España 2009   48,19941
+   España 2010  49,961195
+   España 2011  57,789986
+   España 2012  77,446159
+   España 2013  91,869331
+   España 2014 104,927837
+   España 2015 104,513602
+   Unidad: % del PIB (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - España: 4 evidencias (mejor similitud 0.860) · Efectos de la crisis de deuda europea sobre la
+ deuda pública de España | Effects of the European sovereign debt crisis on public debt in Spain
+ - Grecia: 4 evidencias (mejor similitud 0.857) · Efectos de la crisis de deuda europea sobre la
+ deuda pública de Grecia | Effects of the European sovereign debt crisis on public debt in Greece
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la deuda de las administraciones públicas de Eurostat (% del PIB) como medida de la deuda
+ pública, con el periodo 2008-2015 para cubrir la crisis de deuda europea.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Verificador: reintento (números sin respaldo ['2017']; cifras sin cita ['110,9', '128,5',
+ '147,8', '175,1', '179,6']); corregido.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.02 s | buscar 0.21 s | sql 0.06 s | generar 7.99 s | total 10.27 s | coste 0.00298 $ | reintentos 1
+
+V12 · ejecución 2
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se interpreta la crisis de deuda europea como el periodo aproximado 2010-2012, y se usa la deuda
+   bruta de las administraciones públicas en porcentaje del PIB de Eurostat como serie comparable,
+   con cifras de 2007 a 2015 para ver la evolución previa y posterior.
+
+   - **Evolución en España:** 35,7 % del PIB en 2007; 39,6 % del PIB en 2008; 53,1 % del PIB en
+   2009; 60,3 % del PIB en 2010; 69,5 % del PIB en 2011; 89,6 % del PIB en 2012 [1]. Según esta
+   serie, el peso de la deuda pública en España aumentó de forma sostenida durante la crisis, y en
+   2012 casi se había duplicado respecto a 2007.
+
+   - **Evolución en Grecia:** 104,6 % del PIB en 2007; 110,9 % del PIB en 2008; 128,5 % del PIB en
+   2009; 147,8 % del PIB en 2010; 175,1 % del PIB en 2011; 164,1 % del PIB en 2012 [1]. La deuda
+   griega ya partía de un nivel muy superior al español y siguió subiendo hasta 2011, con una ligera
+   reducción en 2012.
+
+   - **Diferencia entre ambos países:** En 2007, España tuvo 68,9 puntos porcentuales menos que
+   Grecia [1], y en 2015, España tuvo 77,1 puntos porcentuales menos que Grecia [1]. La distancia
+   entre ambos países se mantuvo casi igual durante todo el periodo.
+
+   - **Contexto de riesgo:** Una fuente indica que como en Italia, la mayor parte de la deuda de
+   España es controlada internamente, encontrándose ambos países en mejor posición fiscal que Grecia
+   o Portugal, lo que hace que el riesgo de rescate sea muy improbable siempre que la situación no
+   se vuelva mucho más severa [2].
+
+   - **Causas del endeudamiento griego:** Un número de países miembros de la UE, entre los que están
+   Grecia e Italia, fueron capaces de soslayar estas reglas y de enmascarar sus niveles de déficit y
+   deuda gracias a la utilización de complejos instrumentos financieros, en particular derivados de
+   crédito y de divisa [3].
+
+   ## Lo que no se puede responder con las fuentes disponibles
+
+   Los resultados no detallan las medidas de política económica aplicadas en España ni en Grecia
+   durante la crisis, ni explican con suficiente detalle cómo se produjo el ajuste de la deuda en
+   cada país.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+     «España, 2007: 35,7 % del PIB; España, 2008: 39,6 % del PIB; España, 2009: 53,1 % del PIB;
+     España, 2010: 60,3 % del PIB; España, 2011: 69,5 % del PIB; España, 2012: 89,6 % del PIB»
+     «Grecia, 2007: 104,6 % del PIB; Grecia, 2008: 110,9 % del PIB; Grecia, 2009: 128,5 % del PIB;
+     Grecia, 2010: 147,8 % del PIB; Grecia, 2011: 175,1 % del PIB; Grecia, 2012: 164,1 % del PIB»
+     «Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia»
+     «Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia»
+ [2] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Evolución de la crisis › España › Antecedentes
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «Como en Italia, la mayor parte de la deuda de España es controlada internamente, encontrándose
+     ambos países en mejor posición fiscal que Grecia o Portugal, lo que hace que el riesgo de
+     rescate sea muy improbable siempre que la situación no se vuelva mucho más severa.»
+ [3] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Causas › Aumento de los niveles de endeudamiento de los hogares y gobiernos
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «No obstante, un número de países miembros de la UE, entre los que están Grecia e Italia,
+     fueron capaces de soslayar estas reglas y de enmascarar sus niveles de déficit y deuda gracias
+     a la utilización de complejos instrumentos financieros, en particular derivados de crédito y de
+     divisa.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+   [EUROSTAT.DEUDA_AAPP_PIB·ESP+GRC·EUROSTAT_gov_10dd_edpt1] (comparar_ambitos; router)
+   ámbito  año valor
+   España 2007  35,7
+   España 2008  39,6
+   España 2009  53,1
+   España 2010  60,3
+   España 2011  69,5
+   España 2012  89,6
+   España 2013   100
+   España 2014 104,4
+   España 2015 102,5
+   Grecia 2007 104,6
+   Grecia 2008 110,9
+   Grecia 2009 128,5
+   Grecia 2010 147,8
+   Grecia 2011 175,1
+   Grecia 2012 164,1
+   Grecia 2013 180,4
+   Grecia 2014 182,7
+   Grecia 2015 179,6
+   Unidad: % del PIB (en la fuente: Percentage of gross domestic product (GDP)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+   Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia (35,7 − 104,6)
+   Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia (102,5 − 179,6)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC']
+
+ Gross debt, General government, Percent of GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [WEO.GGXWDG_NGDP·ESP+GRC·FMI_WEO] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,698127
+   España 2008    39,6088
+   España 2009  53,079279
+   España 2010   60,26603
+   España 2011   69,52841
+   España 2012   89,56038
+   España 2013 100,000313
+   España 2014 104,417616
+   España 2015 102,442124
+   Grecia 2007 104,637156
+   Grecia 2008 110,907306
+   Grecia 2009 128,481845
+   Grecia 2010 147,846174
+   Grecia 2011 175,075562
+   Grecia 2012 164,278496
+   Grecia 2013 180,509547
+   Grecia 2014 182,823596
+   Grecia 2015 180,000548
+   Unidad: % del PIB (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 68,939029 puntos porcentuales menos que Grecia (35,698127 −
+   104,637156)
+   Cálculo: En 2015, España tuvo 77,558424 puntos porcentuales menos que Grecia (102,442124 −
+   180,000548)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'GRC']
+
+ Gross debt, General government, Percent of fiscal year GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [HPD.DEUDA_AAPP_PIB·ESP+GRC·FMI_HPD] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,510359
+   España 2008  39,398724
+   España 2009  52,704573
+   España 2010  60,065787
+   España 2011  69,461995
+   España 2012  85,410843
+   España 2013  93,674679
+   España 2014  99,287092
+   España 2015  99,259949
+   Grecia 2007 103,102774
+   Grecia 2008 109,415678
+   Grecia 2009 126,744803
+   Grecia 2010 146,249851
+   Grecia 2011  172,09618
+   Grecia 2012 159,564653
+   Grecia 2013 177,677131
+   Grecia 2014 180,062965
+   Grecia 2015 176,938241
+   Unidad: % del PIB del ejercicio fiscal (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-17
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 67,592415 puntos porcentuales menos que Grecia (35,510359 −
+   103,102774)
+   Cálculo: En 2015, España tuvo 77,678292 puntos porcentuales menos que Grecia (99,259949 −
+   176,938241)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC']
+
+ Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2007–2015 (Banco Mundial (World Development Indicators))
+   [GC.DOD.TOTL.GD.ZS·ESP·BM_GC.DOD.TOTL.GD.ZS] (valores; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  31,733127
+   España 2008  35,704718
+   España 2009   48,19941
+   España 2010  49,961195
+   España 2011  57,789986
+   España 2012  77,446159
+   España 2013  91,869331
+   España 2014 104,927837
+   España 2015 104,513602
+   Unidad: % del PIB (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se interpreta la crisis de deuda europea como el periodo aproximado 2010-2012, aunque las cifras
+ se muestran de 2007 a 2015 para ver la evolución previa y posterior.
+ - Se usa la deuda de las administraciones públicas en porcentaje del PIB de Eurostat, por ser la
+ serie comparable para España y Grecia.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.83 s | buscar 0.07 s | sql 0.05 s | generar 4.13 s | total 6.08 s | coste 0.00177 $
+
+V12 · ejecución 3
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma como periodo de la crisis de deuda europea aproximadamente 2009-2015, y se muestran los
+   años 2007-2015 para ver la situación previa. Se usa la deuda de las administraciones públicas en
+   porcentaje del PIB de Eurostat, por ser la serie más fiable para comparar ambos países en la zona
+   euro.
+
+   **España**
+
+   La deuda pública española creció de forma continuada durante la crisis. En 2007, 35,7 % del PIB;
+   39,6 % del PIB en 2008; 53,1 % del PIB en 2009; 60,3 % del PIB en 2010; 69,5 % del PIB en 2011;
+   89,6 % del PIB en 2012; 100,0 % del PIB en 2013; 104,4 % del PIB en 2014; 102,5 % del PIB en 2015
+   [1]. Según Eurostat, la deuda pasó de niveles muy inferiores a los de Grecia a superar el 100 %
+   del PIB en 2013. El aumento de la deuda pública que han provocado las intervenciones estaba
+   cifrada, a finales de 2015, en 50.312 millones de euros, de acuerdo con datos de Eurostat
+   publicados en abril de 2017 [2]. Además, la mayor parte de la deuda de España es controlada
+   internamente, encontrándose ambos países en mejor posición fiscal que Grecia o Portugal, lo que
+   hace que el riesgo de rescate sea muy improbable siempre que la situación no se vuelva mucho más
+   severa. [3]
+
+   **Grecia**
+
+   Grecia partía de un nivel de deuda ya muy alto. En 2007, 104,6 % del PIB; 110,9 % del PIB en
+   2008; 128,5 % del PIB en 2009; 147,8 % del PIB en 2010; 175,1 % del PIB en 2011; 164,1 % del PIB
+   en 2012; 180,4 % del PIB en 2013; 182,7 % del PIB en 2014; 179,6 % del PIB en 2015 [1]. El
+   gobierno griego había emitido una gran cantidad de deuda pública para financiar sus déficits
+   públicos. El nivel de deuda empezó a resultar preocupante para los mercados en las primeras
+   semanas de 2010. [4] Commentators noted that the level of public debt would remain high and would
+   be aggravated by the severe recession, while the nonconcessionary interest rates on official debt
+   worsened the debt dynamics. [5]
+
+   **Síntesis**
+
+   Ambos países aumentaron su deuda, pero partiendo de niveles muy distintos. En 2007, según
+   Eurostat, España tuvo 68,9 puntos porcentuales menos que Grecia [1], y en 2015 la diferencia era
+   de 77,1 puntos porcentuales menos que Grecia [1]. Mientras la deuda griega se mantuvo por encima
+   del 160 % del PIB desde 2011, la española creció desde niveles bajos hasta acercarse a la griega.
+
+   Atención: las siguientes cifras no se han podido verificar en las fuentes: 2017.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+     «España, 2007: 35,7 % del PIB; España, 2008: 39,6 % del PIB; España, 2009: 53,1 % del PIB;
+     España, 2010: 60,3 % del PIB; España, 2011: 69,5 % del PIB; España, 2012: 89,6 % del PIB;
+     España, 2013: 100,0 % del PIB; España, 2014: 104,4 % del PIB; España, 2015: 102,5 % del PIB»
+     «Grecia, 2007: 104,6 % del PIB; Grecia, 2008: 110,9 % del PIB; Grecia, 2009: 128,5 % del PIB;
+     Grecia, 2010: 147,8 % del PIB; Grecia, 2011: 175,1 % del PIB; Grecia, 2012: 164,1 % del PIB;
+     Grecia, 2013: 180,4 % del PIB; Grecia, 2014: 182,7 % del PIB; Grecia, 2015: 179,6 % del PIB»
+     «Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia»
+     «Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia»
+ [2] [P13] Informe sobre la crisis financiera y bancaria en España, 2008-2014: Introducción y capítulo 5, Balance de la crisis, p. 240
+     https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/InformacionInteres/ReestructuracionSectorFinanciero/Arc/Fic/InformeCrisis_Completo_web.pdf
+     «Tampoco incorpora los intereses obtenidos ni los gastos incurridos. El aumento de la deuda
+     pública que han provocado las intervenciones estaba cifrada, a finales de 2015, en 50.312
+     millones de euros, de acuerdo con datos de Eurostat publicados en abril de 201710.»
+ [3] [WIKI_CRISIS_DEL_EURO] Crisis del euro › Evolución de la crisis › España › Antecedentes
+     https://es.wikipedia.org/w/index.php?title=Crisis_del_euro&oldid=175708829
+     «Como en Italia, la mayor parte de la deuda de España es controlada internamente, encontrándose
+     ambos países en mejor posición fiscal que Grecia o Portugal, lo que hace que el riesgo de
+     rescate sea muy improbable siempre que la situación no se vuelva mucho más severa.»
+ [4] [WIKI_GRAN_RECESION] Gran Recesión › Crisis en la Unión Europea › Crisis económica en Grecia
+     https://es.wikipedia.org/w/index.php?title=Gran_Recesi%C3%B3n&oldid=176613629
+     «Grecia fue el país de la Unión Europea que sufrió más duramente la crisis económica. El
+     gobierno griego había emitido una gran cantidad de deuda pública para financiar sus déficits
+     públicos. El nivel de deuda empezó a resultar preocupante para los mercados en las primeras
+     semanas de 2010.»
+ [5] [P14] Greece: Ex Post Evaluation of Exceptional Access under the 2010 Stand-By Arrangement (IMF Country Report No. 13/156), p. 29
+     https://www.imf.org/external/pubs/ft/scr/2013/cr13156.pdf
+     «In fact, many observers at the time considered that the Greek program would not stave off debt
+     rescheduling or a default. Commentators noted that the level of public debt would remain high
+     and would be aggravated by the severe recession, while the nonconcessionary interest rates on
+     official debt worsened the debt dynamics.17»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+   [EUROSTAT.DEUDA_AAPP_PIB·ESP+GRC·EUROSTAT_gov_10dd_edpt1] (comparar_ambitos; router)
+   ámbito  año valor
+   España 2007  35,7
+   España 2008  39,6
+   España 2009  53,1
+   España 2010  60,3
+   España 2011  69,5
+   España 2012  89,6
+   España 2013   100
+   España 2014 104,4
+   España 2015 102,5
+   Grecia 2007 104,6
+   Grecia 2008 110,9
+   Grecia 2009 128,5
+   Grecia 2010 147,8
+   Grecia 2011 175,1
+   Grecia 2012 164,1
+   Grecia 2013 180,4
+   Grecia 2014 182,7
+   Grecia 2015 179,6
+   Unidad: % del PIB (en la fuente: Percentage of gross domestic product (GDP)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+   Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia (35,7 − 104,6)
+   Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia (102,5 − 179,6)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC']
+
+ Gross debt, General government, Percent of GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [WEO.GGXWDG_NGDP·ESP+GRC·FMI_WEO] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,698127
+   España 2008    39,6088
+   España 2009  53,079279
+   España 2010   60,26603
+   España 2011   69,52841
+   España 2012   89,56038
+   España 2013 100,000313
+   España 2014 104,417616
+   España 2015 102,442124
+   Grecia 2007 104,637156
+   Grecia 2008 110,907306
+   Grecia 2009 128,481845
+   Grecia 2010 147,846174
+   Grecia 2011 175,075562
+   Grecia 2012 164,278496
+   Grecia 2013 180,509547
+   Grecia 2014 182,823596
+   Grecia 2015 180,000548
+   Unidad: % del PIB (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 68,939029 puntos porcentuales menos que Grecia (35,698127 −
+   104,637156)
+   Cálculo: En 2015, España tuvo 77,558424 puntos porcentuales menos que Grecia (102,442124 −
+   180,000548)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'GRC']
+
+ Gross debt, General government, Percent of fiscal year GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [HPD.DEUDA_AAPP_PIB·ESP+GRC·FMI_HPD] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,510359
+   España 2008  39,398724
+   España 2009  52,704573
+   España 2010  60,065787
+   España 2011  69,461995
+   España 2012  85,410843
+   España 2013  93,674679
+   España 2014  99,287092
+   España 2015  99,259949
+   Grecia 2007 103,102774
+   Grecia 2008 109,415678
+   Grecia 2009 126,744803
+   Grecia 2010 146,249851
+   Grecia 2011  172,09618
+   Grecia 2012 159,564653
+   Grecia 2013 177,677131
+   Grecia 2014 180,062965
+   Grecia 2015 176,938241
+   Unidad: % del PIB del ejercicio fiscal (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-17
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 67,592415 puntos porcentuales menos que Grecia (35,510359 −
+   103,102774)
+   Cálculo: En 2015, España tuvo 77,678292 puntos porcentuales menos que Grecia (99,259949 −
+   176,938241)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC']
+
+ Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2007–2015 (Banco Mundial (World Development Indicators))
+   [GC.DOD.TOTL.GD.ZS·ESP·BM_GC.DOD.TOTL.GD.ZS] (valores; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  31,733127
+   España 2008  35,704718
+   España 2009   48,19941
+   España 2010  49,961195
+   España 2011  57,789986
+   España 2012  77,446159
+   España 2013  91,869331
+   España 2014 104,927837
+   España 2015 104,513602
+   Unidad: % del PIB (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP']
+
+── Búsqueda por elemento ───────────────────────────────────────────────────────────────────────────
+ - España: 4 evidencias (mejor similitud 0.862) · Impacto de la crisis de deuda europea en la deuda
+ pública de España | Impact of the European sovereign debt crisis on Spain's public debt
+ - Grecia: 4 evidencias (mejor similitud 0.867) · Impacto de la crisis de deuda europea en la deuda
+ pública de Grecia | Impact of the European sovereign debt crisis on Greece's public debt
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se toma como periodo de la crisis de deuda europea aproximadamente 2009-2015, y se muestran los
+ años 2007-2015 para ver la situación previa.
+ - Se usa la deuda de las administraciones públicas en porcentaje del PIB de Eurostat, por ser la
+ serie más fiable para comparar ambos países en la zona euro.
+
+── Alertas ─────────────────────────────────────────────────────────────────────────────────────────
+ - Verificador: reintento (números sin respaldo ['179']); persisten números sin respaldo (se muestra
+ el aviso).
+ - Número sin respaldo en las evidencias ni en los cálculos: 2017
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.31 s | buscar 0.15 s | sql 0.05 s | generar 10.04 s | total 12.56 s | coste 0.00341 $ | reintentos 1
+
+V12 · ejecución 4
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo afectó la crisis de deuda europea a la deuda pública de España y Grecia?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma la deuda bruta de las administraciones públicas en porcentaje del PIB de Eurostat para
+   2007-2015, por ser la serie más consistente para ambos países.
+
+   **España**
+
+   - La deuda pública española pasó de 35,7 % del PIB [1] en 2007 a 89,6 % del PIB [1] en 2012, y
+   alcanzó 104,4 % del PIB [1] en 2014.
+   - En 2015 se situó en 102,5 % del PIB [1], lo que indica un ligero descenso respecto al máximo.
+
+   **Grecia**
+
+   - Grecia partía de un nivel más alto, con 104,6 % del PIB [1] en 2007.
+   - La deuda aumentó hasta 175,1 % del PIB [1] en 2011 y se mantuvo por encima de 180,4 % del PIB
+   [1] en 2013.
+   - En 2015 llegó a 179,6 % del PIB [1].
+
+   **Comparación**
+
+   - En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia [1], y En 2015, España tuvo 77,1
+   puntos porcentuales menos que Grecia [1].
+   - La crisis elevó la deuda de ambos países, pero en Grecia el aumento partió de un nivel mucho
+   más alto y se consolidó en torno al 180 % del PIB, mientras que en España la deuda se estabilizó
+   algo por debajo de ese umbral.
+
+   Sobre las causas, las fuentes señalan que los principales bancos privados europeos y los bancos
+   griegos fueron expuestos a un aumento drástico de la deuda privada en Grecia, luego de la
+   adopción del euro. [2]
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+     https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+     «España, 2007: 35,7 % del PIB»
+     «España, 2012: 89,6 % del PIB»
+     «España, 2014: 104,4 % del PIB»
+     «España, 2015: 102,5 % del PIB»
+     «Grecia, 2007: 104,6 % del PIB»
+     «Grecia, 2011: 175,1 % del PIB»
+     «Grecia, 2013: 180,4 % del PIB»
+     «Grecia, 2015: 179,6 % del PIB»
+     «Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia»
+     «Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia»
+ [2] [WIKI_CRISIS_DE_LA_DEUDA_SOBERANA_EN_GRECIA] Crisis de la deuda soberana en Grecia › Causas: falsificación de los datos macroeconómicos
+     https://es.wikipedia.org/w/index.php?title=Crisis_de_la_deuda_soberana_en_Grecia&oldid=175975342
+     «Los principales bancos privados europeos y los bancos griegos fueron expuestos a un aumento
+     drástico de la deuda privada en Grecia, luego de la adopción del euro.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ General government, Government consolidated gross debt, Percentage of gross domestic product (GDP) (Eurostat) — España, Grecia, periodo consultado 2007–2015 (Eurostat (Comisión Europea))
+   [EUROSTAT.DEUDA_AAPP_PIB·ESP+GRC·EUROSTAT_gov_10dd_edpt1] (comparar_ambitos; router)
+   ámbito  año valor
+   España 2007  35,7
+   España 2008  39,6
+   España 2009  53,1
+   España 2010  60,3
+   España 2011  69,5
+   España 2012  89,6
+   España 2013   100
+   España 2014 104,4
+   España 2015 102,5
+   Grecia 2007 104,6
+   Grecia 2008 110,9
+   Grecia 2009 128,5
+   Grecia 2010 147,8
+   Grecia 2011 175,1
+   Grecia 2012 164,1
+   Grecia 2013 180,4
+   Grecia 2014 182,7
+   Grecia 2015 179,6
+   Unidad: % del PIB (en la fuente: Percentage of gross domestic product (GDP)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Eurostat (Comisión Europea) | Descarga: 2026-12-09
+   URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&unit=PC_GDP&sector=S13&na_item=GD&geo=ES&geo=EL&geo=PT&geo=IT&geo=DE&geo=FR&geo=EA21&geo=EU27_2020
+   Cálculo: En 2007, España tuvo 68,9 puntos porcentuales menos que Grecia (35,7 − 104,6)
+   Cálculo: En 2015, España tuvo 77,1 puntos porcentuales menos que Grecia (102,5 − 179,6)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['EUROSTAT.DEUDA_AAPP_PIB', 'GRC']
+
+ Gross debt, General government, Percent of GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [WEO.GGXWDG_NGDP·ESP+GRC·FMI_WEO] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,698127
+   España 2008    39,6088
+   España 2009  53,079279
+   España 2010   60,26603
+   España 2011   69,52841
+   España 2012   89,56038
+   España 2013 100,000313
+   España 2014 104,417616
+   España 2015 102,442124
+   Grecia 2007 104,637156
+   Grecia 2008 110,907306
+   Grecia 2009 128,481845
+   Grecia 2010 147,846174
+   Grecia 2011 175,075562
+   Grecia 2012 164,278496
+   Grecia 2013 180,509547
+   Grecia 2014 182,823596
+   Grecia 2015 180,000548
+   Unidad: % del PIB (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 68,939029 puntos porcentuales menos que Grecia (35,698127 −
+   104,637156)
+   Cálculo: En 2015, España tuvo 77,558424 puntos porcentuales menos que Grecia (102,442124 −
+   180,000548)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.GGXWDG_NGDP', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.GGXWDG_NGDP', 'GRC']
+
+ Gross debt, General government, Percent of fiscal year GDP (FMI) — España, Grecia, periodo consultado 2007–2015 (Fondo Monetario Internacional)
+   [HPD.DEUDA_AAPP_PIB·ESP+GRC·FMI_HPD] (comparar_ambitos; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  35,510359
+   España 2008  39,398724
+   España 2009  52,704573
+   España 2010  60,065787
+   España 2011  69,461995
+   España 2012  85,410843
+   España 2013  93,674679
+   España 2014  99,287092
+   España 2015  99,259949
+   Grecia 2007 103,102774
+   Grecia 2008 109,415678
+   Grecia 2009 126,744803
+   Grecia 2010 146,249851
+   Grecia 2011  172,09618
+   Grecia 2012 159,564653
+   Grecia 2013 177,677131
+   Grecia 2014 180,062965
+   Grecia 2015 176,938241
+   Unidad: % del PIB del ejercicio fiscal (en la fuente: Percent) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-17
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.FAD,HPD/..A?dimensionAtObservation=TIME_PERIOD&detail=full
+   Cálculo: En 2007, España tuvo 67,592415 puntos porcentuales menos que Grecia (35,510359 −
+   103,102774)
+   Cálculo: En 2015, España tuvo 77,678292 puntos porcentuales menos que Grecia (99,259949 −
+   176,938241)
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'ESP']
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['HPD.DEUDA_AAPP_PIB', 'GRC']
+
+ Deuda del gobierno central, total (% del PIB) — España, periodo consultado 2007–2015 (Banco Mundial (World Development Indicators))
+   [GC.DOD.TOTL.GD.ZS·ESP·BM_GC.DOD.TOTL.GD.ZS] (valores; misma magnitud, otra fuente)
+   ámbito  año      valor
+   España 2007  31,733127
+   España 2008  35,704718
+   España 2009   48,19941
+   España 2010  49,961195
+   España 2011  57,789986
+   España 2012  77,446159
+   España 2013  91,869331
+   España 2014 104,927837
+   España 2015 104,513602
+   Unidad: % del PIB (en la fuente: %) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-17
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;RUS;IND;KOR;CAN;AUS;TUR;NLD;SWE;ZAF;CHL;COL;VEN;IDN;SAU;POL;IRL;EMU;EUU;ECS;EAS;SAS;WLD;LCN;OED;NAC;SSF;MEA/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP', 2007, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['GC.DOD.TOTL.GD.ZS', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la deuda bruta de las administraciones públicas en porcentaje del PIB de Eurostat, por ser
+ la serie más consistente para ambos países.
+ - Se toma el periodo 2007-2015 para abarcar desde antes de la crisis hasta su fase más aguda y
+ posterior ajuste.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.81 s | buscar 0.53 s | sql 0.07 s | generar 3.42 s | total 5.82 s | coste 0.00160 $

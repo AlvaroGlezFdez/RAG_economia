@@ -1,7 +1,7 @@
 """Ejecuta las preguntas de validación de principio a fin y guarda los resultados.
 
 Uso (desde la raíz del proyecto, con ANTHROPIC_API_KEY definida):
-    python -m pruebas.ejecutar_validacion            # las 17 preguntas
+    python -m pruebas.ejecutar_validacion            # todas las preguntas
     python -m pruebas.ejecutar_validacion V04 V13    # solo algunas
     python -m pruebas.ejecutar_validacion --effort-generar low   # cambia el effort solo en esta ejecución
 

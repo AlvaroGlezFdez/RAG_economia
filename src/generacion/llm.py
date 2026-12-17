@@ -9,13 +9,16 @@ Todas las llamadas al LLM pasan por llamar(). Reglas que impone este módulo:
   enunciado solo permite que el LLM interprete la pregunta y redacte la respuesta.
 - Auditoría: cada llamada (también las fallidas) se guarda en logs/llm_AAAA-MM-DD.jsonl
   con el mensaje completo enviado y la respuesta completa, para poder enseñar
-  exactamente qué recibe el LLM, con los tokens, el coste estimado y la latencia.
+  exactamente qué recibe el LLM, con los tokens, el coste estimado y la latencia. Cada
+  línea lleva el identificador de la pregunta que la originó (ID_PREGUNTA, lo fija el
+  asistente), para recuperar todas las llamadas de una pregunta (interfaz web: /api/auditoria).
 - El prompt del sistema se marca para la caché de la API (llm.cachear_prompt_sistema):
   el del router incluye el catálogo de la base y es igual en todas las preguntas.
 - Cualquier fallo (sin clave, sin conexión, error de la API, rechazo del modelo o
   respuesta cortada) lanza ErrorLLM con un mensaje claro.
 """
 
+import contextvars
 import json
 import os
 import time
@@ -27,7 +30,11 @@ import anthropic
 
 from src.config import cargar_config, ruta
 
-PROPOSITOS = ("interpretar", "generar", "comparar")
+PROPOSITOS = ("interpretar", "generar", "comparar", "revisar")
+
+# Pregunta en curso: el asistente lo fija al empezar a responder y cada llamada lo guarda en
+# la auditoría. Es una variable de contexto, así que cada hilo tiene la suya.
+ID_PREGUNTA = contextvars.ContextVar("id_pregunta", default="")
 
 
 class ErrorLLM(Exception):
@@ -86,8 +93,9 @@ def registrar(entrada):
 def llamar(proposito, sistema, mensajes, esquema=None, nota=""):
     """Envía una petición al LLM y devuelve RespuestaLLM.
 
-    proposito: "interpretar", "generar" o "comparar" (la generación de una respuesta que compara
-    varios elementos); elige el effort y el razonamiento de config.yaml y queda en la auditoría.
+    proposito: "interpretar", "generar", "comparar" (la generación de una respuesta que compara
+    varios elementos) o "revisar" (la regeneración que pide el verificador); elige el effort y el
+    razonamiento de config.yaml y queda en la auditoría.
     sistema: prompt del sistema. mensajes: lista de mensajes (el último, del usuario).
     esquema: esquema JSON opcional; si se da, la API garantiza que la respuesta lo cumple
     (salida estructurada).
@@ -112,7 +120,7 @@ def llamar(proposito, sistema, mensajes, esquema=None, nota=""):
     if razonamiento == "desactivado":   # adaptativo es el comportamiento por defecto del modelo
         peticion["thinking"] = {"type": "disabled"}
     entrada = {"marca_tiempo": datetime.now().isoformat(timespec="milliseconds"),
-               "proposito": proposito, "nota": nota, "peticion": peticion}
+               "id_pregunta": ID_PREGUNTA.get(), "proposito": proposito, "nota": nota, "peticion": peticion}
 
     inicio = time.perf_counter()
     try:
@@ -136,9 +144,12 @@ def llamar(proposito, sistema, mensajes, esquema=None, nota=""):
 
     texto = "".join(b.text for b in respuesta.content if b.type == "text")   # por tipo, no por posición
     uso = respuesta.usage
+    detalle_salida = getattr(uso, "output_tokens_details", None)
     registrar({**entrada, "respuesta": respuesta.to_dict(), "stop_reason": respuesta.stop_reason,
                "tokens_entrada": tokens_entrada(uso), "tokens_cache_leidos": uso.cache_read_input_tokens,
                "tokens_cache_escritos": uso.cache_creation_input_tokens, "tokens_salida": uso.output_tokens,
+               # de los de salida, los del razonamiento interno (no forman parte del texto)
+               "tokens_razonamiento": getattr(detalle_salida, "thinking_tokens", None),
                "coste_usd": round(coste(uso), 6), "latencia_s": round(latencia, 3)})
 
     if respuesta.stop_reason == "refusal":

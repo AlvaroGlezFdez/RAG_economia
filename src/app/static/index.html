@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La memoria económica</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102446'/%3E%3Cpath d='M7 23h18' stroke='%23d9a55a' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M8 19l5-5 4 3 7-8' fill='none' stroke='%23f3eee2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script src="/static/vendor/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Barra lateral: identidad, estado del sistema, ejemplos y exportación -->
+    <aside class="lateral" aria-label="Sistema">
+      <div class="marca">
+        <svg class="emblema" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+          <path d="M12 33h24" stroke="#d9a55a" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M13 28l6.5-6.5 5 4 10-11" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34.5" cy="14.5" r="2.2" fill="#d9a55a"/>
+        </svg>
+        <div>
+          <h1>La memoria económica</h1>
+          <p class="subtitulo">Historia económica desde 1900</p>
+        </div>
+      </div>
+
+      <section class="bloque" aria-labelledby="titulo-estado">
+        <h2 id="titulo-estado">Estado del sistema</h2>
+        <p class="estado-linea"><span class="punto" id="punto-estado"></span><span id="texto-estado">Conectando con el servidor…</span></p>
+        <dl class="ficha">
+          <div><dt>LLM</dt><dd id="e-llm">—</dd></div>
+          <div><dt>Umbral · top-k</dt><dd id="e-umbral">—</dd></div>
+          <div class="ancho"><dt>Embeddings</dt><dd id="e-emb">—</dd></div>
+        </dl>
+        <div class="cifras" aria-label="Corpus">
+          <div class="texto"><strong id="e-docs">—</strong><span>documentos</span></div>
+          <div class="texto"><strong id="e-frag">—</strong><span>fragmentos</span></div>
+          <div><strong id="e-obs">—</strong><span>observaciones</span></div>
+          <div><strong id="e-ind">—</strong><span>indicadores</span></div>
+          <div><strong id="e-amb">—</strong><span>ámbitos</span></div>
+        </div>
+        <p class="principio">Un único LLM: interpreta la pregunta y redacta. La recuperación se hace sobre fuentes locales.</p>
+      </section>
+
+      <section class="bloque" aria-labelledby="titulo-ejemplos">
+        <h2 id="titulo-ejemplos">Preguntas de ejemplo</h2>
+        <div class="ejemplos" id="ejemplos"></div>
+      </section>
+
+      <div class="pie-lateral">
+        <button type="button" class="boton-exportar" id="exportar" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+          Exportar sesión (Excel)
+        </button>
+        <p class="contador" id="contador-sesion">Sin preguntas en esta sesión</p>
+      </div>
+    </aside>
+
+    <!-- Centro: la conversación -->
+    <main class="centro">
+      <div class="conversacion" id="conversacion" aria-live="polite">
+        <section class="vacio" id="vacio">
+          <p class="vacio-sobre">Consulta con fuentes verificables</p>
+          <h2 class="vacio-titulo">¿Qué quiere saber de la historia económica del siglo XX y XXI?</h2>
+          <p class="vacio-texto">Cada afirmación lleva su cita al texto original y cada cifra sale de una consulta SQL
+            sobre series oficiales. Si no hay evidencia suficiente, el sistema se abstiene.</p>
+          <div class="vacio-pilares">
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9l5 5v10H5z M14 4.5v5h5 M8 13h8 M8 16.5h6"/></svg>
+              <strong>Textos</strong>
+              <span id="v-textos">Wikipedia, informes institucionales, artículos académicos y discursos</span>
+            </div>
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6 M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+              <strong>Datos</strong>
+              <span id="v-datos">Series del Banco Mundial, FMI, Maddison, FRED y Eurostat</span>
+            </div>
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z M9 12l2.2 2.2L15.5 10"/></svg>
+              <strong>Trazabilidad</strong>
+              <span>Citas literales, SQL con parámetros y el mensaje exacto enviado al LLM</span>
+            </div>
+          </div>
+          <p class="vacio-pista">Escriba una pregunta abajo o elija un ejemplo en la barra lateral.</p>
+        </section>
+      </div>
+
+      <form class="redactor" id="formulario" autocomplete="off">
+        <div class="caja-entrada">
+          <label for="entrada" class="solo-lector">Pregunta</label>
+          <textarea id="entrada" rows="1" maxlength="1000"
+                    placeholder="Escriba una pregunta sobre historia económica desde 1900…"></textarea>
+          <button type="submit" class="boton-enviar" id="enviar" aria-label="Enviar pregunta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0l-5.5-5.5M18 12l-5.5 5.5"/></svg>
+          </button>
+        </div>
+        <p class="ayuda"><kbd>Enter</kbd> envía · <kbd>Mayús</kbd> + <kbd>Enter</kbd> salto de línea</p>
+      </form>
+    </main>
+
+    <!-- Panel derecho: evidencias de la respuesta seleccionada -->
+    <aside class="evidencias" id="panel-evidencias" aria-labelledby="titulo-evidencias">
+      <header class="evidencias-cabecera">
+        <h2 id="titulo-evidencias">Evidencias</h2>
+        <p id="evidencias-resumen">Fuentes de la respuesta seleccionada</p>
+        <button type="button" class="cerrar-panel" id="cerrar-panel" aria-label="Cerrar el panel de evidencias">×</button>
+      </header>
+      <div class="lista-evidencias" id="lista-evidencias">
+        <div class="evidencias-vacio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5h11M6.5 11.5h11M6.5 15.5h6" /><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/></svg>
+          <p>Cuando llegue una respuesta, aquí aparecerán sus fuentes. Cada marca <span class="cita-muestra">1</span>
+            del texto enlaza con el fragmento literal que la respalda.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <button type="button" class="abrir-panel" id="abrir-panel" aria-controls="panel-evidencias">Evidencias</button>
+  <div class="flotante" id="flotante" role="tooltip" hidden></div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <div class="modal-marco">
+      <header class="modal-cabecera">
+        <div>
+          <p class="modal-sobre">Auditoría</p>
+          <h2 id="modal-titulo">Qué se envió al LLM</h2>
+          <p class="modal-sub" id="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
+      </header>
+      <nav class="modal-pestanas" id="modal-pestanas" role="tablist"></nav>
+      <div class="modal-cuerpo" id="modal-cuerpo"></div>
+    </div>
+  </dialog>
+</body>
+</html>

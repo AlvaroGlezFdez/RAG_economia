@@ -26,9 +26,14 @@ ingesta:
   # conexiones con User-Agent desconocidos (comprobado el 2026-12-09). Wikipedia usa el
   # suyo (documentos.wikipedia.user_agent) porque exige uno descriptivo.
   user_agent: null
-  timeout_segundos: 60
-  reintentos: 5
+  # El Banco Mundial tarda a veces más de 60 s en servir los datos de 40 ámbitos (2026-12-16).
+  timeout_segundos: 120
+  # Reintentos con espera creciente (5, 10, 20, 40... s, como mucho espera_maxima_segundos) o la
+  # que indique el servidor (Retry-After). Wikipedia limita las peticiones seguidas (429) y el
+  # cortafuegos del Banco Mundial devuelve a ratos un 502 con una página HTML (2026-12-16).
+  reintentos: 7
   espera_reintento_segundos: 5
+  espera_maxima_segundos: 120
 
 series:
   banco_mundial:
@@ -46,8 +51,17 @@ series:
       FP.CPI.TOTL.ZG: {tipo_medida: tasa, precios: no_aplica}     # inflación (IPC, media anual)
       SL.UEM.TOTL.ZS: {tipo_medida: tasa, precios: no_aplica}     # desempleo
       GC.DOD.TOTL.GD.ZS: {tipo_medida: tasa, precios: no_aplica}  # deuda del gobierno central, % PIB
-    paises: [ESP, GRC, PRT, ITA, DEU, FRA, USA, GBR, JPN, CHN, ARG, MEX, BRA]
-    agregados: [EMU, EUU, ECS, EAS, SAS, WLD]
+      NE.EXP.GNFS.ZS: {tipo_medida: tasa, precios: no_aplica}     # exportaciones, % del PIB
+      NE.IMP.GNFS.ZS: {tipo_medida: tasa, precios: no_aplica}     # importaciones, % del PIB
+      NE.TRD.GNFS.ZS: {tipo_medida: tasa, precios: no_aplica}     # comercio exterior, % del PIB
+      NY.GDP.MKTP.KD: {tipo_medida: nivel, precios: real}         # PIB real, USD constantes
+      NY.GDP.PCAP.PP.KD: {tipo_medida: nivel, precios: real}      # PIB por habitante en PPA, constantes
+      SP.POP.TOTL: {tipo_medida: nivel, precios: no_aplica}       # población
+      BN.CAB.XOKA.GD.ZS: {tipo_medida: tasa, precios: no_aplica}  # cuenta corriente, % del PIB
+      NY.GDP.DEFL.KD.ZG: {tipo_medida: tasa, precios: no_aplica}  # deflactor del PIB, variación anual
+    paises: [ESP, GRC, PRT, ITA, DEU, FRA, USA, GBR, JPN, CHN, ARG, MEX, BRA,
+             RUS, IND, KOR, CAN, AUS, TUR, NLD, SWE, ZAF, CHL, COL, VEN, IDN, SAU, POL, IRL]
+    agregados: [EMU, EUU, ECS, EAS, SAS, WLD, LCN, OED, NAC, SSF, MEA]
 
   maddison:
     version: "2023"                       # última versión publicada (comprobado en rug.nl)
@@ -55,9 +69,36 @@ series:
     url_pagina: https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023
     archivo: mpd2023_web.xlsx
     anio_inicio: 1900
-    # Mismos países que el Banco Mundial; el mundo de Maddison es un ámbito propio
-    # porque su composición y método no son los del agregado WLD del Banco Mundial.
+    # Se cargan todos los países de la hoja 'Full data' y las regiones de 'Regional data'.
+    # El mundo y las regiones de Maddison son ámbitos propios (MPD_WLD, MPD_<REGIÓN>) porque
+    # su composición y método no son los de los agregados del Banco Mundial.
     ambito_mundo: MPD_WLD
+    # Estados desaparecidos que Maddison mantiene como una serie continua: se cargan como
+    # agregados (su composición se declara) para no confundirlos con los países actuales.
+    # Regiones de la hoja 'Regional data' -> [ambito_id, nombre en español]. Su composición
+    # (los países de cada región) se lee de la columna 'region' de 'Full data'. Si el Excel
+    # trae una región que no está aquí, la carga se detiene.
+    regiones:
+      East Asia: [MPD_ASIA_ORIENTAL, "Asia oriental (Maddison)"]
+      Eastern Europe: [MPD_EUROPA_ORIENTAL, "Europa oriental (Maddison)"]
+      Latin America: [MPD_AMERICA_LATINA, "América Latina (Maddison)"]
+      Middle East and North Africa: [MPD_ORIENTE_MEDIO_NORTE_AFRICA, "Oriente Medio y norte de África (Maddison)"]
+      South and South East Asia: [MPD_ASIA_MERIDIONAL_SUDORIENTAL, "Asia meridional y sudoriental (Maddison)"]
+      Sub Saharan Africa: [MPD_AFRICA_SUBSAHARIANA, "África subsahariana (Maddison)"]
+      Western Europe: [MPD_EUROPA_OCCIDENTAL, "Europa occidental (Maddison)"]
+      Western Offshoots: [MPD_RAMIFICACIONES_OCCIDENTALES, "Ramificaciones occidentales (Maddison)"]
+    estados_desaparecidos:
+      SUN: >-
+        Antigua Unión Soviética ('Former USSR' en Maddison). La serie es continua de 1900 a
+        2022: después de 1991 Maddison suma las quince repúblicas que la formaban (Rusia,
+        Ucrania, Bielorrusia, los países bálticos, el Cáucaso y Asia central). Rusia sola es
+        el ámbito RUS.
+      CSK: >-
+        Antigua Checoslovaquia ('Czechoslovakia' en Maddison). La serie es continua: después
+        de 1993 suma la República Checa y Eslovaquia.
+      YUG: >-
+        Antigua Yugoslavia ('Former Yugoslavia' en Maddison). La serie es continua: después
+        de 1991 suma los países surgidos de ella.
 
   fred:
     url_csv: https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}
@@ -70,6 +111,10 @@ series:
       UNRATE: {ambito: USA, tipo_medida: tasa, precios: no_aplica}      # desempleo
       CPIAUCNS: {ambito: USA, tipo_medida: nivel, precios: no_aplica}   # índice de precios (IPC)
       GDPC1: {ambito: USA, tipo_medida: nivel, precios: real}           # PIB real
+      M0892AUSM156SNBR: {ambito: USA, tipo_medida: tasa, precios: no_aplica}  # desempleo 1929-1942 (NBER)
+      WTISPLC: {ambito: USA, tipo_medida: nivel, precios: nominal}      # precio del petróleo WTI
+      FEDFUNDS: {ambito: USA, tipo_medida: tasa, precios: no_aplica}    # tipo de los fondos federales
+      GFDEGDQ188S: {ambito: USA, tipo_medida: tasa, precios: no_aplica} # deuda federal, % del PIB
 
   eurostat:
     url_api: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data
@@ -112,6 +157,30 @@ series:
           el de diciembre del año anterior. No es la tasa media anual (indicador
           EUROSTAT.IPCA_MEDIA_ANUAL).
 
+  fmi:
+    # API SDMX 2.1 del FMI (vía oficial de descarga; www.imf.org y data.imf.org responden 403
+    # a las descargas automáticas, comprobado el 2026-12-16). Los nombres de países en español
+    # salen de su lista de códigos CL_COUNTRY y las unidades de CL_UNIT.
+    url_api: https://api.imf.org/external/sdmx/2.1
+    licencia: >-
+      Datos públicos del FMI (ACCESS_SHARING_LEVEL = PUBLIC_OPEN en la propia respuesta);
+      reutilización según las condiciones de uso del FMI, citando la fuente
+    weo:
+      flujo: IMF.RES,WEO                  # World Economic Outlook, última edición de la API
+      indicadores:
+        NGDP_RPCH: {tipo_medida: tasa, precios: real}          # crecimiento del PIB real
+        PCPIPCH: {tipo_medida: tasa, precios: no_aplica}       # inflación (IPC, media anual)
+        LUR: {tipo_medida: tasa, precios: no_aplica}           # desempleo
+        GGXWDG_NGDP: {tipo_medida: tasa, precios: no_aplica}   # deuda bruta de las AA. PP., % PIB
+      # Solo países: los grupos (G001 = Mundo, G110 = economías avanzadas...) se excluyen.
+      patron_grupos: "^G[X0-9][0-9]+$"
+    hpd:
+      flujo: IMF.FAD,HPD                  # Historical Public Debt Database (1800-2015)
+      anio_inicio: 1900
+      indicador_id: HPD.DEUDA_AAPP_PIB
+      tipo_medida: tasa
+      precios: no_aplica
+
   # Unidad en español de cada indicador (columna indicadores.unidad_es). La columna unidad
   # conserva la unidad tal como la publica la fuente; esta es la que recibe el LLM, para que
   # la respuesta no copie unidades en inglés. Es una traducción nuestra, revisada a mano.
@@ -130,6 +199,23 @@ series:
     EUROSTAT.DEUDA_AAPP_PIB: "% del PIB"
     EUROSTAT.IPCA_MEDIA_ANUAL: "% (tasa media anual)"
     EUROSTAT.IPCA_DICIEMBRE: "% (variación interanual de diciembre)"
+    NE.EXP.GNFS.ZS: "% del PIB"
+    NE.IMP.GNFS.ZS: "% del PIB"
+    NE.TRD.GNFS.ZS: "% del PIB"
+    NY.GDP.MKTP.KD: "dólares constantes de 2015"
+    NY.GDP.PCAP.PP.KD: "dólares internacionales constantes de 2021 (PPA)"
+    SP.POP.TOTL: "habitantes"
+    BN.CAB.XOKA.GD.ZS: "% del PIB"
+    NY.GDP.DEFL.KD.ZG: "% de variación anual"
+    M0892AUSM156SNBR.MEDIA_ANUAL: "% de la población activa"
+    WTISPLC.MEDIA_ANUAL: "dólares por barril"
+    FEDFUNDS.MEDIA_ANUAL: "%"
+    GFDEGDQ188S.MEDIA_ANUAL: "% del PIB"
+    WEO.NGDP_RPCH: "% de variación anual"
+    WEO.PCPIPCH: "% de variación anual (media del año)"
+    WEO.LUR: "% de la población activa"
+    WEO.GGXWDG_NGDP: "% del PIB"
+    HPD.DEUDA_AAPP_PIB: "% del PIB del ejercicio fiscal"
 
 # Hitos del anexo 2 del enunciado; sirven para etiquetar documentos y medir cobertura.
 # El periodo es orientativo y solo se usa para rellenar periodo_cubierto en fuentes.csv.
@@ -143,6 +229,15 @@ hitos:
   H7: {nombre: "Crisis financiera de 2008", periodo: "2007-2012"}
   H8: {nombre: "Crisis de deuda europea", periodo: "2009-2015"}
   H9: {nombre: "Consecuencias económicas de la pandemia de COVID-19", periodo: "2020-2023"}
+  # Bloques temáticos de la ampliación del corpus (2026-12-16); no son hitos del anexo 2.
+  H10: {nombre: "España 1939-2007", periodo: "1939-2007"}
+  H11: {nombre: "EE. UU.", periodo: "1920-2007"}
+  H12: {nombre: "Rusia y URSS", periodo: "1917-2023"}
+  H13: {nombre: "Europa", periodo: "1948-2012"}
+  H14: {nombre: "Asia", periodo: "1950-2010"}
+  H15: {nombre: "América Latina", periodo: "1930-2002"}
+  H16: {nombre: "Ideas e instituciones", periodo: "1936-2023"}
+  H17: {nombre: "Pospandemia", periodo: "2021-2024"}
 
 documentos:
   wikipedia:
@@ -152,6 +247,7 @@ documentos:
     user_agent: "RAG-economia-UAX/1.0 (proyecto academico)"
     licencia: CC BY-SA 4.0
     pausa_segundos: 3                     # entre artículos, para no superar el límite de la API (429)
+    min_palabras: 300                     # por debajo (tras la limpieza) el artículo se descarta
     # Secciones sin contenido útil que se eliminan (comparación sin mayúsculas).
     secciones_excluidas:
       - Referencias
@@ -196,6 +292,82 @@ documentos:
       - {titulo: Crisis económica española (2008-2014), hitos: [H8]}
       - {titulo: Recesión por la pandemia de COVID-19, hitos: [H9]}
       - {titulo: Impacto socioeconómico de la pandemia de COVID-19, hitos: [H9]}
+      # Ampliación del 2026-12-16: títulos comprobados con la API ese día. Equivalencias con
+      # los títulos pedidos: «Autarquía (franquismo)» -> Economía de España durante el período
+      # de autarquía; «Reconversión industrial en España» -> Reconversión industrial (redirección);
+      # «Crisis económica de 1993 en España» -> Crisis económica en España de 1993 (redirección);
+      # «Ley Smoot-Hawley» -> Ley Hawley-Smoot; «Reserva Federal» -> Sistema de la Reserva Federal
+      # (redirección); «Reaganomics» -> Reaganomía (redirección); «Planes quinquenales de la Unión
+      # Soviética» -> Plan Quinquenal (Unión Soviética); «Crisis financiera rusa de 1998» -> Crisis
+      # financiera en Rusia de 1998 (redirección); sanciones por la invasión de Ucrania -> Sanciones
+      # internacionales durante la guerra ruso-ucraniana; «Tratado de Roma» -> Tratados de Roma
+      # (redirección); «Miércoles Negro» -> Miércoles negro; «Burbuja económica japonesa» -> Burbuja
+      # financiera e inmobiliaria en Japón; «Tigres asiáticos» -> Cuatro tigres asiáticos; «Crisis
+      # financiera asiática de 1997» -> Crisis financiera asiática; «Efecto tequila» -> Crisis
+      # económica en México de 1994 (redirección); «Crisis de 2001 en Argentina» -> Crisis de
+      # diciembre de 2001 en Argentina; GATT -> Acuerdo General sobre Aranceles Aduaneros y
+      # Comercio; OPEP -> Organización de Países Exportadores de Petróleo; «la inflación de
+      # 2021-2023» -> Aumento de la inflación de 2021-2023; «Crisis energética de 2022» -> Crisis
+      # energética mundial de 2021-2023.
+      - {titulo: Economía de España durante el período de autarquía, hitos: [H10]}
+      - {titulo: Plan de Estabilización de 1959, hitos: [H10]}
+      - {titulo: Milagro económico español, hitos: [H10]}
+      - {titulo: Pactos de la Moncloa, hitos: [H10]}
+      - {titulo: Reconversión industrial, hitos: [H10]}
+      - {titulo: Adhesión de España a las Comunidades Europeas, hitos: [H10]}
+      - {titulo: Crisis económica en España de 1993, hitos: [H10]}
+      - {titulo: Burbuja inmobiliaria en España, hitos: [H10]}
+      - {titulo: Historia económica de España, hitos: [H10]}
+      - {titulo: Historia económica de los Estados Unidos, hitos: [H11]}
+      - {titulo: Felices años veinte, hitos: [H11]}
+      - {titulo: Ley Hawley-Smoot, hitos: [H11]}
+      - {titulo: Ley Glass-Steagall, hitos: [H11]}
+      - {titulo: Sistema de la Reserva Federal, hitos: [H11]}
+      - {titulo: Reaganomía, hitos: [H11]}
+      - {titulo: Paul Volcker, hitos: [H11]}
+      - {titulo: Gran Moderación, hitos: [H11]}
+      - {titulo: Burbuja puntocom, hitos: [H11]}
+      - {titulo: Economía de la Unión Soviética, hitos: [H12]}
+      - {titulo: Comunismo de guerra, hitos: [H12]}
+      - {titulo: Nueva Política Económica, hitos: [H12]}
+      - {titulo: "Plan Quinquenal (Unión Soviética)", hitos: [H12]}
+      - {titulo: Colectivización en la Unión Soviética, hitos: [H12]}
+      - {titulo: Perestroika, hitos: [H12]}
+      - {titulo: Terapia de choque, hitos: [H12]}
+      - {titulo: Crisis financiera en Rusia de 1998, hitos: [H12]}
+      - {titulo: Economía de Rusia, hitos: [H12]}
+      - {titulo: Sanciones internacionales durante la guerra ruso-ucraniana, hitos: [H12]}
+      - {titulo: Milagro económico alemán, hitos: [H13]}
+      - {titulo: Tratados de Roma, hitos: [H13]}
+      - {titulo: Sistema Monetario Europeo, hitos: [H13]}
+      - {titulo: Miércoles negro, hitos: [H13]}
+      - {titulo: Tratado de Maastricht, hitos: [H13]}
+      - {titulo: Thatcherismo, hitos: [H13]}
+      - {titulo: Banco Central Europeo, hitos: [H13]}
+      - {titulo: Milagro económico japonés, hitos: [H14]}
+      - {titulo: Burbuja financiera e inmobiliaria en Japón, hitos: [H14]}
+      - {titulo: "Década perdida (Japón)", hitos: [H14]}
+      - {titulo: Reforma económica china, hitos: [H14]}
+      - {titulo: Gran Salto Adelante, hitos: [H14]}
+      - {titulo: Cuatro tigres asiáticos, hitos: [H14]}
+      - {titulo: Crisis financiera asiática, hitos: [H14]}
+      - {titulo: Industrialización por sustitución de importaciones, hitos: [H15]}
+      - {titulo: Crisis económica en México de 1994, hitos: [H15]}
+      - {titulo: Crisis de diciembre de 2001 en Argentina, hitos: [H15]}
+      - {titulo: Consenso de Washington, hitos: [H15]}
+      - {titulo: Keynesianismo, hitos: [H16]}
+      - {titulo: Monetarismo, hitos: [H16]}
+      - {titulo: Neoliberalismo, hitos: [H16]}
+      - {titulo: Estado del bienestar, hitos: [H16]}
+      - {titulo: Fondo Monetario Internacional, hitos: [H16]}
+      - {titulo: Banco Mundial, hitos: [H16]}
+      - {titulo: Acuerdo General sobre Aranceles Aduaneros y Comercio, hitos: [H16]}
+      - {titulo: Organización Mundial del Comercio, hitos: [H16]}
+      - {titulo: Organización de Países Exportadores de Petróleo, hitos: [H16]}
+      - {titulo: Aumento de la inflación de 2021-2023, hitos: [H17]}
+      - {titulo: Crisis energética mundial de 2021-2023, hitos: [H17]}
+      - {titulo: Impacto económico de la invasión rusa de Ucrania, hitos: [H17]}
+      - {titulo: Guerra comercial entre China y Estados Unidos, hitos: [H17]}
 
   # PDF institucionales y académicos aprobados el 2026-12-09.
   # paginas: rango que se indexa, en NÚMERO DE PÁGINA DEL ARCHIVO PDF (el del visor, desde 1),
@@ -644,11 +816,19 @@ llm:
   effort_generar: low
   razonamiento_generar: desactivado
   # Generación de las respuestas que comparan varios elementos (subconsultas del router: V03,
-  # V05, V12). Sin razonamiento, V03 salía inestable entre ejecuciones (copias en inglés, cifras
-  # sin cita, más de 350 palabras); con razonamiento adaptativo solo aquí la media sigue por
-  # debajo de 8 s porque son pocas preguntas (memoria 7.8).
+  # V05, V12). En la fase 7.8 se dejó con razonamiento adaptativo porque sin él V03 salía
+  # inestable. Tras la ampliación del corpus V03 tardaba 36 s de media (hasta 49): el razonamiento
+  # eran ~2.900 tokens de salida y, con el reintento del verificador, se pagaba dos veces. Sin
+  # razonamiento y con un guion explícito por elemento en el mensaje (generar.mensaje_usuario),
+  # V03 baja a 15 s de media y trata las dos crisis completas en 5 de 5 ejecuciones (memoria 7.9;
+  # pruebas/medir_comparaciones.py).
   effort_comparar: low
-  razonamiento_comparar: adaptativo
+  razonamiento_comparar: desactivado
+  # Regeneración que pide el verificador (números sin respaldo o cifras sin cita). Antes usaba
+  # la configuración de la primera redacción; en las comparaciones eso volvía a razonar y
+  # sumaba 15-22 s (memoria 7.9). Es una corrección con instrucciones explícitas.
+  effort_revisar: low
+  razonamiento_revisar: desactivado
   # El razonamiento interno del modelo cuenta dentro de max_tokens: hay que dejar margen.
   # Con effort medium y el prompt de la fase 6, 4000 se quedaba corto en V03 y V05 (memoria 7.8).
   max_tokens: 8000
@@ -678,6 +858,7 @@ consulta_numerica:
     nivel: 0                # importes y otras magnitudes
   decimales_por_indicador:  # excepciones: un índice con base 100 necesita un decimal
     CPIAUCNS.MEDIA_ANUAL: 1
+    WTISPLC.MEDIA_ANUAL: 2  # el petróleo costaba 3,56 dólares el barril en 1973
   # Alias en español de cada indicador para el prompt del router (DuckDB no los guarda).
   alias_indicadores:
     NY.GDP.MKTP.KD.ZG: [crecimiento del PIB real, crecimiento económico, variación anual del PIB]
@@ -694,29 +875,81 @@ consulta_numerica:
     EUROSTAT.DEUDA_AAPP_PIB: [deuda pública, deuda de las administraciones públicas, deuda de Maastricht]
     EUROSTAT.IPCA_MEDIA_ANUAL: [inflación armonizada media anual, IPCA, HICP]
     EUROSTAT.IPCA_DICIEMBRE: [inflación de diciembre, IPCA interanual de diciembre]
+    NE.EXP.GNFS.ZS: [exportaciones, exportaciones sobre el PIB]
+    NE.IMP.GNFS.ZS: [importaciones, importaciones sobre el PIB]
+    NE.TRD.GNFS.ZS: [comercio exterior, apertura comercial, comercio sobre el PIB]
+    NY.GDP.MKTP.KD: [PIB real, PIB a precios constantes, tamaño real de la economía]
+    NY.GDP.PCAP.PP.KD: [PIB por habitante en PPA, renta per cápita en paridad de poder adquisitivo]
+    SP.POP.TOTL: [población, número de habitantes]
+    BN.CAB.XOKA.GD.ZS: [cuenta corriente, saldo exterior, balanza por cuenta corriente]
+    NY.GDP.DEFL.KD.ZG: [deflactor del PIB, inflación medida por el deflactor]
+    M0892AUSM156SNBR.MEDIA_ANUAL: [desempleo de EE. UU. en la Gran Depresión, paro de EE. UU. 1930-1941 (NBER)]
+    WTISPLC.MEDIA_ANUAL: [precio del petróleo, petróleo WTI, precio del crudo]
+    FEDFUNDS.MEDIA_ANUAL: [tipo de interés de la Reserva Federal, tipo de los fondos federales, tipo oficial de EE. UU.]
+    GFDEGDQ188S.MEDIA_ANUAL: [deuda federal de EE. UU., deuda pública federal de EE. UU.]
+    WEO.NGDP_RPCH: [crecimiento del PIB real (FMI), crecimiento económico (FMI)]
+    WEO.PCPIPCH: [inflación (FMI), IPC (FMI)]
+    WEO.LUR: [desempleo (FMI), paro (FMI)]
+    WEO.GGXWDG_NGDP: [deuda pública (FMI), deuda de las administraciones públicas (FMI)]
+    HPD.DEUDA_AAPP_PIB: [deuda pública histórica, deuda pública desde 1900, deuda de las administraciones públicas (histórica)]
   # Indicadores que miden la misma magnitud desde fuentes o definiciones distintas: si el
   # router elige uno, se devuelven también los demás, cada uno por separado y sin mezclarlos.
   magnitudes:
-    inflacion: [FP.CPI.TOTL.ZG, EUROSTAT.IPCA_MEDIA_ANUAL, EUROSTAT.IPCA_DICIEMBRE]
-    desempleo: [SL.UEM.TOTL.ZS, UNRATE.MEDIA_ANUAL]
-    pib_real_por_habitante: [NY.GDP.PCAP.KD, MPD_GDPPC]
-    deuda_publica: [EUROSTAT.DEUDA_AAPP_PIB, GC.DOD.TOTL.GD.ZS]
+    inflacion: [FP.CPI.TOTL.ZG, WEO.PCPIPCH, EUROSTAT.IPCA_MEDIA_ANUAL, EUROSTAT.IPCA_DICIEMBRE]
+    desempleo: [SL.UEM.TOTL.ZS, WEO.LUR, UNRATE.MEDIA_ANUAL, M0892AUSM156SNBR.MEDIA_ANUAL]
+    crecimiento_pib_real: [NY.GDP.MKTP.KD.ZG, WEO.NGDP_RPCH]
+    pib_real_por_habitante: [NY.GDP.PCAP.KD, MPD_GDPPC, NY.GDP.PCAP.PP.KD]
+    poblacion: [SP.POP.TOTL, MPD_POP]
+    deuda_publica: [EUROSTAT.DEUDA_AAPP_PIB, WEO.GGXWDG_NGDP, HPD.DEUDA_AAPP_PIB, GC.DOD.TOTL.GD.ZS,
+                    GFDEGDQ188S.MEDIA_ANUAL]
   # Ámbitos que designan la misma región en fuentes distintas (composición y método
   # diferentes). Solo se usan para buscar el mismo dato en otra fuente, y se declara.
   ambitos_equivalentes:
     - [WLD, MPD_WLD]
     - [EMU, ESTAT_EA, ESTAT_EA21]
     - [EUU, ESTAT_EU27_2020]
+    - [LCN, MPD_AMERICA_LATINA]
+    - [SSF, MPD_AFRICA_SUBSAHARIANA]
+    - [MEA, MPD_ORIENTE_MEDIO_NORTE_AFRICA]
   # Tasas que son variaciones de un año sobre el anterior: son las únicas que se pueden
   # componer en un crecimiento acumulado. El desempleo o la deuda sobre el PIB son
   # proporciones, no variaciones, y componerlas no tiene sentido.
   tasas_de_variacion: [NY.GDP.MKTP.KD.ZG, FP.CPI.TOTL.ZG, EUROSTAT.IPCA_MEDIA_ANUAL,
-                       EUROSTAT.IPCA_DICIEMBRE]
+                       EUROSTAT.IPCA_DICIEMBRE, WEO.NGDP_RPCH, WEO.PCPIPCH, NY.GDP.DEFL.KD.ZG]
 
 verificador:
   # Además de los números sin respaldo (lo pedido), también se regenera una vez si hay cifras
   # sin cita: son cifras correctas pero que el lector no puede comprobar (memoria 7.6).
   reintentar_si_cifras_sin_cita: true
+
+pipeline:
+  # src/pipeline.py: ampliación del corpus de principio a fin (python -m src.pipeline --todo).
+  # Medición del antes y el después (pruebas/medir_corpus.py): se guarda la primera vez y no
+  # se repite, para que volver a lanzar el pipeline no pise la situación de partida.
+  medicion_antes: pruebas/resultados/medicion_antes.json
+  informe: pruebas/resultados/informe_ampliacion.md
+  # --muestra: prueba corta de principio a fin, sin reindexar. Series con la forma
+  # fuente:elemento (bm:<código>, fred:<serie>, fmi:WEO|HPD, maddison:MPD).
+  muestra:
+    series: ["fmi:WEO", "fred:WTISPLC"]
+    articulos: [Pactos de la Moncloa, Nueva Política Económica, Miércoles negro]
+    preguntas: [V04, V18, V24]
+
+interfaz:
+  # Interfaz web (python -m src.app.servidor): FastAPI + Server-Sent Events + HTML/JS local.
+  # Solo escucha en el propio equipo; para proyectar basta abrir la URL en el navegador.
+  host: 127.0.0.1
+  puerto: 8000
+  # Preguntas de ejemplo de la barra lateral: una de cada tipo, para la demostración.
+  ejemplos:
+    - tipo: cualitativa
+      pregunta: ¿Cómo cambió el sistema monetario internacional tras Bretton Woods?
+    - tipo: cuantitativa
+      pregunta: ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?
+    - tipo: mixta
+      pregunta: ¿Qué diferencias existen entre las crisis de 1929 y 2008?
+    - tipo: sin evidencia
+      pregunta: ¿Quién ganó el mundial de fútbol de 2010?
 
 mensajes:
   # Frase exacta exigida por el enunciado (requisito prioritario).

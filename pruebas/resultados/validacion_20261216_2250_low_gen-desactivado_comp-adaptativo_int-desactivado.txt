@@ -1,0 +1,209 @@
+V04
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Cómo evolucionó el desempleo en España entre 2008 y 2015?
+Tipo detectado: cuantitativa
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se toma la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial, estimación
+   modelada de la OIT, para España.
+
+   El paro en España se multiplicó por más de dos entre 2008 y 2015. En 2008, 11,3 % de la población
+   activa [1] en 2008, año de partida, mientras que en 2009 ya subió de forma abrupta hasta 17,9 %
+   de la población activa [1].
+
+   La tasa siguió aumentando en los años siguientes: alcanzó 19,9 % de la población activa [1] en
+   2010 y 21,4 % de la población activa [1] en 2011. El máximo de la serie llegó en 2013, con 26,1 %
+   de la población activa [1].
+
+   A partir de 2014 el desempleo empezó a corregirse, aunque lentamente: 24,4 % de la población
+   activa [1] en ese año y 22,1 % de la población activa [1] en 2015, todavía muy por encima del
+   nivel de 2008.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+     https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+     «España, 2008: 11,3 % de la población activa»
+     «España, 2009: 17,9 % de la población activa»
+     «España, 2010: 19,9 % de la población activa»
+     «España, 2011: 21,4 % de la población activa»
+     «España, 2013: 26,1 % de la población activa»
+     «España, 2014: 24,4 % de la población activa»
+     «España, 2015: 22,1 % de la población activa»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Desempleo, total (% de la fuerza laboral total) (estimación modelada de la OIT) — España, periodo consultado 2008–2015 (Banco Mundial (World Development Indicators))
+   [SL.UEM.TOTL.ZS·ESP·BM_SL.UEM.TOTL.ZS] (valores; router)
+   ámbito  año  valor
+   España 2008 11,254
+   España 2009 17,857
+   España 2010  19,86
+   España 2011  21,39
+   España 2012 24,789
+   España 2013 26,094
+   España 2014 24,441
+   España 2015 22,057
+   Unidad: % de la población activa (en la fuente: % of total labor force) | Año base: no aplica | Precios: no_aplica
+   Fuente: Banco Mundial (World Development Indicators) | Descarga: 2026-12-09
+   URL: https://api.worldbank.org/v2/country/ESP;GRC;PRT;ITA;DEU;FRA;USA;GBR;JPN;CHN;ARG;MEX;BRA;EMU;EUU;ECS;EAS;SAS;WLD/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2026
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['SL.UEM.TOTL.ZS', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['SL.UEM.TOTL.ZS', 'ESP']
+
+ Unemployment rate (FMI) — España, periodo consultado 2008–2015 (Fondo Monetario Internacional)
+   [WEO.LUR·ESP·FMI_WEO] (valores; misma magnitud, otra fuente)
+   ámbito  año   valor
+   España 2008  11,245
+   España 2009  17,855
+   España 2010 19,8575
+   España 2011   21,39
+   España 2012 24,7875
+   España 2013  26,095
+   España 2014 24,4425
+   España 2015 22,0575
+   Unidad: % de la población activa (en la fuente: Unemployment rate (sin atributo UNIT en la API; STATISTICAL_MEASURES = RT)) | Año base: no aplica | Precios: no_aplica
+   Fuente: Fondo Monetario Internacional | Descarga: 2026-12-16
+   URL: https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/.NGDP_RPCH+PCPIPCH+LUR+GGXWDG_NGDP.A?dimensionAtObservation=TIME_PERIOD&detail=full
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WEO.LUR', 'ESP', 2008, 2015]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WEO.LUR', 'ESP']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usa la tasa de desempleo total (% de la fuerza laboral) del Banco Mundial (estimación modelada
+ de la OIT) para España.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.11 s | buscar 0.00 s | sql 0.04 s | generar 2.62 s | total 4.77 s | coste 0.00105 $
+
+V18
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué fueron los Pactos de la Moncloa?
+Tipo detectado: cualitativa   [ABSTENCIÓN]
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   No dispongo de evidencia suficiente para responder
+
+── Evidencias recuperadas (sin redactar) ───────────────────────────────────────────────────────────
+ · [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Política económica de los gobiernos de Zapatero (2008-2011) › Plan E (enero de 2009) (similitud 0.700)
+     Aunque España no es uno de los países inicialmente invitados, después de un intenso trabajo
+     diplomático consigue asistir a la cita como "octava potencia económica mundial". La cumbre
+     concluye con la aprobación por unanimidad de una serie de acuerdos y compromisos con el
+     objetivo de reformar y fortalecer los mercados financieros evitando el proteccionismo. …
+ · [WIKI_CRISIS_DEL_EURO] Crisis del euro › Evolución de la crisis › España › El rescate (similitud 0.678)
+     La "número dos" del PSOE, Elena Valenciano declara que España está "en su momento más difícil
+     desde la Transición" y ofrece al gobierno y al resto de los partidos un pacto de "unidad
+     nacional" ante la Unión Europea y el ataque de los mercados. …
+ · [P13] Informe sobre la crisis financiera y bancaria en España, 2008-2014: Introducción y capítulo 5, Balance de la crisis, p. 233 (similitud 0.664)
+     1 Caja de Ahorros y Monte de Piedad de Ontinyent y Colonia-Caixa d’Estalvis de Pollença. …
+ · [WIKI_CRISIS_ECONOMICA_ESPANOLA_2008_2014] Crisis económica española (2008-2014) › Política económica de los gobiernos de Zapatero (2008-2011) › Derrumbe de los mercados financieros (octubre de 2008) (similitud 0.660)
+     Ese mismo fin de semana, en París, los líderes de los entonces quince países de la eurozona
+     acuerdan una estrategia común para asegurar la liquidez de las instituciones financieras y
+     proporcionarles capital adicional. La ayuda conjunta supera el billón de euros. De ellos,
+     España compromete cien mil millones para garantizar avales bancarios. …
+ · [WIKI_CRISIS_DEL_EURO] Crisis del euro › Evolución de la crisis › España › El rescate (similitud 0.660)
+     En la cumbre del G-20 celebrada en Los Cabos (México) entre el 18 y 19 de junio, a la que
+     asistió el presidente Rajoy, uno de los grandes protagonistas fue España debido a los problemas
+     de solvencia de su sistema bancario, …
+ · [P13] Informe sobre la crisis financiera y bancaria en España, 2008-2014: Introducción y capítulo 5, Balance de la crisis, p. 238 (similitud 0.648)
+     CUADRO 5.5 RESUMEN DE LAS AYUDAS EN EL PROCESO DE REESTRUCTURACIÓN DEL SISTEMA FINANCIERO 31 de
+     diciembre de 2015 (a) En millones de euros Capital e Híbridos (g) led laicini nóisrevni rop
+     etsujA 311-FGDEC por híbridos …
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 1.74 s | buscar 0.53 s | sql 0.00 s | generar 0.87 s | total 3.14 s | coste 0.00051 $
+
+V24
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Pregunta: ¿Qué relación tuvo el precio del petróleo con la inflación de 1974?
+Tipo detectado: mixta
+
+── Respuesta ───────────────────────────────────────────────────────────────────────────────────────
+   Se usan los datos anuales de Estados Unidos: el precio del petróleo (WTI) y la inflación medida
+   con el IPC, en el periodo 1972-1975.
+
+   El precio del petróleo subió de forma abrupta en 1974. Según los datos del WTI, el precio medio
+   anual pasó de 3,87 dólares por barril [1] en 1973 a 10,37 dólares por barril [1] en 1974, y en
+   1975 llegó a 11,16 dólares por barril [1]. Este precio es nominal, es decir, a precios
+   corrientes, de modo que incluye la inflación.
+
+   El índice de precios al consumidor también aumentó en esos años: 44,4 índice (1982-1984 = 100)
+   [2] en 1973 y 49,3 índice (1982-1984 = 100) [2] en 1974, con año base 1982-1984.
+
+   Los resultados permiten documentar ambos movimientos en el mismo periodo, pero no establecen una
+   relación causal cuantificada entre ellos. Los textos históricos sí describen el mecanismo: El
+   extraordinario aumento del precio de este recurso produjo entre otros efectos un enorme aumento
+   en los costos de producción, lo que obligó a las empresas a elevar los precios de los bienes en
+   esa misma proporción. [3] Además, la crisis del petróleo de 1973, que perturbó considerablemente
+   las cadenas de suministro y contribuyó a la subida de los precios y a la ralentización del
+   crecimiento. [4]
+
+   **Lo que no se puede responder con las fuentes disponibles:** la tasa de inflation de 1974 como
+   variación porcentual, que requeriría un cálculo que no viene hecho en los resultados, y la
+   magnitud del efecto del petróleo sobre la inflación frente a otros factores.
+
+── Fuentes citadas ─────────────────────────────────────────────────────────────────────────────────
+ [1] Spot Crude Oil Price: West Texas Intermediate (WTI) (media anual) — Estados Unidos, periodo consultado 1972–1975 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC
+     «Estados Unidos, 1973: 3,87 dólares por barril»
+     «Estados Unidos, 1974: 10,37 dólares por barril»
+     «Estados Unidos, 1975: 11,16 dólares por barril»
+ [2] Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (media anual) — Estados Unidos, periodo consultado 1972–1975 (Federal Reserve Bank of St. Louis (FRED))
+     https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
+     «Estados Unidos, 1973: 44,4 índice (1982-1984 = 100)»
+     «Estados Unidos, 1974: 49,3 índice (1982-1984 = 100)»
+ [3] [WIKI_ESTANFLACION] Estanflación › Historia › Crisis del petróleo
+     https://es.wikipedia.org/w/index.php?title=Estanflaci%C3%B3n&oldid=175405347
+     «La crisis del petróleo de 1973 consolidó la creación de un nuevo fenómeno hasta entonces poco
+     conocido: la «estanflación». El extraordinario aumento del precio de este recurso produjo entre
+     otros efectos un enorme aumento en los costos de producción, lo que obligó a las empresas a
+     elevar los precios de los bienes en esa misma proporción.»
+ [4] [WIKI_ESTANFLACION] Estanflación
+     https://es.wikipedia.org/w/index.php?title=Estanflaci%C3%B3n&oldid=175405347
+     «Obtuvo un reconocimiento más amplio en la década de 1970 a raíz de una serie de crisis
+     económicas mundiales, en particular la crisis del petróleo de 1973, que perturbó
+     considerablemente las cadenas de suministro y contribuyó a la subida de los precios y a la
+     ralentización del crecimiento.»
+
+── Cifras usadas (DuckDB) ──────────────────────────────────────────────────────────────────────────
+ Spot Crude Oil Price: West Texas Intermediate (WTI) (media anual) — Estados Unidos, periodo consultado 1972–1975 (Federal Reserve Bank of St. Louis (FRED))
+   [WTISPLC.MEDIA_ANUAL·USA·FRED_WTISPLC] (valores; router)
+           ámbito  año   valor
+   Estados Unidos 1972    3,56
+   Estados Unidos 1973  3,8725
+   Estados Unidos 1974 10,3725
+   Estados Unidos 1975   11,16
+   Unidad: dólares por barril (en la fuente: Dollars per Barrel) | Año base: no aplica | Precios: nominal
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-16
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['WTISPLC.MEDIA_ANUAL', 'USA', 1972, 1975]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['WTISPLC.MEDIA_ANUAL', 'USA']
+
+ Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (media anual) — Estados Unidos, periodo consultado 1972–1975 (Federal Reserve Bank of St. Louis (FRED))
+   [CPIAUCNS.MEDIA_ANUAL·USA·FRED_CPIAUCNS] (valores; router)
+           ámbito  año     valor
+   Estados Unidos 1972 41,816667
+   Estados Unidos 1973      44,4
+   Estados Unidos 1974 49,308333
+   Estados Unidos 1975 53,816667
+   Unidad: índice (1982-1984 = 100) (en la fuente: Index 1982-1984=100) | Año base: 1982-1984 | Precios: no_aplica
+   Fuente: Federal Reserve Bank of St. Louis (FRED) | Descarga: 2026-12-09
+   URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
+   SQL: SELECT o.anio, o.valor, o.fuente_id, o.archivo_origen, o.fila_origen FROM observaciones AS o
+   WHERE o.indicador_id = ? AND o.ambito_id = ? AND o.anio BETWEEN ? AND ? ORDER BY o.anio
+   parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA', 1972, 1975]
+   SQL: SELECT min(anio), max(anio), count(*) FROM observaciones WHERE indicador_id = ? AND
+   ambito_id = ?  parámetros: ['CPIAUCNS.MEDIA_ANUAL', 'USA']
+
+── Suposiciones ────────────────────────────────────────────────────────────────────────────────────
+ - Se usan los datos anuales de EE. UU. para el precio del petróleo (WTI) y la inflación (IPC), por
+ ser los únicos del catálogo con datos para 1974.
+ - Se toma el periodo 1972-1975 para ver el antes y el después de 1974.
+
+── Rendimiento ─────────────────────────────────────────────────────────────────────────────────────
+   interpretar 2.63 s | buscar 0.15 s | sql 0.02 s | generar 3.52 s | total 6.32 s | coste 0.00116 $

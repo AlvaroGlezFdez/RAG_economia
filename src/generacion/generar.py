@@ -16,12 +16,18 @@ con_marcas() quita del texto mostrado esas copias cuando repiten lo que se acaba
 deja solo la marca [n]; el texto literal sigue en la lista de fuentes citadas (cited_text).
 Si la copia de una línea de datos sí aporta la cifra, se reformula con una plantilla
 («España, 2009: 17,9 % de la población activa» -> «17,9 % de la población activa en 2009»);
-las cifras no cambian.
+las cifras no cambian. Al final se corrigen dos fallos de redacción con cifras (tasas_negativas:
+«creció un -2,6 %» -> «cayó un 2,6 %»; contracciones: «a el 19,9 %» -> «al 19,9 %») y, ya en
+generar(), se quita el primer párrafo si solo repite las suposiciones (quitar_suposiciones), que
+la interfaz y la consola muestran aparte.
 
 Después, el verificador (verificar.py) comprueba los números y que haya citas. Si hay
 números sin respaldo (o, con verificador.reintentar_si_cifras_sin_cita, cifras sin cita),
 se regenera UNA vez, añadiendo al mensaje qué cifras fallan. Si siguen apareciendo números
 sin respaldo, la respuesta se muestra con un aviso visible.
+
+generar() puede avisar del avance (parámetro progreso, lo usa la interfaz web): «redactar»
+es la primera llamada al LLM y «verificar», la comprobación y el posible reintento.
 """
 
 import re
@@ -50,9 +56,9 @@ Reglas:
 3. Cita siempre: cada afirmación y cada cifra debe ir en una frase con su cita; parafrasear no impide citar. No escribas referencias a mano («[1]», «(2-1)», nombres de documentos): el sistema añade las citas.
 4. Redacta con tus palabras: la frase que lleva la cita es tuya, y la cita ya enlaza el texto exacto de la fuente. No copies frases de las fuentes ni reproduzcas las líneas de datos: en lugar de «España, 2009: 17,9 % de la población activa», escribe «en 2009 el paro alcanzó el 17,9 % de la población activa». No repitas una idea ya escrita.
 5. Cifras: escríbelas tal como vienen (ya están redondeadas), con su unidad, su periodo, su ámbito y, si lo tiene, su año base. Si son reales o nominales, indícalo; si los precios «no aplican», no menciones ni los precios ni el año base.
-6. No hagas cálculos propios (restas, porcentajes, medias, comparaciones numéricas). Usa solo los cálculos que vienen hechos, en las líneas que empiezan por «Cálculo:», expresados como vienen y en positivo («2,7 puntos porcentuales menos que…»), sin dobles negaciones ni diferencias negativas. Una tasa negativa se expresa con el verbo: «se contrajo un 2,9 %», no «cayó a un -2,9 %».
+6. No hagas cálculos propios (restas, porcentajes, medias, comparaciones numéricas). Usa solo los cálculos que vienen hechos, en las líneas que empiezan por «Cálculo:», expresados como vienen y en positivo («2,7 puntos porcentuales menos que…»), sin dobles negaciones ni diferencias negativas. Una tasa negativa se expresa con el verbo y la cifra sin signo: «el PIB cayó un 2,6 % en 2009» o «se contrajo un 2,6 %», nunca «creció un -2,6 %» ni «cayó a un -2,6 %».
 7. Si una misma magnitud aparece de varias fuentes o con varias definiciones, preséntalas por separado, cada una con su fuente y su definición, sin elegir una en silencio.
-8. Si el mensaje indica suposiciones (qué agregado se usa para «Europa», qué indicador, qué periodo), recoge las que afectan a la respuesta en una sola frase impersonal al principio («Se toma…», «Europa corresponde a…»).
+8. Si el mensaje indica suposiciones (qué agregado se usa para «Europa», qué indicador, qué periodo), tenlas en cuenta al redactar, pero no las repitas: el sistema ya las muestra aparte, encima de la respuesta. Empieza directamente por la respuesta.
 9. Si solo puedes responder una parte, termina con un apartado breve titulado «{APARTADO_NO_RESPONDIDO}» con los datos que faltan. Omítelo si se ha respondido todo.
 10. Solo si no puedes responder a ninguna parte de la pregunta, responde exactamente «{abstencion()}», sin añadir nada más.
 11. Habla de la economía, no del sistema ni de tu proceso: no menciones las evidencias, los resultados de búsqueda, «las fuentes», las suposiciones o hipótesis «indicadas» o «de partida», los títulos o identificadores de los documentos, ni lo que has calculado o dejado de calcular.
@@ -65,6 +71,7 @@ class Fuente:
     cita: str
     url: str
     citado: list = field(default_factory=list)   # cited_text literal devuelto por la API
+    source: str = ""        # id del bloque citado: fragmento_id o indicador·ámbitos·fuente
 
 
 @dataclass
@@ -77,6 +84,7 @@ class RespuestaGenerada:
     coste_usd: float = 0.0
     tokens: dict = field(default_factory=dict)
     reintentos: int = 0         # regeneraciones pedidas por el verificador (0 o 1)
+    latencias: dict = field(default_factory=dict)   # s: redactar (1.ª llamada), verificar (con el reintento)
 
 
 @dataclass
@@ -96,21 +104,28 @@ def bloques_evidencia(evidencias, resultados):
     for e in evidencias:
         bloques.append({"type": "search_result", "source": e.id, "title": e.cita,
                         "content": [{"type": "text", "text": e.texto}], "citations": {"enabled": True}})
-        datos.append({"cita": e.cita, "url": e.metadatos.get("url", ""), "numerico": False})
+        datos.append({"cita": e.cita, "url": e.metadatos.get("url", ""), "numerico": False, "source": e.id})
     for r in resultados:
         bloques.append({"type": "search_result", "source": r.source, "title": r.titulo,
                         "content": [{"type": "text", "text": linea} for linea in r.lineas()],
                         "citations": {"enabled": True}})
-        datos.append({"cita": r.titulo, "url": r.fuente["url"], "numerico": True})
+        datos.append({"cita": r.titulo, "url": r.fuente["url"], "numerico": True, "source": r.source})
     return bloques, datos
 
 
 def mensaje_usuario(pregunta, suposiciones, no_disponible, elementos):
     partes = [f"Pregunta: {pregunta}"]
     if elementos:
-        partes.append("La pregunta compara estos elementos; trata cada uno: " + "; ".join(elementos) + ".")
+        # Sin razonamiento interno (llm.razonamiento_comparar), el modelo a veces se saltaba la
+        # política económica de un elemento; con el guion explícito los trata todos igual (memoria 7.9).
+        # La síntesis tendía a aproximar cifras («superó el 20 %»), que el verificador rechaza.
+        partes.append("La pregunta compara estos elementos: " + "; ".join(elementos) + ". Escribe un apartado "
+                      "breve por elemento (dos o tres frases) con lo que digan los resultados de sus causas, la "
+                      "política económica aplicada y sus consecuencias, con sus cifras principales, y termina con "
+                      "una síntesis de dos o tres frases sobre las diferencias, sin redondear ni aproximar cifras. "
+                      "Máximo 350 palabras en total.")
     if suposiciones:
-        partes.append("Suposiciones (recógelas en una sola frase al principio):\n"
+        partes.append("Suposiciones (ya se muestran aparte: tenlas en cuenta, pero no las repitas):\n"
                       + "\n".join(f"- {s}" for s in suposiciones))
     if no_disponible:
         partes.append("Datos no disponibles (inclúyelos en el apartado final):\n"
@@ -218,7 +233,7 @@ def con_marcas(bloques_respuesta, datos):
             i = c.search_result_index
             if i not in indices:
                 indices[i] = len(indices) + 1
-                fuentes.append(Fuente(indices[i], datos[i]["cita"], datos[i]["url"]))
+                fuentes.append(Fuente(indices[i], datos[i]["cita"], datos[i]["url"], source=datos[i]["source"]))
             fuente = fuentes[indices[i] - 1]
             citado = separar_lineas(c.cited_text)
             if citado not in fuente.citado:
@@ -247,7 +262,53 @@ def con_marcas(bloques_respuesta, datos):
     texto = re.sub(r"\(\s*((?:\[\d+\])+)\s*\)", r"\1", texto)    # «( [3])» -> «[3]»
     texto = re.sub(r"[ \t]+(\[\d+\])", r" \1", texto)               # un solo espacio antes de la marca
     texto = re.sub(r"(\[\d+\])\s*[;,]\s*(?=\[\d+\])", r"\1", texto)      # «[8]; [9]» -> «[8][9]»
-    return texto, fuentes
+    return contracciones(tasas_negativas(texto)), fuentes
+
+
+# Verbos de aumento que, seguidos de una tasa negativa, dan «creció un -2,6 %»: se sustituyen
+# por el verbo de caída y la cifra sin signo («cayó un 2,6 %»). La cifra no cambia. Solo con
+# «un», «en un», «en» o nada entre el verbo y la cifra: «subió al -0,5 %» habla de un nivel, no
+# de una variación, y se deja como está.
+VERBOS_CAIDA = {"creció": "cayó", "crecieron": "cayeron", "aumentó": "cayó", "aumentaron": "cayeron",
+                "subió": "cayó", "subieron": "cayeron", "avanzó": "cayó", "avanzaron": "cayeron",
+                "se expandió": "se contrajo", "se expandieron": "se contrajeron"}
+
+
+def tasas_negativas(texto):
+    """«creció un -2,6 %» -> «cayó un 2,6 %» (respeta la mayúscula inicial)."""
+    verbos = "|".join(sorted(map(re.escape, VERBOS_CAIDA), key=len, reverse=True))
+
+    def cambio(m):
+        verbo = VERBOS_CAIDA[m.group(1).lower()]
+        return (verbo[0].upper() + verbo[1:] if m.group(1)[0].isupper() else verbo) + " un "
+
+    return re.sub(rf"\b({verbos})(?:\s+en)?(?:\s+un)?\s+[-−]\s?(?=\d)", cambio, texto, flags=re.IGNORECASE)
+
+
+def contracciones(texto):
+    """«llegó a el 19,9 %» -> «llegó al 19,9 %» y «de el 26,1 %» -> «del 26,1 %». El modelo deja a
+    veces la preposición suelta delante del artículo de la cifra. Solo delante de un número (con
+    signo o sin él), para no tocar nombres propios como «El Salvador» o «El Cairo»."""
+    def cambio(m):
+        contraida = "al" if m.group(1).lower() == "a" else "del"
+        return (contraida.capitalize() if m.group(1)[0].isupper() else contraida) + " "
+
+    return re.sub(r"\b(a|de) el (?=[-−]?\d)", cambio, texto, flags=re.IGNORECASE)
+
+
+def quitar_suposiciones(texto, suposiciones):
+    """Quita el primer párrafo si solo repite las suposiciones, que la interfaz y la consola ya
+    muestran aparte: no lleva ninguna cita [n] y al menos la mitad de sus palabras con contenido
+    (4 letras o más) están en las suposiciones. El prompt ya pide no repetirlas (regla 8); esto
+    cubre las veces que el modelo lo hace igualmente."""
+    partes = texto.split("\n\n", 1)
+    if not suposiciones or len(partes) < 2 or re.search(r"\[\d+\]", partes[0]):
+        return texto
+    contenido = [p for p in palabras(partes[0]) if len(p) >= 4]
+    dichas = set(palabras(" ".join(suposiciones)))
+    if len(contenido) >= 3 and sum(p in dichas for p in contenido) >= 0.5 * len(contenido):
+        return partes[1].lstrip()
+    return texto
 
 
 def revisar(r, datos, textos_evidencia):
@@ -262,10 +323,13 @@ def revisar(r, datos, textos_evidencia):
                     cifras_sin_cita(r.bloques))
 
 
-def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, elementos=()):
+def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, elementos=(), progreso=None):
     """Llama al LLM con las evidencias, verifica la respuesta y, si tiene números sin
     respaldo, la regenera una vez. Si el LLM falla, devuelve la frase de abstención con una
-    alerta (la aplicación muestra entonces las evidencias)."""
+    alerta (la aplicación muestra entonces las evidencias).
+    progreso(paso, estado, datos): opcional; se llama al empezar y al terminar «redactar» y
+    «verificar»."""
+    avisar = progreso or (lambda *args: None)
     inicio = time.perf_counter()
     bloques, datos = bloques_evidencia(evidencias, resultados)
     pregunta_texto = {"type": "text", "text": mensaje_usuario(pregunta, suposiciones, no_disponible, elementos)}
@@ -276,12 +340,17 @@ def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, eleme
               + [pregunta] + list(suposiciones) + list(no_disponible) + list(elementos))
     # Las comparaciones tienen su propia configuración de effort y razonamiento (config.yaml).
     proposito = "comparar" if elementos else "generar"
+    avisar("redactar", "inicio", {"evidencias": len(evidencias), "series": len(resultados)})
     try:
         r = llamar(proposito, prompt_sistema(), [{"role": "user", "content": bloques + [pregunta_texto]}])
     except ErrorLLM as error:
+        avisar("redactar", "error", {"duracion_s": time.perf_counter() - inicio, "detalle": str(error)})
         return RespuestaGenerada(abstencion(), [], True, [f"LLM no disponible: {error}. Se muestran las "
                                                           "evidencias recuperadas sin redactar."],
                                  time.perf_counter() - inicio)
+    t_redactar = time.perf_counter() - inicio
+    avisar("redactar", "fin", {"duracion_s": t_redactar, "tokens_salida": r.tokens_salida})
+    avisar("verificar", "inicio", {})
     coste, tokens = r.coste_usd, {"entrada": r.tokens_entrada, "salida": r.tokens_salida}
     borrador, alertas, reintentos = revisar(r, datos, textos), [], 0
 
@@ -293,8 +362,10 @@ def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, eleme
         revision = {"type": "text", "text": mensaje_revision(borrador.sin_respaldo,
                                                              borrador.sin_cita if reintentar_sin_cita else [])}
         try:
-            r2 = llamar(proposito, prompt_sistema(), [{"role": "user", "content": bloques + [pregunta_texto, revision]}],
-                        nota=f"reintento del verificador: {motivo}")
+            # La revisión es una corrección con instrucciones explícitas (qué cifras fallan): tiene su
+            # propio effort y razonamiento en config.yaml (llm.razonamiento_revisar, memoria 7.9).
+            r2 = llamar("revisar", prompt_sistema(), [{"role": "user", "content": bloques + [pregunta_texto, revision]}],
+                        nota=f"reintento del verificador ({proposito}): {motivo}")
             coste += r2.coste_usd
             tokens = {"entrada": tokens["entrada"] + r2.tokens_entrada, "salida": tokens["salida"] + r2.tokens_salida}
             segundo = revisar(r2, datos, textos)
@@ -316,7 +387,7 @@ def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, eleme
         except ErrorLLM as error:
             alertas.append(f"Verificador: el reintento falló ({error}); se mantiene la primera versión.")
 
-    texto = borrador.texto
+    texto = quitar_suposiciones(borrador.texto, suposiciones)
     if borrador.sin_citas:
         alertas.append("La respuesta no tenía ninguna cita: se trata como abstención.")
     for numero in borrador.sin_respaldo:
@@ -325,5 +396,8 @@ def generar(pregunta, evidencias, resultados, suposiciones, no_disponible, eleme
         texto += "\n\n" + AVISO_SIN_VERIFICAR.format(", ".join(borrador.sin_respaldo))
     for numero in borrador.sin_cita:
         alertas.append(f"Cifra sin cita en la respuesta: {numero}")
-    return RespuestaGenerada(texto, borrador.fuentes, borrador.abstencion, alertas, time.perf_counter() - inicio,
-                             coste, tokens, reintentos)
+    total = time.perf_counter() - inicio
+    avisar("verificar", "fin", {"duracion_s": total - t_redactar, "reintentos": reintentos,
+                                "sin_respaldo": len(borrador.sin_respaldo), "sin_cita": len(borrador.sin_cita)})
+    return RespuestaGenerada(texto, borrador.fuentes, borrador.abstencion, alertas, total, coste, tokens,
+                             reintentos, {"redactar": t_redactar, "verificar": total - t_redactar})

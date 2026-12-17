@@ -16,3 +16,11 @@ V14,¿Cuál fue el PIB de Andorra en 1925?,abstencion,,,
 V15,¿Quién ganó el mundial de fútbol de 2010?,abstencion,,,
 V16,¿Cuál será el PIB de España en 2030?,abstencion,,,Es una predicción y no hay evidencia
 V17,Compara el desempleo de España en 1933 y en 2013,parcial,,,Responder lo que haya y declarar lo que falte
+V18,¿Qué fueron los Pactos de la Moncloa?,cualitativa,,WIKI_PACTOS_DE_LA_MONCLOA,Ampliación del corpus (H10)
+V19,¿Qué consecuencias tuvo el Plan de Estabilización de 1959?,cualitativa,,WIKI_PLAN_DE_ESTABILIZACION_DE_1959,Ampliación del corpus (H10)
+V20,¿Qué fue la Nueva Política Económica de Lenin?,cualitativa,,WIKI_NUEVA_POLITICA_ECONOMICA,Ampliación del corpus (H12)
+V21,¿Por qué colapsó la economía soviética?,cualitativa,,WIKI_ECONOMIA_DE_LA_UNION_SOVIETICA,Ampliación del corpus (H12)
+V22,¿Cómo evolucionó el PIB por habitante de Rusia entre 1990 y 2000?,cuantitativa,,BM_NY.GDP.PCAP.KD; MPD2023,Ampliación del corpus: Rusia en el Banco Mundial (RUS) y en Maddison
+V23,¿Cómo evolucionó el desempleo en EE. UU. durante la Gran Depresión?,cuantitativa,,FRED_M0892AUSM156SNBR,Serie del NBER: medias anuales solo de 1930 a 1941 (1929 y 1942 están incompletos)
+V24,¿Qué relación tuvo el precio del petróleo con la inflación de 1974?,mixta,,FRED_WTISPLC; textos de H4,Ampliación del corpus: precio del petróleo WTI (FRED)
+V25,¿Por qué se disparó la inflación en Europa en 2022?,mixta,,WIKI_AUMENTO_DE_LA_INFLACION_DE_2021_2023; Eurostat,Ampliación del corpus (H17)

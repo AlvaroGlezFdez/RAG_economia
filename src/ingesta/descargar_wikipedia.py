@@ -12,6 +12,11 @@ Por cada artículo de config.yaml (documentos.wikipedia.articulos):
    en datos/documentos/txt/wikipedia/.
 3. Lo registra en datos/fuentes.csv con el enlace permanente a esa revisión, de modo
    que el texto citado se pueda consultar exactamente como se descargó.
+
+Si el JSON de un artículo ya está guardado, no se vuelve a pedir a la API (idempotencia).
+Los artículos de menos de documentos.wikipedia.min_palabras palabras tras la limpieza se
+descartan: no se indexan ni se registran. Si un artículo falla (título inexistente, error
+de red), se registra el fallo y se sigue con los demás.
 """
 
 import argparse
@@ -22,7 +27,8 @@ import unicodedata
 from urllib.parse import quote, urlencode
 
 from src.config import cargar_config, ruta
-from src.ingesta.comun import descargar, hoy, periodo_de_hitos, registrar_fuente, relativa
+from src.ingesta.comun import (Resumen, descargar, eliminar_fuente, hoy, leer_inventario, periodo_de_hitos,
+                              registrar_fuente, relativa)
 
 # Encabezado de sección en el texto plano de TextExtracts: "== Título ==", "=== Subtítulo ===".
 ENCABEZADO = re.compile(r"^(={2,6})\s*(.+?)\s*\1\s*$")
@@ -77,68 +83,108 @@ def limpiar(texto, excluidas):
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(partes)).strip() + "\n"
 
 
-def main():
+def procesar(articulo, carpeta_brutos, carpeta_txt, cfg, sin_descarga, inventario):
+    """Descarga (si hace falta), limpia, filtra y registra un artículo.
+
+    Devuelve ("nuevo" | "existente" | "descartado", detalle, se_ha_llamado_a_la_api).
+    """
+    titulo, hitos = articulo["titulo"], articulo["hitos"]
+    nombre = nombre_archivo(titulo)
+    bruto = carpeta_brutos / f"{nombre}.json"
+    fila_anterior = next((f for f in inventario if f["fuente_id"] == f"WIKI_{nombre.upper()}"), None)
+    llamada = False
+    if sin_descarga or bruto.exists():
+        contenido = bruto.read_bytes()        # idempotencia: no se vuelve a pedir
+    else:
+        parametros = {
+            "action": "query", "format": "json", "formatversion": 2, "redirects": 1,
+            "prop": "extracts|revisions", "explaintext": 1, "exsectionformat": "wiki",
+            "rvprop": "ids|timestamp", "titles": titulo,
+        }
+        url_api = f"{cfg['url_api']}?{urlencode(parametros)}"
+        contenido = descargar(url_api, bruto, user_agent=cfg["user_agent"], tipo_esperado="json")
+        llamada = True
+
+    pagina = json.loads(contenido)["query"]["pages"][0]
+    if pagina.get("missing") or pagina["title"] != titulo:
+        raise RuntimeError(f"La API no devolvió el artículo exacto '{titulo}': {pagina.get('title')}")
+    revision = pagina["revisions"][0]
+    texto = limpiar(pagina["extract"], cfg["secciones_excluidas"])
+    palabras = len(texto.split())
+    destino = carpeta_txt / f"{nombre}.txt"
+    if palabras < cfg["min_palabras"]:
+        # Demasiado corto para aportar contexto: no se indexa ni se registra (el JSON bruto
+        # se conserva como prueba de lo que devolvió la API).
+        destino.unlink(missing_ok=True)
+        if not sin_descarga:
+            eliminar_fuente(f"WIKI_{nombre.upper()}")
+        return "descartado", f"{palabras} palabras tras la limpieza (mínimo {cfg['min_palabras']})", llamada
+
+    destino.write_text(f"{titulo}\n\n{texto}", encoding="utf-8")
+    print(f"  {palabras:,} palabras tras la limpieza -> {relativa(destino)}")
+    if sin_descarga:
+        return "existente", palabras, llamada     # el inventario ya refleja la descarga original
+    registrar_fuente({
+        "fuente_id": f"WIKI_{nombre.upper()}",
+        "archivo": relativa(destino),
+        "titulo": titulo,
+        "autor_institucion": "Colaboradores de Wikipedia en español",
+        "tipo": "secundaria",
+        "formato": "TXT",
+        "url": cfg["url_articulo"].format(titulo=quote(titulo.replace(" ", "_")),
+                                          revision=revision["revid"]),
+        "fecha_descarga": fila_anterior["fecha_descarga"] if fila_anterior and not llamada else hoy(),
+        "periodo_cubierto": periodo_de_hitos(hitos),
+        "licencia": cfg["licencia"],
+        "en_repo": "si",
+        "idioma": "es",
+        "notas": (f"Hitos: {', '.join(hitos)}. Revisión {revision['revid']} del "
+                  f"{revision['timestamp']}. Respuesta de la API en {relativa(bruto)}"),
+    })
+    return ("nuevo" if fila_anterior is None else "existente"), palabras, llamada
+
+
+def ejecutar(solo=None, sin_descarga=False):
+    """Procesa los artículos de config.yaml. `solo`: lista de títulos (prueba del pipeline);
+    None = todos. Si un artículo falla, se registra y se sigue. Devuelve un Resumen."""
     config = cargar_config()
+    cfg = config["documentos"]["wikipedia"]
+    carpeta_brutos = ruta(config["rutas"]["documentos_brutos"], "wikipedia")
+    carpeta_txt = ruta(config["rutas"]["wikipedia_txt"])
+    carpeta_txt.mkdir(parents=True, exist_ok=True)
+    inventario = leer_inventario()
+    resumen = Resumen("Wikipedia")
+
+    llamada_anterior = False
+    for articulo in cfg["articulos"]:
+        titulo = articulo["titulo"]
+        if solo is not None and titulo not in solo:
+            continue
+        print(titulo)
+        if llamada_anterior:
+            time.sleep(cfg["pausa_segundos"])     # la API limita las peticiones seguidas
+        try:
+            estado, detalle, llamada_anterior = procesar(articulo, carpeta_brutos, carpeta_txt, cfg,
+                                                         sin_descarga, inventario)
+        except Exception as error:
+            resumen.fallo(titulo, error)
+            llamada_anterior = True
+            continue
+        if estado == "descartado":
+            resumen.descartados.append((titulo, detalle))
+            print(f"  descartado: {detalle}")
+        else:
+            (resumen.nuevos if estado == "nuevo" else resumen.existentes).append(titulo)
+    return resumen.imprimir()
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sin-descarga", action="store_true",
                         help="Regenera los TXT desde los JSON ya guardados, sin llamar a la API "
                              "ni tocar fuentes.csv (útil al cambiar la limpieza).")
     args = parser.parse_args()
-
-    cfg = config["documentos"]["wikipedia"]
-    carpeta_brutos = ruta(config["rutas"]["documentos_brutos"], "wikipedia")
-    carpeta_txt = ruta(config["rutas"]["wikipedia_txt"])
-    carpeta_txt.mkdir(parents=True, exist_ok=True)
-    fecha = hoy()
-
-    for numero, articulo in enumerate(cfg["articulos"]):
-        titulo, hitos = articulo["titulo"], articulo["hitos"]
-        print(f"{titulo}")
-        nombre = nombre_archivo(titulo)
-        bruto = carpeta_brutos / f"{nombre}.json"
-        if args.sin_descarga:
-            contenido = bruto.read_bytes()
-        else:
-            if numero:
-                time.sleep(cfg["pausa_segundos"])   # la API limita las peticiones seguidas
-            parametros = {
-                "action": "query", "format": "json", "formatversion": 2, "redirects": 1,
-                "prop": "extracts|revisions", "explaintext": 1, "exsectionformat": "wiki",
-                "rvprop": "ids|timestamp", "titles": titulo,
-            }
-            url_api = f"{cfg['url_api']}?{urlencode(parametros)}"
-            contenido = descargar(url_api, bruto, user_agent=cfg["user_agent"])
-
-        pagina = json.loads(contenido)["query"]["pages"][0]
-        if pagina.get("missing") or pagina["title"] != titulo:
-            raise RuntimeError(f"La API no devolvió el artículo exacto '{titulo}': {pagina.get('title')}")
-        revision = pagina["revisions"][0]
-        texto = limpiar(pagina["extract"], cfg["secciones_excluidas"])
-
-        destino = carpeta_txt / f"{nombre}.txt"
-        destino.write_text(f"{titulo}\n\n{texto}", encoding="utf-8")
-        print(f"  {len(texto.split()):,} palabras tras la limpieza -> {relativa(destino)}")
-
-        if args.sin_descarga:
-            continue          # el inventario ya refleja la descarga original
-        registrar_fuente({
-            "fuente_id": f"WIKI_{nombre.upper()}",
-            "archivo": relativa(destino),
-            "titulo": titulo,
-            "autor_institucion": "Colaboradores de Wikipedia en español",
-            "tipo": "secundaria",
-            "formato": "TXT",
-            "url": cfg["url_articulo"].format(titulo=quote(titulo.replace(" ", "_")),
-                                              revision=revision["revid"]),
-            "fecha_descarga": fecha,
-            "periodo_cubierto": periodo_de_hitos(hitos),
-            "licencia": cfg["licencia"],
-            "en_repo": "si",
-            "idioma": "es",
-            "notas": (f"Hitos: {', '.join(hitos)}. Revisión {revision['revid']} del "
-                      f"{revision['timestamp']}. Respuesta de la API en "
-                      f"{relativa(carpeta_brutos / f'{nombre}.json')}"),
-        })
+    ejecutar(sin_descarga=args.sin_descarga)
 
 
 if __name__ == "__main__":
